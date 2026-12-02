@@ -50,7 +50,7 @@ const slugify = (s: string) => s.replace(/\W+/g, '-').toLowerCase();
     </header>
 
     <div class="project-visual shell">
-      <BrowserFrame image={p.image} alt={p.alt} url={p.live} sizes="(max-width: 800px) 92vw, 1200px" loading="eager" rebirthClip={p.slug === 'tempest-rebirth'} />
+      <BrowserFrame image={p.image} alt={p.alt} url={p.live} sizes="(max-width: 800px) 92vw, 1200px" loading="eager" rebirthClip={p.slug === 'tempest-rebirth'} name={`shot-${p.slug}`} />
     </div>
 
     <div class="shell">

@@ -16,7 +16,7 @@ import Icon from './Icon.astro';
     </div>
   </div>
   <div>
-    <p>Each shape is {RING_COUNT} rings, projected from 3D to flat SVG paths when the site is built, so the browser only draws lines. Nothing is computed while you look at it, apart from a small tilt that follows the pointer.</p>
+    <p>Each shape is {RING_COUNT} rings, projected from 3D to flat SVG paths when the site is built, so the browser only draws lines. Nothing is computed while you look at it, apart from a small tilt that follows the pointer. The home page turns the same rings live on a canvas.</p>
     <div class="segmented" role="group" aria-label="Sculpture shape" data-study-shapes hidden>
       {sculptureShapes.map(({ id, name }, index) => <button type="button" data-shape={id} aria-pressed={index === 0 ? 'true' : 'false'}>{name}</button>)}
     </div>

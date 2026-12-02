@@ -63,7 +63,7 @@ const graph: Record<string, unknown>[] = isHome
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content={SITE.name} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f7f4ee" />
+    <meta name="theme-color" content="#0f0e0c" />
     <!-- Marks that scripts run, so controls that need them can show before first paint. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
     {graph.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")} />}
@@ -78,7 +78,9 @@ const graph: Record<string, unknown>[] = isHome
     <Footer />
     <script>
       import { initNavigation } from '../scripts/navigation';
+      import { initSpotlight } from '../scripts/spotlight';
       initNavigation();
+      initSpotlight();
       document.addEventListener('astro:page-load', initNavigation);
     </script>
   </body>

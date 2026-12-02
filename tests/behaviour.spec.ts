@@ -256,6 +256,42 @@ test('the wire sculpture changes shape and says which one is showing', async ({ 
   await expect(page.locator('.sculpture-layer.is-active')).toHaveAttribute('data-shape-layer', 'knot');
 });
 
+test.describe('hero stage', () => {
+  test('the sculpture is drawn live, keeps moving, and the screenshot leans with the pointer', async ({ page }) => {
+    await page.goto('/');
+    const stage = page.locator('[data-hero-stage]');
+    await expect(stage).toHaveAttribute('data-live', '');
+    // Count the pixels with ink on them, and fingerprint where they are.
+    const sample = () => page.locator('[data-wire]').evaluate(element => {
+      const canvas = element as HTMLCanvasElement;
+      const data = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
+      let inked = 0, print = 0;
+      for (let index = 3; index < data.length; index += 4) {
+        if (!data[index]) continue;
+        inked += 1;
+        print = (print + data[index] * (index % 9973)) % 1_000_000_007;
+      }
+      return { inked, print };
+    });
+    await expect.poll(async () => (await sample()).inked).toBeGreaterThan(2000);
+    const first = await sample();
+    await page.waitForTimeout(400);
+    expect((await sample()).print).not.toBe(first.print);
+
+    const box = (await stage.boundingBox())!;
+    await page.mouse.move(box.x + box.width * .9, box.y + box.height * .2);
+    await expect.poll(() => stage.evaluate(element => (element as HTMLElement).style.getPropertyValue('--ry'))).toMatch(/deg$/);
+  });
+
+  test('panels light up under the pointer', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('.tool-grid .card').first();
+    await card.scrollIntoViewIfNeeded();
+    await card.hover({ position: { x: 40, y: 60 } });
+    await expect.poll(() => card.evaluate(element => (element as HTMLElement).style.getPropertyValue('--mx'))).toMatch(/px$/);
+  });
+});
+
 test.describe('gameplay clip', () => {
   test('loads only when it scrolls into view', async ({ page }) => {
     await page.goto('/');
@@ -274,6 +310,9 @@ test.describe('gameplay clip', () => {
       await page.waitForTimeout(300);
       await expect(clip.locator('source[src]')).toHaveCount(0);
       await expect(clip).toBeHidden();
+      // The sculpture stays a still drawing and the screenshot does not lean.
+      await expect(page.locator('[data-hero-stage]')).not.toHaveAttribute('data-live');
+      await expect(page.locator('.hero-wire img')).toBeVisible();
       expect(await page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
@@ -298,6 +337,9 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('link', { name: /Open the sample PDF/ }).first()).toBeVisible();
     await expect(page.locator('#contact').getByRole('link', { name: /@/ })).toBeVisible();
     await expect(page.locator('[data-stack] li[data-for]').first()).toBeVisible();
+    // The sculpture is a still drawing instead of a blank canvas.
+    await expect(page.locator('.hero-wire img')).toBeVisible();
+    await expect(page.locator('[data-hero-stage]')).not.toHaveAttribute('data-live');
   });
 
   test('a phone still gets the navigation links', async ({ page }) => {

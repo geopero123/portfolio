@@ -65,6 +65,6 @@ function knotPath(ring: number): string {
 
 export function wireArtwork(shape: Shape) {
   const path = Array.from({length: RING_COUNT}, (_, ring) => shape === 'knot' ? knotPath(ring) : shapePath(ring, Number(shape === 'orbit'))).join('');
-  // One solid ink-red line. The other shapes are served as separate SVG files, so the colour is set here.
-  return `<path d="${path}" fill="none" stroke="#b83614" stroke-width=".8"/>`;
+  // One solid ember line. The shapes are also served as separate SVG files, so the colour is set here.
+  return `<path d="${path}" fill="none" stroke="#f28b63" stroke-width=".8"/>`;
 }

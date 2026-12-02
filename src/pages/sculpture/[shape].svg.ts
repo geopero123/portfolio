@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { sculptureShapes, wireArtwork } from '../../lib/sculpture';
 
 export function getStaticPaths() {
-  return sculptureShapes.slice(1).map(({ id }) => ({ params: { shape: id }, props: { shape: id } }));
+  return sculptureShapes.map(({ id }) => ({ params: { shape: id }, props: { shape: id } }));
 }
 
 export const GET: APIRoute = ({ props }) => new Response(

@@ -12,11 +12,14 @@ interface Props {
   loading?: 'lazy' | 'eager';
   aspect?: string;
   rebirthClip?: boolean;
+  /** A view-transition name, so this screenshot travels between the home page and its project page. */
+  name?: string;
 }
-const { image, alt, url, widths = [480, 800, 1200, 1600], sizes = '(max-width: 800px) 92vw, 60vw', loading = 'lazy', aspect, rebirthClip = false } = Astro.props;
+const { image, alt, url, widths = [480, 800, 1200, 1600], sizes = '(max-width: 800px) 92vw, 60vw', loading = 'lazy', aspect, rebirthClip = false, name } = Astro.props;
 const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const style = [aspect && `--aspect:${aspect}`, name && `view-transition-name:${name}`].filter(Boolean).join(';') || undefined;
 ---
-<div class="browser" style={aspect ? `--aspect:${aspect}` : undefined}>
+<div class="browser" style={style}>
   <div class="browser-bar" aria-hidden="true">
     <span class="browser-dots"><i></i><i></i><i></i></span>
     <span class="browser-url">{host}</span>

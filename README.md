@@ -2,7 +2,7 @@
 
 [![Portfolio CI](https://github.com/geopero123/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/geopero123/portfolio/actions/workflows/ci.yml)
 
-Giorgi Giorgashvili's developer portfolio. A static Astro site: one stylesheet, self-hosted type, and a few small TypeScript scripts. No CSS framework and no animation library.
+Giorgi Giorgashvili's developer portfolio. A static Astro site with a dark theme: one stylesheet, self-hosted type, and a few small TypeScript scripts. No CSS framework and no animation library.
 
 ## Develop and verify
 
@@ -25,7 +25,7 @@ The footer of every page says the site is tested for accessibility, layout, keyb
 - `tests/pages.spec.ts`: every page loads with one `h1`, a unique title, a description of 160 characters or fewer, a canonical URL, a share image that exists, and no console errors. Internal links and in-page anchors resolve. The 404 page and the `/projects/kilo` redirect rule are checked.
 - `tests/a11y.spec.ts`: axe (WCAG 2.1 A and AA) on every page at desktop and phone widths, and again with JavaScript off and with reduced motion.
 - `tests/layout.spec.ts`: no horizontal overflow on any page at 320, 390, 768, 1024, 1440 and 1920 pixels, no text under 13 pixels, and the home page's layout shift.
-- `tests/behaviour.spec.ts`: the spoiler switch, the stack filter, the QUIRE export (a real PDF is downloaded and parsed), copy email, the mobile menu with keyboard and focus handling, page-to-page navigation, the wire sculpture, and what remains without JavaScript.
+- `tests/behaviour.spec.ts`: the live hero sculpture, the spoiler switch, the stack filter, the QUIRE export (a real PDF is downloaded and parsed), copy email, the mobile menu with keyboard and focus handling, page-to-page navigation, the wire sculpture, and what remains without JavaScript.
 
 ## Pages
 
@@ -39,8 +39,8 @@ The footer of every page says the site is tested for accessibility, layout, keyb
 - `src/site.config.ts`: name, contact links, résumé path, and the two repository locations (`TOOLS_REPO` and `siteSource`).
 - `src/data/projects.ts`: the single source for every project (descriptions, stacks, links, screenshots, case-study copy). `src/data/experience.ts` supplies the experience and education rows.
 - `src/components/`: `Navigation`, `Hero`, `Work` (the three detailed projects, with the spoiler demo and `QuireDemo`), `Experience`, `Skills`, `AboutIntro`, `Contact`, `Footer`, plus the shared `BrowserFrame`, `Icon`, `RebirthClip` and the About page's `WireStudy`.
-- `src/styles/global.css`: every style on the site. Tokens are at the top: one warm neutral ramp, one accent, a 4 px spacing grid, two type families (Instrument Sans and JetBrains Mono), one easing curve.
-- `src/scripts/navigation.ts`: the mobile menu and the current-page marker. Each interactive component carries its own small script.
+- `src/styles/global.css`: every style on the site. Tokens are at the top: one warm dark ramp, one ember accent, a 4 px spacing grid, two type families (Instrument Sans and JetBrains Mono), one easing curve.
+- `src/scripts/navigation.ts`: the mobile menu and the current-page marker. `wire.ts` draws the hero's wire sculpture live on a canvas (the same ring geometry as `src/lib/sculpture.ts`). `spotlight.ts` records the pointer position so CSS can light the panel under it. Each interactive component carries its own small script.
 - `src/lib/quire-pdf.js`: the QUIRE PDF engine. The home page imports it, with `pdf-lib` and `marked`, only when someone exports. `src/lib/sculpture.ts` draws the wire shapes as SVG paths at build time.
 - `src/assets/projects/`: real screenshots, captured from the live sites with `scripts/capture-tempest.mjs` and `scripts/capture-tools.mjs`.
 - `public/`: favicon, `robots.txt`, `ads.txt`, generated share images (`social-card.png`, `og-*.png`), `apple-touch-icon.png`, the résumé PDF, gameplay clips in `media/`, and `samples/quire-field-notes.pdf` (QUIRE's built-in sample exported from the live app, with its Markdown beside it).
@@ -48,7 +48,7 @@ The footer of every page says the site is tested for accessibility, layout, keyb
 ## Design rules
 
 - Controls that need JavaScript are rendered `hidden` and shown by their own script, so nothing on the page is a dead button without it. The content they switch between is all present in the HTML.
-- Nothing is hidden on load waiting for an animation. Motion is limited to hover and focus feedback, the menu, and a short fade between pages; `prefers-reduced-motion` removes it.
+- Nothing is hidden on load waiting for an animation. The movement is: the hero sculpture turning and the screenshot leaning with the pointer, screenshots settling into their frames as they scroll into view (CSS scroll-driven animation, where the browser supports it), a light that follows the pointer across panels, and a project's screenshot travelling to its own page. With `prefers-reduced-motion`, or without JavaScript, the sculpture is a still drawing and nothing moves.
 - Text is never smaller than 13 px, labels are sentence case, and headings use weight 500.
 - Every figure on the site (page counts, file sizes, spoiler-level counts) can be checked from a link next to it.
 

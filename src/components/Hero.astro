@@ -24,13 +24,19 @@ const count = numbers[projects.length] ?? String(projects.length);
       </div>
     </div>
     <div>
-      <div class="hero-visual">
-        <BrowserFrame image={tempest.image} alt={tempest.alt} url={tempest.live} loading="eager" sizes="(max-width: 800px) 86vw, 46vw" />
-        <a class="hero-sheet" href={quire.sample!.href} target="_blank" rel="noopener" aria-label="Open the sample PDF exported from QUIRE">
-          <Image src={quire.sample!.image} alt="" widths={[200, 320, 480]} sizes="(max-width: 800px) 28vw, 15vw" format="webp" quality={85} loading="eager" decoding="async" />
-        </a>
+      <div class="hero-stage" data-hero-stage>
+        <div class="hero-wire" aria-hidden="true">
+          <img src="/sculpture/ribbon.svg" width="520" height="520" alt="" decoding="async" />
+          <canvas data-wire></canvas>
+        </div>
+        <div class="hero-visual">
+          <BrowserFrame image={tempest.image} alt={tempest.alt} url={tempest.live} loading="eager" sizes="(max-width: 800px) 86vw, 40vw" name={`shot-${tempest.slug}`} />
+          <a class="hero-sheet" href={quire.sample!.href} target="_blank" rel="noopener" aria-label="Open the sample PDF exported from QUIRE">
+            <Image src={quire.sample!.image} alt="" widths={[200, 320, 480]} sizes="(max-width: 800px) 28vw, 13vw" format="webp" quality={85} loading="eager" decoding="async" />
+          </a>
+        </div>
       </div>
-      <p class="hero-caption"><a href="#tempest">Tempest Archive</a>, and page 1 of a PDF exported from <a href="#quire">QUIRE</a>.</p>
+      <p class="hero-caption"><a href="#tempest">Tempest Archive</a>, a PDF page exported from <a href="#quire">QUIRE</a>, and a wire sculpture <a href="/about#study-title">drawn in code</a>.</p>
     </div>
   </div>
   <dl class="facts">
@@ -40,3 +46,45 @@ const count = numbers[projects.length] ?? String(projects.length);
     <div><dt>Languages</dt><dd>{SITE.languages.map(language => language.label).join(', ')}</dd></div>
   </dl>
 </section>
+<script>
+  import { startWire } from '../scripts/wire';
+
+  // The sculpture and the tilt are extras: with reduced motion, or without JavaScript, the
+  // static drawing and a flat screenshot are what you get.
+  let stop: (() => void) | undefined;
+  function init() {
+    stop?.();
+    stop = undefined;
+    const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
+    if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = stage.querySelector<HTMLCanvasElement>('[data-wire]')!;
+    const stopWire = startWire(canvas, getComputedStyle(stage).getPropertyValue('--accent').trim() || '#f28b63');
+    stage.dataset.live = '';
+
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    const hero = stage.closest<HTMLElement>('.hero')!;
+    const lean = (event: PointerEvent) => {
+      if (!fine.matches) return;
+      const box = stage.getBoundingClientRect();
+      const x = (event.clientX - (box.left + box.width / 2)) / innerWidth;
+      const y = (event.clientY - (box.top + box.height / 2)) / innerHeight;
+      stage.style.setProperty('--ry', `${(x * 14).toFixed(2)}deg`);
+      stage.style.setProperty('--rx', `${(y * -10).toFixed(2)}deg`);
+    };
+    const settle = () => {
+      stage.style.removeProperty('--ry');
+      stage.style.removeProperty('--rx');
+    };
+    hero.addEventListener('pointermove', lean);
+    hero.addEventListener('pointerleave', settle);
+    stop = () => {
+      stopWire();
+      hero.removeEventListener('pointermove', lean);
+      hero.removeEventListener('pointerleave', settle);
+      delete stage.dataset.live;
+    };
+  }
+  init();
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('astro:before-swap', () => { stop?.(); stop = undefined; });
+</script>
