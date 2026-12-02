@@ -3,6 +3,8 @@ import { desktop, everyPage, loadWholePage, phone, widths } from './site';
 
 for (const width of widths) {
   test(`no page scrolls sideways at ${width}px`, async ({ page }) => {
+    // Every page is visited and its entrances are waited for, which takes a while on a slow machine.
+    test.setTimeout(90_000);
     await page.setViewportSize({ width, height: width < 600 ? 800 : 900 });
     for (const route of everyPage) {
       await page.goto(route);

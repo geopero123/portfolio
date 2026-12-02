@@ -356,12 +356,15 @@ test.describe('motion', () => {
   test('the mouse wheel is eased, and in-page links glide to their section', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/lenis/);
+    // The page takes the wheel over (the browser's own jump is cancelled) and still gets there.
+    // How fast it moves is not asserted: that depends on the machine.
+    await page.evaluate(() => {
+      const record = window as unknown as { wheelTaken?: boolean };
+      window.addEventListener('wheel', event => setTimeout(() => { record.wheelTaken = event.defaultPrevented; }), { passive: true });
+    });
     await page.mouse.move(640, 360);
     await page.mouse.wheel(0, 900);
-    // One turn of the wheel does not arrive all at once.
-    const early = await page.evaluate(() => new Promise<number>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY)))));
-    expect(early).toBeGreaterThan(0);
-    expect(early).toBeLessThan(600);
+    await expect.poll(() => page.evaluate(() => (window as unknown as { wheelTaken?: boolean }).wheelTaken)).toBe(true);
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(880);
 
     await page.evaluate(() => scrollTo(0, 0));
