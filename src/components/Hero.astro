@@ -11,12 +11,15 @@ const tempest = getProject('tempest-archive')!;
 const quire = getProject('quire')!;
 const numbers = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const count = numbers[projects.length] ?? String(projects.length);
+// The headline is split into words so each can rise into place. The words stay ordinary text.
+const first = 'Giorgi Giorgashvili, React developer.'.split(' ');
+const second = `I build web apps and browser tools, and all ${count} are live to try.`.split(' ');
 ---
 <section id="home" class="hero shell" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
       <p class="hero-kicker"><span lang="ka">გიორგი</span> · React developer in Tbilisi, open to remote roles</p>
-      <h1 id="hero-title">Giorgi Giorgashvili, React developer. <span>I build web apps and browser tools, and all {count} are live to try.</span></h1>
+      <h1 id="hero-title">{first.map((word, index) => <><span class="word" style={`--w:${index}`}><span>{word}</span></span>{' '}</>)}<span class="soft">{second.map((word, index) => <><span class="word" style={`--w:${index + first.length}`}><span>{word}</span></span>{' '}</>)}</span></h1>
       <p class="lead">The largest is <a href="#tempest">Tempest Archive</a>, a 304-page reference site that hides spoilers according to how far you have read. The tools convert files, edit PDFs and make QR codes on your own device.</p>
       <div class="actions">
         <a class="button button-primary" href="#projects">See the work <Icon name="down" /></a>

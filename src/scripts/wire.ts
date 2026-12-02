@@ -3,7 +3,7 @@
  * a canvas, so the rings can flow around the tube, the shape can breathe between the ribbon and the
  * plain torus, and the whole thing can lean toward the pointer.
  *
- * The first frame matches the static SVG underneath it, so switching from one to the other is invisible.
+ * It draws itself in over the first two seconds, ring after ring, and turns further as the page scrolls.
  */
 const RINGS = 48;
 const STEPS = 96;
@@ -51,8 +51,12 @@ export function startWire(canvas: HTMLCanvasElement, color: string): () => void 
     const morph = .5 - .5 * Math.cos(time * .24);
     const flow = time * .1;
     const phase = time * .32;
-    const pitch = .92 + Math.sin(time * .17) * .1 + leanY * .5;
-    const yaw = -.26 + Math.sin(time * .11) * .22 + leanX * .9;
+    const scrolled = Math.min(window.scrollY / 900, 1.6);
+    const pitch = .92 + Math.sin(time * .17) * .1 + leanY * .5 - scrolled * .35;
+    const yaw = -.26 + Math.sin(time * .11) * .22 + leanX * .9 + scrolled * 1.1;
+    // The entrance: each ring is drawn from its start to its end, the rings following one another.
+    const intro = Math.min(1, time / 2.2);
+    const drawn = 1 - Math.pow(1 - intro, 3);
     const roll = -.38 + time * .05;
     const cx = Math.cos(pitch), sx = Math.sin(pitch);
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
@@ -80,12 +84,13 @@ export function startWire(canvas: HTMLCanvasElement, color: string): () => void 
         pz[step] = z2;
       }
       // Lines nearer the viewer are brighter; that is all the shading there is.
-      for (let start = 0; start < STEPS; start += CHUNK) {
+      const reach = intro >= 1 ? STEPS : Math.round(Math.min(1, Math.max(0, drawn * 1.7 - ring / RINGS * .7)) * STEPS);
+      for (let start = 0; start < reach; start += CHUNK) {
         const near = (pz[start + CHUNK / 2] + 230) / 460;
         context!.globalAlpha = .1 + .62 * Math.min(1, Math.max(0, near));
         context!.beginPath();
         context!.moveTo(px[start], py[start]);
-        for (let step = start + 1; step <= start + CHUNK; step++) context!.lineTo(px[step], py[step]);
+        for (let step = start + 1; step <= Math.min(start + CHUNK, reach); step++) context!.lineTo(px[step], py[step]);
         context!.stroke();
       }
     }

@@ -122,7 +122,9 @@ p a:hover, dd a:hover { color: var(--accent); text-decoration-color: currentColo
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line-2);
 }
 .text-link:hover { color: var(--accent); text-decoration-color: currentColor; }
-.icon { width: 16px; height: 16px; flex: none; }
+.icon { width: 16px; height: 16px; flex: none; transition: transform .3s var(--ease); }
+a:hover > .icon-arrow, a:hover > span > .icon-arrow { transform: translate(2px, -2px); }
+a:hover > .icon-down { transform: translateY(3px); }
 
 /* ── Buttons ───────────────────────────────────────────────────── */
 .button {
@@ -180,7 +182,10 @@ p a:hover, dd a:hover { color: var(--accent); text-decoration-color: currentColo
 .hero-grid { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hero-kicker { margin-bottom: 20px; color: var(--ink-3); font-size: 15px; }
 .hero h1 { font-size: clamp(34px, 4.3vw, 54px); }
-.hero h1 span { display: block; color: var(--ink-3); }
+.hero h1 .soft { display: block; color: var(--ink-3); }
+/* Each word sits in its own clipped box, tall enough for descenders, and rises into it. */
+.word { display: inline-block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; vertical-align: bottom; }
+.word > span { display: inline-block; }
 .hero .lead { margin-top: 24px; max-width: 46ch; }
 .hero .actions { margin-top: 32px; }
 /* The stage: a live wire sculpture turning behind real work, which leans with the pointer. */
@@ -213,10 +218,13 @@ p a:hover, dd a:hover { color: var(--accent); text-decoration-color: currentColo
 .facts dd { margin-top: 4px; font-size: 15px; line-height: 1.5; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > *, .hero-stage { animation: rise .6s var(--ease) backwards; }
-  .hero-copy > :nth-child(2) { animation-delay: 50ms; }
-  .hero-copy > :nth-child(3) { animation-delay: 100ms; }
-  .hero-copy > :nth-child(4) { animation-delay: 150ms; }
+  .hero-copy > :not(h1), .hero-stage { animation: rise .6s var(--ease) backwards; }
+  .word > span { animation: word-up .9s var(--ease) backwards; animation-delay: calc(var(--w, 0) * 40ms + 80ms); }
+  @keyframes word-up { from { transform: translateY(115%); } }
+  /* With script on, the canvas draws the sculpture in; the still drawing is the fallback. */
+  .js .hero-wire img { opacity: 0; }
+  .hero-copy > :nth-child(3) { animation-delay: 520ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 620ms; }
   .hero-stage { animation-delay: 120ms; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 }
@@ -315,7 +323,8 @@ html:not(.js) .pdf-paper { grid-column: 1 / -1; max-width: 220px; }
 .more-head h3 { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.015em; }
 .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); overflow: hidden; }
 .card-shot { position: relative; display: block; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); background: var(--raised); overflow: hidden; }
-.card-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.card-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .7s var(--ease); }
+.card:hover .card-shot img { scale: 1.05; }
 .card-body { display: flex; flex: 1; flex-direction: column; padding: 20px; }
 .card-body h4 a:hover { color: var(--accent); }
 .card-tagline { margin-top: 2px; color: var(--ink-3); font-size: 14px; }
@@ -544,6 +553,24 @@ html:not(.js) .pdf-paper { grid-column: 1 / -1; max-width: 220px; }
   .card:hover { border-color: var(--line-2); }
 }
 
+/* Content below the first screen fades up as it arrives (see src/scripts/reveal.ts, which is
+   also what hides it: with no script, nothing here applies). */
+.will-reveal { opacity: 0; transform: translateY(28px); }
+.will-reveal.is-revealed {
+  opacity: 1; transform: none;
+  transition: opacity .8s var(--ease), transform .9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+@media print { .will-reveal { opacity: 1; transform: none; } }
+
+/* Project screenshots lean toward the pointer. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .feature .browser, .card-wide .card-shot {
+    transform: perspective(1200px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+    transition: transform .5s var(--ease);
+  }
+}
+
 /* Screenshots settle into their frames, and panels rise, as they scroll into view. Where the
    browser cannot tie an animation to scrolling, everything simply sits in place. */
 @media (prefers-reduced-motion: no-preference) {
@@ -552,10 +579,6 @@ html:not(.js) .pdf-paper { grid-column: 1 / -1; max-width: 220px; }
       animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 42%;
     }
     .hero .browser-screen > img { animation: none; }
-    .feature-grid > :last-child, .more .card, .study-stage {
-      animation: lift linear both; animation-timeline: view(); animation-range: entry 0% entry 80%;
-    }
     @keyframes settle { from { transform: scale(1.14); } }
-    @keyframes lift { from { transform: translateY(40px); } }
   }
 }

@@ -3,7 +3,7 @@
 interface Props { name?: "arrow" | "down" | "github" | "code" }
 const { name = "arrow" } = Astro.props;
 ---
-<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class={`icon icon-${name}`} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   {name === "arrow" && <path d="M6 18 18 6M8 6h10v10" />}
   {name === "down" && <path d="M12 4v16m-6-6 6 6 6-6" />}
   {name === "code" && <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18" />}

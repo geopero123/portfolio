@@ -292,6 +292,59 @@ test.describe('hero stage', () => {
   });
 });
 
+test.describe('motion', () => {
+  test('the headline is split into words for the eye only', async ({ page }) => {
+    await page.goto('/');
+    const title = page.getByRole('heading', { level: 1 });
+    await expect(title).toHaveText('Giorgi Giorgashvili, React developer. I build web apps and browser tools, and all eight are live to try.');
+    await expect(page.getByRole('heading', { level: 1, name: /^Giorgi Giorgashvili, React developer\. I build web apps/ })).toBeVisible();
+    // Once the words have risen, none is left clipped out of its box.
+    await expect.poll(() => title.locator('.word > span').evaluateAll(words => words.every(word => getComputedStyle(word).transform === 'none' && !word.getAnimations().length))).toBe(true);
+  });
+
+  test('content below the first screen arrives as it is scrolled to', async ({ page }) => {
+    await page.goto('/');
+    const waiting = page.locator('.will-reveal:not(.is-revealed)');
+    await expect.poll(() => waiting.count()).toBeGreaterThan(10);
+    // Nothing on the first screen was hidden to make an entrance.
+    expect(await page.locator('.will-reveal').evaluateAll(items => items.filter(item => item.getBoundingClientRect().top < innerHeight * .9).length)).toBe(0);
+
+    const card = page.locator('.tool-grid .card').first();
+    await expect(card).toHaveCSS('opacity', '0');
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toHaveClass(/is-revealed/);
+    await expect(card).toHaveCSS('opacity', '1');
+  });
+
+  test('the reveal still works after moving to another page', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }).click();
+    await expect(page).toHaveURL('/about');
+    const last = page.locator('.will-reveal').last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toHaveClass(/is-revealed/);
+    await expect(last).toHaveCSS('opacity', '1');
+    // Going back, nothing that was already hidden stays that way.
+    await page.goBack();
+    await expect(page).toHaveURL('/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('React developer');
+    await expect(page.locator('#contact')).toBeAttached();
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(page.locator('#contact .contact-grid > *').first()).toHaveCSS('opacity', '1');
+  });
+
+  test('a project screenshot leans toward the pointer and settles when it leaves', async ({ page }) => {
+    await page.goto('/');
+    const frame = page.locator('.feature .browser').first();
+    await frame.scrollIntoViewIfNeeded();
+    const lean = () => frame.evaluate(element => (element as HTMLElement).style.getPropertyValue('--ty'));
+    await frame.hover({ position: { x: 30, y: 30 } });
+    await expect.poll(lean).toMatch(/^-.*deg$/);
+    await page.mouse.move(2, 2);
+    await expect.poll(lean).toBe('');
+  });
+});
+
 test.describe('gameplay clip', () => {
   test('loads only when it scrolls into view', async ({ page }) => {
     await page.goto('/');
@@ -313,6 +366,8 @@ test.describe('gameplay clip', () => {
       // The sculpture stays a still drawing and the screenshot does not lean.
       await expect(page.locator('[data-hero-stage]')).not.toHaveAttribute('data-live');
       await expect(page.locator('.hero-wire img')).toBeVisible();
+      // Nothing waits below the fold to fade in.
+      await expect(page.locator('.will-reveal')).toHaveCount(0);
       expect(await page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
@@ -340,6 +395,9 @@ test.describe('without JavaScript', () => {
     // The sculpture is a still drawing instead of a blank canvas.
     await expect(page.locator('.hero-wire img')).toBeVisible();
     await expect(page.locator('[data-hero-stage]')).not.toHaveAttribute('data-live');
+    // Nothing is hidden waiting for a script to reveal it.
+    await expect(page.locator('.will-reveal')).toHaveCount(0);
+    await expect(page.locator('#contact').getByRole('heading').first()).toHaveCSS('opacity', '1');
   });
 
   test('a phone still gets the navigation links', async ({ page }) => {

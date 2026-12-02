@@ -79,9 +79,13 @@ const graph: Record<string, unknown>[] = isHome
     <script>
       import { initNavigation } from '../scripts/navigation';
       import { initSpotlight } from '../scripts/spotlight';
+      import { initReveal, initTilt } from '../scripts/reveal';
       initNavigation();
       initSpotlight();
-      document.addEventListener('astro:page-load', initNavigation);
+      const perPage = () => { initNavigation(); initReveal(); initTilt(); };
+      initReveal();
+      initTilt();
+      document.addEventListener('astro:page-load', perPage);
     </script>
   </body>
 </html>
