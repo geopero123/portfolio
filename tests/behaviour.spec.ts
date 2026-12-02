@@ -278,9 +278,46 @@ test.describe('hero stage', () => {
     await page.waitForTimeout(400);
     expect((await sample()).print).not.toBe(first.print);
 
+    // At the top of the page it is a sculpture in the hero, so the left edge of the screen is clear.
+    const leftEdge = () => page.locator('[data-wire]').evaluate(element => {
+      const canvas = element as HTMLCanvasElement;
+      const data = canvas.getContext('2d')!.getImageData(0, 0, Math.round(canvas.width * .12), canvas.height).data;
+      let inked = 0;
+      for (let index = 3; index < data.length; index += 4) if (data[index]) inked += 1;
+      return inked;
+    });
+    expect(await leftEdge()).toBe(0);
+
     const box = (await stage.boundingBox())!;
     await page.mouse.move(box.x + box.width * .9, box.y + box.height * .2);
     await expect.poll(() => stage.evaluate(element => (element as HTMLElement).style.getPropertyValue('--ry'))).toMatch(/deg$/);
+  });
+
+  test('the sculpture unwinds into a ribbon that runs behind the rest of the page', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-wire]')).toHaveAttribute('data-live', '');
+    await page.evaluate(() => scrollTo(0, 2400));
+    // Unwound, its lines cross the whole screen, left edge included.
+    await expect.poll(() => page.locator('[data-wire]').evaluate(element => {
+      const canvas = element as HTMLCanvasElement;
+      const data = canvas.getContext('2d')!.getImageData(0, 0, Math.round(canvas.width * .12), canvas.height).data;
+      let inked = 0;
+      for (let index = 3; index < data.length; index += 4) if (data[index]) inked += 1;
+      return inked;
+    })).toBeGreaterThan(500);
+    // It is behind the page and never in the way of a click.
+    await expect(page.locator('[data-wire]')).toHaveCSS('pointer-events', 'none');
+    await expect(page.locator('[data-wire]')).toHaveCSS('z-index', '-1');
+  });
+
+  test('the main button is drawn toward the pointer and lets go', async ({ page }) => {
+    await page.goto('/');
+    const button = page.locator('.hero .button-primary');
+    const shift = () => button.evaluate(element => (element as HTMLElement).style.translate);
+    await button.hover({ position: { x: 6, y: 6 } });
+    await expect.poll(shift).toMatch(/^-.*px/);
+    await page.mouse.move(2, 400);
+    await expect.poll(shift).toBe('');
   });
 
   test('panels light up under the pointer', async ({ page }) => {
@@ -314,6 +351,44 @@ test.describe('motion', () => {
     await card.scrollIntoViewIfNeeded();
     await expect(card).toHaveClass(/is-revealed/);
     await expect(card).toHaveCSS('opacity', '1');
+  });
+
+  test('each kind of content has its own entrance', async ({ page }) => {
+    await page.goto('/');
+    await expect.poll(() => page.locator('[data-reveal]').count()).toBeGreaterThan(10);
+    const kinds = await page.locator('[data-reveal]').evaluateAll(items => [...new Set(items.map(item => (item as HTMLElement).dataset.reveal))].sort());
+    expect(kinds).toEqual(['chain', 'deal', 'load', 'mask', 'print', 'rise', 'unfold', 'wipe']);
+    // Whatever the entrance, waiting is plain transparency, so the page can tell when it is in view.
+    expect(await page.locator('.will-reveal:not(.is-revealed)').evaluateAll(items => items.every(item => getComputedStyle(item).opacity === '0' && getComputedStyle(item).clipPath === 'none'))).toBe(true);
+  });
+
+  test('a browser frame loads its page when it is scrolled to', async ({ page }) => {
+    await page.goto('/');
+    const frame = page.locator('.feature .browser[data-reveal="load"]').last();
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame).toHaveClass(/is-revealed/);
+    const cover = () => frame.locator('.browser-screen').evaluate(element => getComputedStyle(element, '::after').transform);
+    // The page starts covered, and the cover is gone once the frame has "loaded".
+    await frame.evaluate(element => Promise.all(element.getAnimations({ subtree: true }).filter(animation => animation.timeline === document.timeline).map(animation => animation.finished)));
+    expect(await cover()).toBe('matrix(1, 0, 0, 0, 0, 0)');
+    await expect(frame).toHaveCSS('opacity', '1');
+    await expect(frame.locator('.browser-url')).toHaveCSS('clip-path', 'none');
+  });
+
+  test('a paragraph lights up word by word as it is read, and stays text', async ({ page }) => {
+    await page.goto('/');
+    const paragraph = page.locator('.about-copy > p').first();
+    const text = 'I\'m Giorgi, and most people call me Gio. I started with C++ and algorithms at Mziuri programming school in 2019, and moved to the web in 2024.';
+    await expect(paragraph).toHaveText(text);
+    const words = paragraph.locator('.lw');
+    expect(await words.count()).toBeGreaterThan(20);
+    await expect(paragraph.locator('.lw.on')).toHaveCount(0);
+    await paragraph.evaluate(element => scrollTo(0, element.getBoundingClientRect().top + scrollY - innerHeight * .8));
+    await expect.poll(() => paragraph.locator('.lw.on').count()).toBeGreaterThan(0);
+    expect(await paragraph.locator('.lw.on').count()).toBeLessThan(await words.count());
+    await paragraph.evaluate(element => scrollTo(0, element.getBoundingClientRect().top + scrollY - 120));
+    await expect(paragraph.locator('.lw:not(.on)')).toHaveCount(0);
+    await expect(paragraph).toHaveText(text);
   });
 
   test('the reveal still works after moving to another page', async ({ page }) => {
@@ -366,8 +441,10 @@ test.describe('gameplay clip', () => {
       // The sculpture stays a still drawing and the screenshot does not lean.
       await expect(page.locator('[data-hero-stage]')).not.toHaveAttribute('data-live');
       await expect(page.locator('.hero-wire img')).toBeVisible();
-      // Nothing waits below the fold to fade in.
+      // Nothing waits below the fold to make an entrance, and no paragraph is dimmed.
       await expect(page.locator('.will-reveal')).toHaveCount(0);
+      await expect(page.locator('.lw')).toHaveCount(0);
+      await expect(page.locator('[data-wire]')).not.toHaveAttribute('data-live');
       expect(await page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
@@ -397,6 +474,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('[data-hero-stage]')).not.toHaveAttribute('data-live');
     // Nothing is hidden waiting for a script to reveal it.
     await expect(page.locator('.will-reveal')).toHaveCount(0);
+    await expect(page.locator('.lw')).toHaveCount(0);
     await expect(page.locator('#contact').getByRole('heading').first()).toHaveCSS('opacity', '1');
   });
 

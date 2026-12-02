@@ -79,12 +79,12 @@ const graph: Record<string, unknown>[] = isHome
     <script>
       import { initNavigation } from '../scripts/navigation';
       import { initSpotlight } from '../scripts/spotlight';
-      import { initReveal, initTilt } from '../scripts/reveal';
+      import { initLit, initMagnet, initReveal, initTilt } from '../scripts/reveal';
       initNavigation();
       initSpotlight();
-      const perPage = () => { initNavigation(); initReveal(); initTilt(); };
-      initReveal();
-      initTilt();
+      const motion = () => { initReveal(); initLit(); initTilt(); initMagnet(); };
+      const perPage = () => { initNavigation(); motion(); };
+      motion();
       document.addEventListener('astro:page-load', perPage);
     </script>
   </body>

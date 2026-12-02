@@ -133,6 +133,7 @@ a:hover > .icon-down { transform: translateY(3px); }
   border: 1px solid var(--line-2); border-radius: var(--r-m);
   color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1;
   white-space: nowrap;
+  transition: translate .4s var(--ease);
 }
 .button:hover { background: var(--raised); }
 .button:active { transform: scale(.98); }
@@ -191,10 +192,12 @@ a:hover > .icon-down { transform: translateY(3px); }
 /* The stage: a live wire sculpture turning behind real work, which leans with the pointer. */
 .hero-stage { position: relative; aspect-ratio: 1 / 1.06; perspective: 1400px; }
 .hero-wire { position: absolute; top: 0; right: 0; width: 100%; aspect-ratio: 1; pointer-events: none; }
-.hero-wire img, .hero-wire canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-wire canvas { opacity: 0; }
-.hero-stage[data-live] .hero-wire canvas { opacity: 1; }
+.hero-wire img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-stage[data-live] .hero-wire img { opacity: 0; }
+/* The live sculpture is drawn on one canvas behind the whole page (see src/scripts/wire.ts). */
+.thread { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); }
+.thread[data-live] { opacity: 1; }
+@media print { .thread { display: none; } }
 .hero-visual {
   position: absolute; left: 0; bottom: 0; width: 70%;
   padding: 0 0 7% 8%;
@@ -226,12 +229,15 @@ a:hover > .icon-down { transform: translateY(3px); }
   .hero-copy > :nth-child(3) { animation-delay: 520ms; }
   .hero-copy > :nth-child(4) { animation-delay: 620ms; }
   .hero-stage { animation-delay: 120ms; }
+  /* The frame types its address, and the PDF page feeds out from under it. */
+  .hero .browser-url { animation: type .7s steps(var(--n, 16)) .7s backwards; }
+  .hero-sheet { animation: feed 1.1s cubic-bezier(.3, .7, .2, 1) 1.1s backwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 }
 
 /* ── Browser frame ─────────────────────────────────────────────── */
 .browser { border: 1px solid var(--line-2); border-radius: var(--r-m); background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
-.browser-bar { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+.browser-bar { position: relative; display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-bottom: 1px solid var(--line); }
 .browser-dots { display: flex; gap: 6px; }
 .browser-dots i { width: 8px; height: 8px; border: 1px solid var(--line-2); border-radius: 50%; }
 .browser-url { min-width: 0; overflow: hidden; color: var(--ink-3); font-family: var(--mono); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
@@ -553,15 +559,79 @@ html:not(.js) .pdf-paper { grid-column: 1 / -1; max-width: 220px; }
   .card:hover { border-color: var(--line-2); }
 }
 
-/* Content below the first screen fades up as it arrives (see src/scripts/reveal.ts, which is
-   also what hides it: with no script, nothing here applies). */
-.will-reveal { opacity: 0; transform: translateY(28px); }
-.will-reveal.is-revealed {
-  opacity: 1; transform: none;
-  transition: opacity .8s var(--ease), transform .9s var(--ease);
-  transition-delay: calc(var(--i, 0) * 70ms);
+/* ── Entrances ─────────────────────────────────────────────────── */
+/* What is below the first screen arrives as it is scrolled to, each kind of thing in its own
+   way. src/scripts/reveal.ts adds .will-reveal and data-reveal, and only to what is off screen,
+   so with no script (or with reduced motion) nothing here applies and nothing is hidden. */
+.will-reveal { --delay: calc(var(--i, 0) * 80ms); }
+/* Waiting is always plain transparency: an element clipped to nothing never counts as in view. */
+.will-reveal:not(.is-revealed) { opacity: 0; }
+.will-reveal.is-revealed { animation: .9s var(--ease) var(--delay) backwards; }
+
+/* rise: plain text fades up. */
+[data-reveal="rise"].is-revealed { animation-name: rise-in; }
+@keyframes rise-in { from { opacity: 0; translate: 0 28px; } }
+
+/* mask: a heading rises out of its own baseline. */
+[data-reveal="mask"].is-revealed { animation-name: mask-up; animation-duration: 1s; }
+@keyframes mask-up { from { clip-path: inset(0 -5% 100% -5%); translate: 0 100%; } to { clip-path: inset(0 -5% -20% -5%); translate: 0 0; } }
+
+/* wipe: a row is drawn across from the left, its rule first, and its contents follow. */
+[data-reveal="wipe"].is-revealed { animation-name: wipe; animation-duration: 1.1s; }
+[data-reveal="wipe"].is-revealed > * { animation: slide-in .9s var(--ease) calc(var(--delay) + 140ms) backwards; }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes slide-in { from { opacity: 0; translate: -24px 0; } }
+/* The tags in a stack layer pop in one at a time behind the wipe. */
+.stack-layer.is-revealed .tags li { animation: pop .55s cubic-bezier(.34, 1.56, .64, 1) calc(var(--delay) + var(--n, 0) * 45ms + 280ms) backwards; }
+@keyframes pop { from { opacity: 0; scale: .5; } }
+
+/* deal: a card tips up into place from lying flat. */
+[data-reveal="deal"].is-revealed { animation-name: deal; animation-duration: 1s; transform-origin: 50% 100%; }
+@keyframes deal {
+  from { opacity: 0; transform: perspective(1100px) rotateX(32deg) translateY(56px) scale(.92); }
+  to { opacity: 1; transform: perspective(1100px) rotateX(0deg) translateY(0) scale(1); }
 }
-@media print { .will-reveal { opacity: 1; transform: none; } }
+
+/* unfold: a panel opens from its middle. */
+[data-reveal="unfold"].is-revealed { animation-name: unfold; animation-duration: 1.1s; }
+@keyframes unfold {
+  from { opacity: 0; clip-path: inset(46% 0 46% 0 round 14px); }
+  25% { opacity: 1; }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 14px); }
+}
+
+/* load: a browser frame appears, types its address, runs a progress bar and paints the page. */
+[data-reveal="load"].is-revealed { animation-name: frame-in; animation-duration: .5s; }
+[data-reveal="load"] .browser-bar::after { content: ""; position: absolute; inset: auto 0 -1px 0; height: 2px; background: var(--accent); transform-origin: 0 50%; opacity: 0; }
+[data-reveal="load"] .browser-screen::after { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--raised); transform-origin: 50% 100%; transform: scaleY(0); pointer-events: none; }
+[data-reveal="load"].is-revealed .browser-url { animation: type .6s steps(var(--n, 16)) calc(var(--delay) + .3s) backwards; }
+[data-reveal="load"].is-revealed .browser-bar::after { animation: progress 1.1s var(--ease) calc(var(--delay) + .35s) backwards; }
+[data-reveal="load"].is-revealed .browser-screen::after { animation: paint .9s var(--ease) calc(var(--delay) + 1s) backwards; }
+@keyframes frame-in { from { opacity: 0; scale: .97; } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes progress { from { transform: scaleX(0); opacity: 1; } 75% { transform: scaleX(1); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
+@keyframes paint { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+
+/* chain: the steps of a pipeline run one after another, each lit as it starts. */
+[data-reveal="chain"].is-revealed li { animation: step-in .5s var(--ease) calc(var(--n, 0) * 150ms + 150ms) backwards; }
+[data-reveal="chain"].is-revealed li span { animation: spark 1s ease-out calc(var(--n, 0) * 150ms + 150ms) backwards; }
+@keyframes step-in { from { opacity: 0; translate: -14px 0; } }
+@keyframes spark { from, 35% { border-color: var(--accent); color: var(--accent); } }
+
+/* print: the PDF sheet feeds out of a slot at its top edge, then its label appears. */
+[data-reveal="print"].is-revealed img { animation: feed 1.3s cubic-bezier(.3, .7, .2, 1) var(--delay) backwards; }
+[data-reveal="print"].is-revealed > :not(img) { animation: rise-in .6s var(--ease) calc(var(--delay) + .9s) backwards; }
+@keyframes feed { from { clip-path: inset(100% -30% -30% -30%); translate: 0 -100%; } to { clip-path: inset(0 -30% -30% -30%); translate: 0 0; } }
+
+/* Paragraphs light up word by word as they are read (reveal.ts wraps the words). */
+.lw { color: var(--ink-3); transition: color .5s var(--ease); }
+.lw.on { color: var(--ink); }
+
+@media print {
+  .will-reveal, .will-reveal * { opacity: 1 !important; clip-path: none !important; animation: none !important; }
+  .will-reveal ::after { display: none; }
+  .lw { color: inherit; }
+}
 
 /* Project screenshots lean toward the pointer. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -579,6 +649,16 @@ html:not(.js) .pdf-paper { grid-column: 1 / -1; max-width: 220px; }
       animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 42%;
     }
     .hero .browser-screen > img { animation: none; }
+    /* A hairline under the header fills as the page is read. */
+    .site-header::after {
+      content: ""; position: absolute; inset: auto 0 -1px 0; height: 1px; background: var(--accent);
+      transform-origin: 0 50%; transform: scaleX(0);
+      animation: read linear both; animation-timeline: scroll(root);
+    }
+    @keyframes read { to { transform: scaleX(1); } }
+    /* The contact band grows from a rounded card to the full width as it comes up. */
+    .contact { animation: ember linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes ember { from { clip-path: inset(36% 12% 0 12% round 40px 40px 0 0); } to { clip-path: inset(0 0 0 0 round 0 0 0 0); } }
     @keyframes settle { from { transform: scale(1.14); } }
   }
 }

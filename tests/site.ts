@@ -23,9 +23,12 @@ export async function loadWholePage(page: Page) {
       await new Promise(resolve => setTimeout(resolve, 40));
     }
     scrollTo(0, 0);
-    // Let the scroll reveals finish, so nothing is measured or checked half-faded.
+    // Let the entrances finish, so nothing is measured or checked half-way in. Animations tied
+    // to scrolling have no end to wait for, so only those on the document's own clock count.
     await new Promise(resolve => setTimeout(resolve, 60));
-    await Promise.all(document.getAnimations().filter(animation => animation instanceof CSSTransition).map(animation => animation.finished.catch(() => null)));
+    await Promise.all(document.getAnimations()
+      .filter(animation => animation.timeline === document.timeline && Number.isFinite(Number(animation.effect?.getComputedTiming().endTime)))
+      .map(animation => animation.finished.catch(() => null)));
     await Promise.all([...document.images].map(image => image.complete ? null : new Promise(resolve => {
       image.addEventListener('load', resolve, { once: true });
       image.addEventListener('error', resolve, { once: true });

@@ -15,6 +15,7 @@ const count = numbers[projects.length] ?? String(projects.length);
 const first = 'Giorgi Giorgashvili, React developer.'.split(' ');
 const second = `I build web apps and browser tools, and all ${count} are live to try.`.split(' ');
 ---
+<canvas class="thread" data-wire aria-hidden="true"></canvas>
 <section id="home" class="hero shell" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
@@ -30,7 +31,6 @@ const second = `I build web apps and browser tools, and all ${count} are live to
       <div class="hero-stage" data-hero-stage>
         <div class="hero-wire" aria-hidden="true">
           <img src="/sculpture/ribbon.svg" width="520" height="520" alt="" decoding="async" />
-          <canvas data-wire></canvas>
         </div>
         <div class="hero-visual">
           <BrowserFrame image={tempest.image} alt={tempest.alt} url={tempest.live} loading="eager" sizes="(max-width: 800px) 86vw, 40vw" name={`shot-${tempest.slug}`} />
@@ -53,16 +53,18 @@ const second = `I build web apps and browser tools, and all ${count} are live to
   import { startWire } from '../scripts/wire';
 
   // The sculpture and the tilt are extras: with reduced motion, or without JavaScript, the
-  // static drawing and a flat screenshot are what you get.
+  // static drawing and a flat screenshot are what you get. The canvas covers the whole screen
+  // behind the page, because the sculpture unwinds into a ribbon that follows the reader down.
   let stop: (() => void) | undefined;
   function init() {
     stop?.();
     stop = undefined;
     const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
     if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const canvas = stage.querySelector<HTMLCanvasElement>('[data-wire]')!;
-    const stopWire = startWire(canvas, getComputedStyle(stage).getPropertyValue('--accent').trim() || '#f28b63');
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-wire]')!;
+    const stopWire = startWire(canvas, stage.querySelector<HTMLElement>('.hero-wire')!, getComputedStyle(stage).getPropertyValue('--accent').trim() || '#f28b63');
     stage.dataset.live = '';
+    canvas.dataset.live = '';
 
     const fine = matchMedia('(hover: hover) and (pointer: fine)');
     const hero = stage.closest<HTMLElement>('.hero')!;
@@ -85,6 +87,7 @@ const second = `I build web apps and browser tools, and all ${count} are live to
       hero.removeEventListener('pointermove', lean);
       hero.removeEventListener('pointerleave', settle);
       delete stage.dataset.live;
+      delete canvas.dataset.live;
     };
   }
   init();

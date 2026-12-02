@@ -22,7 +22,7 @@ const style = [aspect && `--aspect:${aspect}`, name && `view-transition-name:${n
 <div class="browser" style={style}>
   <div class="browser-bar" aria-hidden="true">
     <span class="browser-dots"><i></i><i></i><i></i></span>
-    <span class="browser-url">{host}</span>
+    <span class="browser-url" style={`--n:${host.length}`}>{host}</span>
   </div>
   <div class="browser-screen">
     <Image src={image} alt={alt} widths={widths} sizes={sizes} format="webp" quality={82} loading={loading} fetchpriority={loading === 'eager' ? 'high' : undefined} decoding="async" />
