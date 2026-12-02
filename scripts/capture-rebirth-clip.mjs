@@ -1,4 +1,4 @@
-// From the repository root: PW_CHANNEL= node scripts/capture-rebirth-clip.mjs
+// From the repository root: node scripts/capture-rebirth-clip.mjs
 // Review frames 60, 180, 300, 420 and 540 before encoding or publishing.
 import { chromium } from '@playwright/test';
 import { createHash } from 'node:crypto';

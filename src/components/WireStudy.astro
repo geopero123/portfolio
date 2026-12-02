@@ -1,0 +1,57 @@
+---
+import { RING_COUNT, sculptureShapes, wireArtwork } from '../lib/sculpture';
+import { siteFile } from '../site.config';
+import Icon from './Icon.astro';
+/** An experiment, labelled as one: three wire shapes drawn as SVG paths when the site is built. */
+---
+<div class="study" data-study>
+  <div class="study-stage" data-study-stage>
+    <div class="sculpture" data-sculpture role="img" aria-label={`Wire sculpture: ${sculptureShapes[0].name}`}>
+      <svg class="sculpture-layer is-active" data-shape-layer={sculptureShapes[0].id} viewBox="0 0 520 520" aria-hidden="true">
+        <Fragment set:html={wireArtwork(sculptureShapes[0].id)} />
+      </svg>
+      {sculptureShapes.slice(1).map(({ id }) => (
+        <img class="sculpture-layer" data-shape-layer={id} src={`/sculpture/${id}.svg`} width="520" height="520" alt="" decoding="async" loading="lazy" />
+      ))}
+    </div>
+  </div>
+  <div>
+    <p>Each shape is {RING_COUNT} rings, projected from 3D to flat SVG paths when the site is built, so the browser only draws lines. Nothing is computed while you look at it, apart from a small tilt that follows the pointer.</p>
+    <div class="segmented" role="group" aria-label="Sculpture shape" data-study-shapes hidden>
+      {sculptureShapes.map(({ id, name }, index) => <button type="button" data-shape={id} aria-pressed={index === 0 ? 'true' : 'false'}>{name}</button>)}
+    </div>
+    <p class="inline-links"><a href={siteFile('src/lib/sculpture.ts')} target="_blank" rel="noopener noreferrer">Read sculpture.ts <Icon name="code" /></a></p>
+  </div>
+</div>
+<script>
+  function init() {
+    const study = document.querySelector<HTMLElement>('[data-study]');
+    if (!study || study.dataset.ready) return;
+    study.dataset.ready = '1';
+    const stage = study.querySelector<HTMLElement>('[data-study-stage]')!;
+    const model = study.querySelector<HTMLElement>('[data-sculpture]')!;
+    const layers = [...study.querySelectorAll<HTMLElement | SVGElement>('[data-shape-layer]')];
+    const buttons = [...study.querySelectorAll<HTMLButtonElement>('[data-shape]')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      layers.forEach(layer => layer.classList.toggle('is-active', (layer as HTMLElement).dataset.shapeLayer === button.dataset.shape));
+      model.setAttribute('aria-label', `Wire sculpture: ${button.textContent}`);
+    }));
+    stage.addEventListener('pointermove', event => {
+      if (!fine.matches || reduced.matches) return;
+      const rect = stage.getBoundingClientRect();
+      model.style.setProperty('--yaw', `${(((event.clientX - rect.left) / rect.width - .5) * 24).toFixed(1)}deg`);
+      model.style.setProperty('--pitch', `${(((event.clientY - rect.top) / rect.height - .5) * -18).toFixed(1)}deg`);
+    });
+    stage.addEventListener('pointerleave', () => {
+      model.style.removeProperty('--yaw');
+      model.style.removeProperty('--pitch');
+    });
+    study.querySelector<HTMLElement>('[data-study-shapes]')?.removeAttribute('hidden');
+  }
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

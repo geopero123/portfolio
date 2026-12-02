@@ -1,0 +1,24 @@
+---
+const practices = [
+  'I send written updates at the end of each working day.',
+  'I ask questions in chat or email.',
+  'I ship work in small, reviewable pieces.',
+  'I reply within one working day.',
+];
+---
+<section id="about" class="shell section section-rule" aria-labelledby="about-title">
+  <div class="about-grid">
+    <div class="about-copy">
+      <h2 id="about-title">A bit about me</h2>
+      <p>I'm Giorgi, and most people call me Gio. I started with C++ and algorithms at Mziuri programming school in 2019, and moved to the web in 2024.</p>
+      <p>For 19 months I worked full-stack on a Georgian booking platform for sports venues, in Next.js, MUI and Laravel. In 2026 I started building and shipping my own products, which are the projects on this page.</p>
+      <a href="/about" class="text-link">More about how I build</a>
+    </div>
+    <div class="practices">
+      <h3>Working with me remotely</h3>
+      <ol>
+        {practices.map(practice => <li>{practice}</li>)}
+      </ol>
+    </div>
+  </div>
+</section>

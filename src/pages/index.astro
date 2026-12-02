@@ -3,26 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import Work from '../components/Work.astro';
 import Experience from '../components/Experience.astro';
-import HowIWork from '../components/HowIWork.astro';
 import Skills from '../components/Skills.astro';
-import About from '../components/About.astro';
-import Marquee from '../components/Marquee.astro';
+import AboutIntro from '../components/AboutIntro.astro';
 import Contact from '../components/Contact.astro';
-import QualityStrip from '../components/QualityStrip.astro';
 ---
-<Layout page="home">
+<Layout>
   <Hero />
   <Work />
-  <Marquee />
-  <Experience n="02" />
-  <HowIWork />
+  <Experience />
   <Skills />
-  <About />
+  <AboutIntro />
   <Contact />
-  <QualityStrip />
 </Layout>
-<script>
-  import { initSculpture } from '../scripts/homepage';
-  initSculpture();
-  document.addEventListener('astro:page-load', initSculpture);
-</script>

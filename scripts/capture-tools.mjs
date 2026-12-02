@@ -3,19 +3,19 @@
 // Usage: node scripts/capture-tools.mjs [outDir] [name ...]
 //   node scripts/capture-tools.mjs                       all projects
 //   node scripts/capture-tools.mjs src/assets/projects rebirth siteforge   only those
-// Set PW_CHANNEL= (empty) to use Playwright's bundled Chromium instead of installed Chrome.
+// Uses Playwright's bundled Chromium. Set PW_CHANNEL=chrome or PW_CHANNEL=msedge to use an installed browser.
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
 const [out = 'src/assets/projects', ...only] = process.argv.slice(2);
 await mkdir(out, { recursive: true });
-const channel = process.env.PW_CHANNEL ?? 'chrome';
+const channel = process.env.PW_CHANNEL ?? '';
 // The game renders with WebGL; software GL keeps headless captures working without a GPU.
 const browser = await chromium.launch({ ...(channel ? { channel } : {}), headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
 const tools = [
   ['quire', 'https://quire.madebygio.dev/'],
-  ['kilo', 'https://kilo.madebygio.dev/'],
+  ['smaller', 'https://kilo.madebygio.dev/'],
   ['folio', 'https://folio.madebygio.dev/'],
   ['convert', 'https://convert.madebygio.dev/'],
   ['qr', 'https://qr.madebygio.dev/'],
@@ -26,7 +26,7 @@ const tools = [
 
 for (const [name, url, settle = 1500, scale = 2] of tools) {
   if (only.length && !only.includes(name)) continue;
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale, colorScheme: 'dark' });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale, colorScheme: 'light' });
   const page = await ctx.newPage();
   await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => page.waitForLoadState('load'));
   await page.evaluate(() => document.fonts.ready);

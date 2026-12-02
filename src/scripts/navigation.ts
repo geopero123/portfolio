@@ -1,6 +1,6 @@
 /**
- * Header behaviour. The header persists across page transitions, so this runs once
- * and re-syncs on `astro:page-load`.
+ * Header behaviour: the mobile menu and the current-section marker.
+ * The header persists across page transitions, so this binds once and re-syncs on each page load.
  */
 export function initNavigation() {
   const found = document.querySelector<HTMLElement>('[data-header]');
@@ -8,134 +8,67 @@ export function initNavigation() {
   const header: HTMLElement = found;
   header.dataset.ready = '1';
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = header.querySelector<HTMLElement>('#mobile-menu');
   const navLinks = [...header.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
-  const indicator = header.querySelector<HTMLElement>('[data-nav-indicator]');
-  const progress = header.querySelector<HTMLElement>('[data-scroll-progress]');
-  const wordmark = header.querySelector<HTMLElement>('[data-wordmark]');
-  const main = () => document.querySelector<HTMLElement>('main');
-  const footer = () => document.querySelector<HTMLElement>('footer');
-  let sections: HTMLElement[] = [];
+  const outside = () => document.querySelectorAll<HTMLElement>('main, .checks, .site-footer');
   let menuOpen = false;
 
-  header.classList.add('is-fixed');
-
-  // ── Mobile menu ────────────────────────────────────────────────
-  function closeMenu(returnFocus = false) {
-    if (!menu || !toggle) return;
-    menu.hidden = true;
-    menuOpen = false;
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open menu');
-    document.body.classList.remove('menu-open');
-    main()?.removeAttribute('inert');
-    footer()?.removeAttribute('inert');
-    if (returnFocus) toggle.focus();
+  function setMenu(open: boolean, returnFocus = false) {
+    if (!menu || !toggle || open === menuOpen) return;
+    menuOpen = open;
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+    document.body.classList.toggle('menu-open', open);
+    outside().forEach(el => el.toggleAttribute('inert', open));
+    if (open) menu.querySelector<HTMLAnchorElement>('a')?.focus();
+    else if (returnFocus) toggle.focus();
   }
-  toggle?.addEventListener('click', () => {
-    if (!menu) return;
-    if (menuOpen) { closeMenu(true); return; }
-    menu.hidden = false;
-    menuOpen = true;
-    toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'Close menu');
-    document.body.classList.add('menu-open');
-    main()?.setAttribute('inert', '');
-    footer()?.setAttribute('inert', '');
-    menu.querySelector<HTMLAnchorElement>('a')?.focus();
-  });
-  header.addEventListener('click', event => {
-    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
-    if (!link || !menuOpen) return;
-    closeMenu();
-    const hash = link.hash;
-    if (link.pathname === location.pathname && hash) {
-      const target = document.querySelector<HTMLElement>(hash);
-      if (target) { target.tabIndex = -1; target.focus({preventScroll:true}); }
-    }
-  });
+  toggle?.addEventListener('click', () => setMenu(!menuOpen, true));
+  menu?.addEventListener('click', event => { if ((event.target as Element).closest('a')) setMenu(false); });
   header.addEventListener('keydown', event => {
     if (!menuOpen) return;
-    if (event.key === 'Escape') { closeMenu(true); return; }
+    if (event.key === 'Escape') { setMenu(false, true); return; }
     if (event.key !== 'Tab') return;
+    // Keep focus inside the header while the menu covers the page.
     const focusable = [...header.querySelectorAll<HTMLElement>('a, button')].filter(el => el.getClientRects().length > 0);
     const first = focusable[0], last = focusable.at(-1);
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
   });
-  matchMedia('(max-width: 760px)').addEventListener('change', () => closeMenu());
-  addEventListener('hashchange', () => { if (menuOpen) closeMenu(); });
-  document.addEventListener('astro:before-swap', () => closeMenu());
+  matchMedia('(max-width: 800px)').addEventListener('change', () => setMenu(false));
+  document.addEventListener('astro:before-swap', () => setMenu(false));
 
-  // ── Active state + sliding indicator ───────────────────────────
-  let indicatorReady = false;
-  function moveIndicator(target: HTMLAnchorElement | undefined) {
-    if (!indicator) return;
-    if (!target) { indicator.style.opacity = '0'; return; }
-    const navBox = indicator.parentElement!.getBoundingClientRect();
-    const box = target.getBoundingClientRect();
-    indicator.style.opacity = '1';
-    indicator.style.setProperty('--x', `${box.left - navBox.left + box.width / 2}px`);
-    // The first placement snaps; later ones glide.
-    if (!indicatorReady) { indicator.style.transition = 'none'; requestAnimationFrame(() => indicator.style.removeProperty('transition')); indicatorReady = true; }
-  }
-  function setActive(id: string | undefined, kind: 'location' | 'page' = 'location') {
-    let target: HTMLAnchorElement | undefined;
+  function setCurrent(id: string | undefined, kind: 'location' | 'page') {
     navLinks.forEach(link => {
-      const on = link.dataset.nav === id;
-      if (on) { link.setAttribute('aria-current', kind); target = link; } else link.removeAttribute('aria-current');
+      if (link.dataset.nav === id) link.setAttribute('aria-current', kind);
+      else link.removeAttribute('aria-current');
     });
-    moveIndicator(target);
   }
 
   let frame = 0;
   function update() {
     frame = 0;
-    const y = scrollY;
-    header.classList.toggle('is-scrolled', y > 24);
-    if (progress) {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      progress.style.setProperty('--p', String(max > 0 ? Math.min(1, y / max) : 0));
+    header.classList.toggle('is-scrolled', scrollY > 8);
+    const path = location.pathname.replace(/\/$/, '') || '/';
+    if (path !== '/') {
+      setCurrent(path.startsWith('/about') ? 'about' : path.startsWith('/projects') ? 'projects' : undefined, 'page');
+      return;
     }
-    if (location.pathname !== '/') return;
-    let active = 'home';
+    // On the home page, mark the section that has reached the upper third of the window.
     const line = Math.min(innerHeight * .36, 260);
-    for (const section of sections) if (section.getBoundingClientRect().top <= line) active = section.id;
-    if (y + innerHeight >= document.documentElement.scrollHeight - 12) active = 'contact';
-    // Sections without a nav entry (about teaser, stack) keep the previous item lit.
-    if (!navLinks.some(l => l.dataset.nav === active)) active = active === 'stack' || active === 'about' ? 'projects' : active;
-    setActive(active);
+    let current: string | undefined;
+    for (const id of ['projects', 'experience', 'contact']) {
+      const section = document.getElementById(id);
+      if (section && section.getBoundingClientRect().top <= line) current = id === 'experience' ? undefined : id;
+    }
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 12) current = 'contact';
+    setCurrent(current, 'location');
   }
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-  addEventListener('scroll', schedule, {passive:true});
-  addEventListener('resize', schedule, {passive:true});
-
-  function syncPage() {
-    const path = location.pathname;
-    sections = path === '/' ? navLinks.map(l => document.getElementById(l.dataset.nav!)).filter((el): el is HTMLElement => !!el) : [];
-    if (path === '/') update();
-    else {
-      header.classList.toggle('is-scrolled', scrollY > 24);
-      const match = navLinks.find(l => l.dataset.navPage !== '/' && path.startsWith(l.dataset.navPage!));
-      setActive(match?.dataset.nav ?? (path.startsWith('/projects') ? 'projects' : undefined), 'page');
-    }
-  }
-  document.addEventListener('astro:page-load', syncPage);
-  document.addEventListener('astro:after-swap', () => { indicatorReady = false; });
-  syncPage();
-
-  // ── Wordmark: the dot wanders toward the cursor, then settles ───
-  if (wordmark && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const dot = wordmark.querySelector<HTMLElement>('.brand-dot');
-    wordmark.addEventListener('pointermove', e => {
-      if (reducedMotion.matches || !dot) return;
-      const r = wordmark.getBoundingClientRect();
-      dot.style.transform = `translate(${((e.clientX - r.left) / r.width - .9) * 6}px, ${((e.clientY - r.top) / r.height - .5) * 5}px)`;
-    });
-    wordmark.addEventListener('pointerleave', () => dot?.style.removeProperty('transform'));
-  }
-
-  document.querySelectorAll<HTMLElement>('[data-enhancement]').forEach(el => el.hidden = false);
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule, { passive: true });
+  document.addEventListener('astro:page-load', update);
+  update();
 }

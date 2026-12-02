@@ -1,14 +1,14 @@
 // Regenerates the Tempest Archive preview screenshots in src/assets/projects.
 // Usage: node scripts/capture-tempest.mjs [outDir] [--spoilers]
 //   --spoilers  only recapture the Characters index at each spoiler level (homepage demo).
-// Set PW_CHANNEL= (empty) to use Playwright's bundled Chromium instead of installed Chrome.
+// Uses Playwright's bundled Chromium. Set PW_CHANNEL=chrome or PW_CHANNEL=msedge to use an installed browser.
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
 const args = process.argv.slice(2);
 const out = args.find(a => !a.startsWith('--')) ?? 'src/assets/projects';
 await mkdir(out, { recursive: true });
-const channel = process.env.PW_CHANNEL ?? 'chrome';
+const channel = process.env.PW_CHANNEL ?? '';
 const browser = await chromium.launch({ ...(channel ? { channel } : {}), headless: true });
 
 async function shot(name, url, viewport, opts = {}, spoiler) {

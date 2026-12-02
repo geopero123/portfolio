@@ -65,5 +65,6 @@ function knotPath(ring: number): string {
 
 export function wireArtwork(shape: Shape) {
   const path = Array.from({length: RING_COUNT}, (_, ring) => shape === 'knot' ? knotPath(ring) : shapePath(ring, Number(shape === 'orbit'))).join('');
-  return `<defs><linearGradient id="copper" x1="70" y1="80" x2="420" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd0a6"/><stop offset=".4" stop-color="#f78152"/><stop offset=".75" stop-color="#bc4926"/><stop offset="1" stop-color="#ffc098"/></linearGradient></defs><path d="${path}" fill="none" stroke="url(#copper)" stroke-width=".9"/>`;
+  // One solid ink-red line. The other shapes are served as separate SVG files, so the colour is set here.
+  return `<path d="${path}" fill="none" stroke="#b83614" stroke-width=".8"/>`;
 }

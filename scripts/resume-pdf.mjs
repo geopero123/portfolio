@@ -1,11 +1,11 @@
 // Renders resume/resume.html to public/giorgi-resume.pdf (A4, selectable text, live links).
-// Usage: node scripts/resume-pdf.mjs   (PW_CHANNEL= to use Playwright's bundled Chromium)
+// Usage: node scripts/resume-pdf.mjs   (PW_CHANNEL=chrome or msedge to use an installed browser)
 import { chromium } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 
 const source = new URL('../resume/resume.html', import.meta.url);
 const out = fileURLToPath(new URL('../public/giorgi-resume.pdf', import.meta.url));
-const channel = process.env.PW_CHANNEL ?? 'chrome';
+const channel = process.env.PW_CHANNEL ?? '';
 const browser = await chromium.launch({ ...(channel ? { channel } : {}), headless: true });
 const page = await browser.newPage();
 await page.goto(source.href, { waitUntil: 'load' });

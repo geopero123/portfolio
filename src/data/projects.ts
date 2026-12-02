@@ -1,11 +1,12 @@
 import type { ImageMetadata } from 'astro';
+import { TOOLS_REPO } from '../site.config';
 import tempestHome from '../assets/projects/tempest-home.png';
 import tempestDossier from '../assets/projects/tempest-dossier.png';
 import tempestTimeline from '../assets/projects/tempest-timeline.png';
 import tempestCharacters from '../assets/projects/tempest-characters.png';
 import tempestMobile from '../assets/projects/tempest-mobile.png';
 import quire from '../assets/projects/quire.png';
-import kilo from '../assets/projects/kilo.png';
+import smaller from '../assets/projects/smaller.png';
 import folio from '../assets/projects/folio.png';
 import convert from '../assets/projects/convert.png';
 import qr from '../assets/projects/qr.png';
@@ -13,20 +14,22 @@ import quirePdfPage from '../assets/projects/quire-pdf-page.png';
 import rebirth from '../assets/projects/rebirth.png';
 import siteforge from '../assets/projects/siteforge.png';
 
-const toolsBranch = 'https://github.com/geopero123/Portfolio-setup';
-const toolsRef = 'claude/five-utility-react-apps-ajzt9l';
+const toolsBranch = TOOLS_REPO.url;
+const toolsRef = TOOLS_REPO.ref;
 const toolsBase = `${toolsBranch}/tree/${toolsRef}`;
 /** Link to a file (and optional line) in the tools repository. */
 const toolsFile = (path: string, line?: number) => `${toolsBranch}/blob/${toolsRef}/${path}${line ? `#L${line}` : ''}`;
 
-/** Checked against the live sites on 9 November 2026. */
+/** The spoiler-level counts were checked against the live index pages on this date. */
 export const VERIFIED_ON = '9 November 2026';
 
 export interface Project {
   slug: string;
   name: string;
-  /** Short editorial line shown next to the name. */
+  /** Short line shown under the name. No trailing full stop. */
   tagline: string;
+  /** One or two sentences, 155 characters at most: project cards and the page's meta description. */
+  summary: string;
   /** One-paragraph description for cards and index. */
   description: string;
   /** What kind of project this is. */
@@ -50,10 +53,6 @@ export interface Project {
   facts?: { label: string; text: string }[];
   /** Detail-page sections; only present when there's something real to say. */
   story?: { heading: string; body: string[] }[];
-  /** Accent used only inside this project's own presentation. */
-  accent: string;
-  /** Browser-frame chrome that suits the screenshot. Defaults to dark for the flagship, light otherwise. */
-  tone?: 'light' | 'dark';
   /** One paragraph for the detail page's Stack section. */
   stackNote?: string;
   /** schema.org applicationCategory for the detail page. */
@@ -70,7 +69,8 @@ export const projects: Project[] = [
   {
     slug: 'tempest-archive',
     name: 'Tempest Archive',
-    tagline: 'A spoiler-aware Tensura companion',
+    tagline: "A spoiler-aware Tensura companion",
+    summary: "A reference site for That Time I Got Reincarnated as a Slime: 304 pages of characters, skills and story, filtered by how far you have read.",
     description:
       'A reference site and reading companion for That Time I Got Reincarnated as a Slime: original story summaries, character dossiers, skills, locations, factions and a linked timeline, all filtered by the reader\'s chosen spoiler level.',
     type: 'Content archive & web app',
@@ -87,8 +87,6 @@ export const projects: Project[] = [
     ],
     mobile: { image: tempestMobile, alt: 'Tempest Archive on a phone, with a bottom tab bar for Archive, Story, Characters and Search' },
     flagship: true,
-    accent: '#7cc7dd',
-    tone: 'dark',
     stackNote: 'A React application built with Vite, with Motion for interface transitions and Tailwind for styling. Supabase handles accounts, and every route is prerendered and served from Cloudflare.',
     feature: {
       does: 'Readers pick how far they have read or watched (Anime, Moderate or Full) and the whole archive follows: character, skill, location and faction indexes, dossiers and the timeline only show what they have reached.',
@@ -138,9 +136,10 @@ export const projects: Project[] = [
   {
     slug: 'quire',
     name: 'QUIRE',
-    tagline: 'Writing, without the friction',
+    tagline: "Markdown in, a real PDF out",
+    summary: "A Markdown editor that exports a real PDF in the browser: selectable text, working links, and nothing uploaded.",
     description:
-      'A focused Markdown editor with a live preview and a PDF export engine. Searchable text, working links and considered typography, all in the browser.',
+      'A Markdown editor with a live typeset preview and its own PDF export. The PDF has selectable, searchable text and working links, and it is written in the browser without uploading the document.',
     type: 'Browser application',
     role: 'Design & development',
     year: '2026',
@@ -148,8 +147,7 @@ export const projects: Project[] = [
     live: 'https://quire.madebygio.dev',
     source: `${toolsBase}/05-markdown-to-pdf`,
     image: quire,
-    alt: 'QUIRE in split view: a Markdown editor with a formatting toolbar on the left and the typeset "Field Notes on Kettle Design" document on the right, with Write, Split, Read and Export controls',
-    accent: '#e88a97',
+    alt: "QUIRE in split view: Markdown source on ruled paper on the left, and the typeset \"Field Notes on Kettle Design\" page on the right, with Write, Split, Read and Export controls above",
     sample: {
       href: '/samples/quire-field-notes.pdf',
       image: quirePdfPage,
@@ -179,10 +177,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    // Route stays /projects/kilo; the app deployed at kilo.madebygio.dev is branded "Smaller".
-    slug: 'kilo',
+    // The app is branded "Smaller"; its subdomain is still kilo.madebygio.dev.
+    slug: 'smaller',
     name: 'Smaller',
-    tagline: 'Make images lighter.',
+    tagline: "Make images lighter",
+    summary: "Convert, resize and compress a batch of images in the browser, and see how much each file shrinks before you download.",
     description:
       'Convert, resize and compress a list of images in the browser. Choose WebP, JPEG, PNG or AVIF, set dimensions and quality, and see the original size, new size and reduction before you download.',
     type: 'Browser application',
@@ -191,9 +190,8 @@ export const projects: Project[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Canvas API'],
     live: 'https://kilo.madebygio.dev',
     source: toolsFile('03-image-compressor/index.html'),
-    image: kilo,
-    alt: 'Smaller image converter on a dark canvas: the headline "Make images lighter", a large dashed drop zone for JPG, PNG, WebP, AVIF, GIF, BMP and SVG, and a "100% private · processed on your device" badge',
-    accent: '#ff8a6e',
+    image: smaller,
+    alt: "Smaller on a cream page: the headline \"Make images lighter\" in heavy black and red type above a dashed drop zone that reads \"Drop images to weigh them\" with a Choose images button",
     facts: [
       { label: 'Several images at once', text: 'Drop, choose or paste images into one list; the same export settings apply to every image in it.' },
       { label: 'Size before download', text: 'Each image shows its original size, new size and reduction, and an option keeps the original file when re-encoding it at the same format and size would make it larger.' },
@@ -206,7 +204,8 @@ export const projects: Project[] = [
   {
     slug: 'folio',
     name: 'Folio',
-    tagline: 'A better home for your PDFs.',
+    tagline: "PDF tools that stay on your device",
+    summary: "Merge, split and compress PDFs, or convert between images and PDF pages, with page thumbnails. Files stay on your device.",
     description:
       'Merge, split and compress PDFs, or move between images and PDF pages, with a visual page-by-page workflow. Documents stay on your device from start to finish.',
     type: 'Browser application',
@@ -216,8 +215,7 @@ export const projects: Project[] = [
     live: 'https://folio.madebygio.dev',
     source: `${toolsBase}/02-pdf-toolkit`,
     image: folio,
-    alt: 'Folio PDF toolkit on a cream background: five numbered operations across the top (Merge, Split, Compress, Images to PDF, PDF to images), the Merge panel selected, and a hatched drop zone reading "Drop PDFs to merge"',
-    accent: '#7fbf9f',
+    alt: "Folio on a dark green cutting-mat grid: five numbered tabs (Merge, Split, Compress, Images to PDF, PDF to images) above a cream Merge panel with a drop zone reading \"Drop PDFs to merge\"",
     facts: [
       { label: 'Five operations', text: 'Merge, split, compress, images to PDF, and PDF to images.' },
       { label: 'Page-level control', text: 'Pages are rendered as thumbnails so you can see what you are reordering or extracting.' },
@@ -230,7 +228,8 @@ export const projects: Project[] = [
   {
     slug: 'transmute',
     name: 'Transmute',
-    tagline: 'Files in. Other files out.',
+    tagline: "Drop a file, pick what it becomes",
+    summary: "A file converter that runs in the tab: PDF to Word and back, images between formats, and CSV, TSV and JSON between each other.",
     description:
       'A local-first file converter. PDF to Word and Word to PDF; PDF pages to PNG or JPG; Markdown, HTML and text to PDF or Word; images between PNG, JPG, WebP, GIF and PDF; CSV, TSV and JSON between each other. Every conversion runs in the tab.',
     type: 'Browser application',
@@ -240,8 +239,7 @@ export const projects: Project[] = [
     live: 'https://convert.madebygio.dev',
     source: `${toolsBase}/01-file-converter`,
     image: convert,
-    alt: 'Transmute file converter on a dark grid: "Drop files anywhere" with a Browse files button, format groups for Images, Word and Data, and a side panel with a quality slider and a Convert file button',
-    accent: '#8ea2ff',
+    alt: "Transmute on a cream page: the headline \"Drop a file. Pick what it becomes.\" above a periodic table of 13 file formats, with a side panel of target formats, a quality slider and a Transmute file button",
     facts: [
       { label: 'Three families', text: 'Images (PNG, JPG, WebP, GIF, BMP, AVIF, SVG), documents (PDF, Word, Markdown, HTML, text) and tabular data (CSV, TSV, JSON).' },
       { label: 'PDF to Word, rebuilt', text: 'A PDF stores positioned glyphs, not paragraphs. Transmute regroups them by baseline, size and spacing into headings, paragraphs and lists, drops repeating headers and page numbers, and writes a real editable .docx.' },
@@ -256,7 +254,8 @@ export const projects: Project[] = [
   {
     slug: 'signal',
     name: 'SIGNAL',
-    tagline: 'Codes that actually scan.',
+    tagline: "QR codes and barcodes that scan",
+    summary: "A QR code and barcode generator: six QR content types, nine barcode formats, scannability warnings and PNG or SVG export.",
     description:
       'A QR code and barcode generator. Links, text, Wi-Fi, contact cards, email and SMS as QR codes with styled modules and an optional logo; nine barcode symbologies; PNG or self-contained SVG export. Nothing leaves the tab.',
     type: 'Browser application',
@@ -266,8 +265,7 @@ export const projects: Project[] = [
     live: 'https://qr.madebygio.dev',
     source: `${toolsBase}/04-qr-generator`,
     image: qr,
-    alt: 'SIGNAL QR and barcode generator in dark green: an empty preview panel with PNG and SVG export, and content-type tabs (Link, Text, Wi-Fi, Contact, Email, SMS) above module colour, shape, corner-marker, quiet-zone and error-correction controls',
-    accent: '#ffd60a',
+    alt: "SIGNAL in bright blue and yellow: an empty code preview with PNG and SVG export on the left, and content tabs (Link, Text, Wi-Fi, Contact, Email, SMS) above colour, module shape, quiet zone and error-correction controls",
     facts: [
       { label: 'Six QR payloads', text: 'Link, text, Wi-Fi, vCard contact, email and SMS, with the exact encoded string, byte count and error-correction level shown so nothing is a guess.' },
       { label: 'Escaping tested', text: 'Wi-Fi passwords and contact names with reserved characters are escaped correctly, and tests decode the finished image and compare it byte-for-byte.' },
@@ -281,7 +279,8 @@ export const projects: Project[] = [
   {
     slug: 'siteforge',
     name: 'SiteForge',
-    tagline: 'Find what breaks before your users do.',
+    tagline: "Find what breaks before your users do",
+    summary: "Website and code QA: it audits a live site in a real browser, scans its GitHub repository, and reports each finding with evidence.",
     description:
       'Website and code QA. Give it a URL, a GitHub repository or both: it audits the live site in a real browser and scans the repository, then reports every finding with its evidence, its exact location and a suggested fix.',
     type: 'Web application',
@@ -292,9 +291,7 @@ export const projects: Project[] = [
     liveAccessNote: 'Running an audit requires sign-in.',
     source: 'https://github.com/geopero123/siteforge',
     image: siteforge,
-    alt: 'SiteForge landing page on a dark background: the headline "Find what breaks before your users do", a field for a site or GitHub repository with a Run audit button, and a sample report scoring accessibility, security, responsiveness and dependencies',
-    accent: '#7ee2a8',
-    tone: 'dark',
+    alt: "SiteForge landing page drawn like a navy blueprint: the headline \"Find what breaks before your users do\", a field for a site or GitHub repository with a Run audit button, and a sample inspection sheet with four numbered findings",
     schemaCategory: 'DeveloperApplication',
     feature: {
       does: 'Audit a live website, a GitHub repository, or both. Each finding includes evidence, its location and a suggested fix.',
@@ -321,7 +318,8 @@ export const projects: Project[] = [
   {
     slug: 'tempest-rebirth',
     name: 'Tempest Rebirth',
-    tagline: 'A 3D action RPG in the browser.',
+    tagline: "A 3D action RPG in the browser",
+    summary: "A playable 3D action RPG slice in the browser: combo combat, seven evolving spells and a three-phase boss, all generated in code.",
     description:
       'A playable vertical slice of a 3D action RPG: one dense region, combo combat, seven spells that evolve through use and a three-phase boss. Every model, texture, particle and sound is generated in code.',
     type: 'Browser game',
@@ -332,8 +330,6 @@ export const projects: Project[] = [
     source: 'https://github.com/geopero123/play-tensura',
     image: rebirth,
     alt: 'Tempest Rebirth title screen: a low-poly village with pink trees, a campfire and a blue slime, under the gold title "Tempest Rebirth, from slime to sovereign" with Play, Characters and Settings buttons',
-    accent: '#e8c26a',
-    tone: 'dark',
     schemaCategory: 'GameApplication',
     stackNote: 'TypeScript and Three.js, built with Vite into a static folder. Rendering uses custom GLSL cel-shading materials and a post-processing chain; all audio is synthesized with the Web Audio API.',
     facts: [
