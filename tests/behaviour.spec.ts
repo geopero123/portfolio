@@ -353,6 +353,24 @@ test.describe('motion', () => {
     await expect(card).toHaveCSS('opacity', '1');
   });
 
+  test('the mouse wheel is eased, and in-page links glide to their section', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/lenis/);
+    await page.mouse.move(640, 360);
+    await page.mouse.wheel(0, 900);
+    // One turn of the wheel does not arrive all at once.
+    const early = await page.evaluate(() => new Promise<number>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY)))));
+    expect(early).toBeGreaterThan(0);
+    expect(early).toBeLessThan(600);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(880);
+
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.locator('.hero').getByRole('link', { name: 'See the work' }).click();
+    await expect(page).toHaveURL(/#projects$/);
+    // It ends with the section just under the header, the same place a plain jump would land.
+    await expect.poll(() => page.locator('#projects').evaluate(element => Math.round(element.getBoundingClientRect().top))).toBe(80);
+  });
+
   test('each kind of content has its own entrance', async ({ page }) => {
     await page.goto('/');
     await expect.poll(() => page.locator('[data-reveal]').count()).toBeGreaterThan(10);
@@ -445,6 +463,8 @@ test.describe('gameplay clip', () => {
       await expect(page.locator('.will-reveal')).toHaveCount(0);
       await expect(page.locator('.lw')).toHaveCount(0);
       await expect(page.locator('[data-wire]')).not.toHaveAttribute('data-live');
+      // Scrolling is left alone too.
+      await expect(page.locator('html')).not.toHaveClass(/lenis/);
       expect(await page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });

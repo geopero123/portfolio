@@ -77,13 +77,16 @@ const graph: Record<string, unknown>[] = isHome
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
     <script>
+      import 'lenis/dist/lenis.css';
       import { initNavigation } from '../scripts/navigation';
+      import { initSmoothScroll } from '../scripts/scroll';
       import { initSpotlight } from '../scripts/spotlight';
       import { initLit, initMagnet, initReveal, initTilt } from '../scripts/reveal';
       initNavigation();
       initSpotlight();
+      initSmoothScroll();
       const motion = () => { initReveal(); initLit(); initTilt(); initMagnet(); };
-      const perPage = () => { initNavigation(); motion(); };
+      const perPage = () => { initNavigation(); initSmoothScroll(); motion(); };
       motion();
       document.addEventListener('astro:page-load', perPage);
     </script>
