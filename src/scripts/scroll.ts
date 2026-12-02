@@ -18,8 +18,10 @@ export function initSmoothScroll() {
 
   lenis = new Lenis({ lerp: .1, smoothWheel: true, syncTouch: false, autoRaf: true, anchors: false, allowNestedScroll: true });
 
-  // In-page links glide to their target instead of jumping. Lenis reads scroll-padding-top
-  // itself, so the target stops just under the header, where a native jump would put it.
+  // In-page links glide to their target instead of jumping, and stop just under the header,
+  // where a native jump would put them. The destination is measured here, from where the page
+  // really is, and given to Lenis as a fixed position: if something else moved the page while
+  // Lenis was mid-glide, its own idea of the position can be out of date.
   document.addEventListener('click', event => {
     if (!lenis || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href*="#"]');
@@ -30,7 +32,8 @@ export function initSmoothScroll() {
     if (!target) return;
     event.preventDefault();
     if (location.hash !== url.hash) history.pushState(null, '', url.hash);
-    lenis.scrollTo(target, { duration: 1.1 });
+    const under = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    lenis.scrollTo(Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - under)), { duration: 1.1, force: true });
     // Keyboard and screen-reader users land on the target, as they would after a native jump.
     if (!target.matches('a, button, input, select, textarea, [tabindex]')) target.tabIndex = -1;
     target.focus({ preventScroll: true });

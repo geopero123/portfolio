@@ -353,7 +353,7 @@ test.describe('motion', () => {
     await expect(card).toHaveCSS('opacity', '1');
   });
 
-  test('the mouse wheel is eased, and in-page links glide to their section', async ({ page }) => {
+  test('the mouse wheel is eased', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/lenis/);
     // The page takes the wheel over (the browser's own jump is cancelled) and still gets there.
@@ -366,12 +366,24 @@ test.describe('motion', () => {
     await page.mouse.wheel(0, 900);
     await expect.poll(() => page.evaluate(() => (window as unknown as { wheelTaken?: boolean }).wheelTaken)).toBe(true);
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(880);
+  });
 
-    await page.evaluate(() => scrollTo(0, 0));
+  test('in-page links glide to their section and stop just under the header', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/lenis/);
+    const top = () => page.locator('#projects').evaluate(element => Math.round(element.getBoundingClientRect().top));
     await page.locator('.hero').getByRole('link', { name: 'See the work' }).click();
     await expect(page).toHaveURL(/#projects$/);
-    // It ends with the section just under the header, the same place a plain jump would land.
-    await expect.poll(() => page.locator('#projects').evaluate(element => Math.round(element.getBoundingClientRect().top))).toBe(80);
+    // The same place a plain jump would land: scroll-padding-top below the top of the window.
+    await expect.poll(top).toBe(80);
+    // And again from further down the page, part-way through a wheel glide.
+    await page.mouse.move(640, 360);
+    await page.mouse.wheel(0, 1500);
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work' }).click();
+    await expect.poll(top).toBe(80);
+    // It stays there once everything has come to rest.
+    await expect(page.locator('html')).not.toHaveClass(/lenis-scrolling/);
+    expect(await top()).toBe(80);
   });
 
   test('each kind of content has its own entrance', async ({ page }) => {
