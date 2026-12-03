@@ -49,7 +49,7 @@ export function Slider({ value, onChange, min, max, step = 1, name }) {
 export function Alert({ children, onDismiss }) {
   if (!children) return null
   return (
-    <div className="animate-rise flex items-start gap-2.5 rounded-md border border-vermillion-100 bg-vermillion-50 px-3.5 py-3 text-[13px] leading-snug text-vermillion-700">
+    <div role="alert" className="animate-rise flex items-start gap-2.5 rounded-md border border-vermillion-100 bg-vermillion-50 px-3.5 py-3 text-[13px] leading-snug text-vermillion-700">
       <AlertTriangle className="mt-px size-4 shrink-0" strokeWidth={2} />
       <p className="flex-1">{children}</p>
       {onDismiss && (
