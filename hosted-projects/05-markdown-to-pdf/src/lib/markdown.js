@@ -109,6 +109,9 @@ function installHook() {
       node.setAttribute('type', 'checkbox')
       node.setAttribute('disabled', '')
       if (checked) node.setAttribute('checked', '')
+      // Name the box after its list item so screen readers say what is done.
+      const label = node.parentNode?.textContent?.trim()
+      if (label) node.setAttribute('aria-label', label.slice(0, 200))
     }
     if (node.tagName === 'A' && node.getAttribute('href')?.startsWith('http')) {
       node.setAttribute('target', '_blank')
