@@ -49,6 +49,7 @@ export default function App() {
   const exportRef = useRef(null)
   const syncing = useRef(null)
   const storageFull = useRef(false)
+  const releaseTab = useRef(false)
 
   /* -------------------------------------------------------------- theme -- */
 
@@ -210,10 +211,21 @@ export default function App() {
         return action('link')
       }
     }
+    // Tab indents, which would trap keyboard users in the editor; Escape
+    // first lets the next Tab (or Shift-Tab) move focus on instead.
+    if (e.key === 'Escape') {
+      releaseTab.current = true
+      return
+    }
     if (e.key === 'Tab') {
+      if (releaseTab.current) {
+        releaseTab.current = false
+        return
+      }
       e.preventDefault()
       apply((v, s, en) => indentSelection(v, s, en, e.shiftKey))
     }
+    if (e.key !== 'Shift') releaseTab.current = false
   }
 
   /* -------------------------------------------------------- scroll sync -- */
@@ -421,8 +433,12 @@ export default function App() {
               }}
               spellCheck
               aria-label="Markdown source"
+              aria-describedby="editor-keys"
               className="legal-pad scroll-quiet min-h-0 flex-1 resize-none py-5 pl-[58px] pr-4 font-mono text-[13.5px] leading-[1.75] text-ink outline-none sm:pr-6"
             />
+            <p id="editor-keys" className="sr-only">
+              Tab indents. Press Escape, then Tab, to leave the editor.
+            </p>
           </section>
         )}
 
