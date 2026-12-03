@@ -636,18 +636,32 @@ async function renderTable(token, L, ctx, indent, width) {
   const rows = token.rows.map((r) => r.map((c) => flattenInline(c.tokens, {}, [], dropped)))
   const columns = header.length
 
-  // Natural width per column, then shrink proportionally to fit the measure.
-  const natural = header.map((cell, i) => {
-    const widest = [cell, ...rows.map((r) => r[i] ?? [])].reduce((max, runs) => {
-      const w = runs.reduce((n, run) => n + L.font(run).widthOfTextAtSize(run.text, size), 0)
-      return Math.max(max, w)
-    }, 0)
-    return Math.max(widest + pad * 2, size * 3)
-  })
+  // Natural width per column (its longest line) and minimum (its longest word).
+  const cellsIn = (i) => [header[i], ...rows.map((r) => r[i] ?? [])]
+  const lineWidth = (runs) => runs.reduce((n, run) => n + L.font(run).widthOfTextAtSize(run.text, size), 0)
+  const wordWidth = (runs) =>
+    runs.reduce(
+      (max, run) => Math.max(max, ...run.text.split(/\s+/).map((w) => L.font(run).widthOfTextAtSize(w, size))),
+      0,
+    )
+  const natural = header.map((_, i) => Math.max(Math.max(...cellsIn(i).map(lineWidth)) + pad * 2, size * 3))
+  const minimum = header.map((_, i) => Math.min(natural[i], Math.max(...cellsIn(i).map(wordWidth)) + pad * 2 + 1))
 
-  const total = natural.reduce((a, b) => a + b, 0)
-  const widths =
-    total <= width ? natural.map((w) => w + (width - total) / columns) : natural.map((w) => (w / total) * width)
+  const sum = (list) => list.reduce((a, b) => a + b, 0)
+  const total = sum(natural)
+  const floor = sum(minimum)
+  let widths
+  if (total <= width) {
+    widths = natural.map((w) => w + (width - total) / columns)
+  } else if (floor < width) {
+    // Like a browser's auto table layout: every column keeps room for its
+    // longest word, and only the space left over is shared out by how much
+    // more each column wants. Shrinking natural widths proportionally let one
+    // long notes column squeeze "South" and "$1234.50" into broken fragments.
+    widths = natural.map((w, i) => minimum[i] + ((w - minimum[i]) / (total - floor)) * (width - floor))
+  } else {
+    widths = minimum.map((w) => (w / floor) * width)
+  }
 
   const rowHeightOf = (cells) => {
     const heights = cells.map((runs, i) => L.measure(runs, size, widths[i] - pad * 2, lh))
