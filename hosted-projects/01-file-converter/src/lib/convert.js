@@ -367,7 +367,18 @@ async function convertJson(file, target) {
 
   if (!rows.length) throw new ConversionError('This JSON contains an empty array — nothing to convert.')
 
-  const out = Papa.unparse(rows, { delimiter: target === 'tsv' ? '\t' : ',' })
+  const delimiter = target === 'tsv' ? '\t' : ','
+  let out
+  if (rows.every((r) => r && typeof r === 'object' && !Array.isArray(r))) {
+    // Papa takes its columns from the first row only and prints nested values
+    // as "[object Object]". Use every key that appears anywhere, and keep
+    // nested objects and arrays as JSON text so nothing is lost.
+    const fields = [...new Set(rows.flatMap((r) => Object.keys(r)))]
+    const data = rows.map((r) => fields.map((f) => (r[f] !== null && typeof r[f] === 'object' ? JSON.stringify(r[f]) : r[f])))
+    out = Papa.unparse({ fields, data }, { delimiter })
+  } else {
+    out = Papa.unparse(rows, { delimiter })
+  }
   return { blob: new Blob([out], { type: TARGETS[target].mime }), meta: { rows: rows.length } }
 }
 
