@@ -69,7 +69,7 @@ export default function PdfToImagesTab() {
   const estimate = doc ? Math.round((doc.dims.width / 72) * (dpi / 72) * 72) : 0
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[290px_1fr] lg:gap-12">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-12">
       <Sidenote
         index="05"
         title="PDF to images"

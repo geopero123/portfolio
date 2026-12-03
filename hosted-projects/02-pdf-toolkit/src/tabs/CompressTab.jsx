@@ -40,7 +40,7 @@ export default function CompressTab() {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[290px_1fr] lg:gap-12">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-12">
       <Sidenote
         index="03"
         title="Compress"
