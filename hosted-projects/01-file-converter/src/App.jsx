@@ -4,6 +4,7 @@ import FileRow from './components/FileRow.jsx'
 import Inspector from './components/Inspector.jsx'
 import Element from './components/Element.jsx'
 import { convertFile, ConversionError } from './lib/convert.js'
+import { LOAD_FAILURE, isLoadFailure } from './lib/errors.js'
 import { saveBlob, saveAllAsZip } from './lib/download.js'
 import { ELEMENTS, FAMILIES, READS } from './lib/elements.js'
 import { ACCEPT_ATTR, MAX_BYTES, TARGETS, commonTargets, detectSource, formatBytes } from './lib/formats.js'
@@ -251,7 +252,12 @@ export default function App() {
         const result = await convertFile(item, options.target, options)
         patch(id, { status: 'done', result, error: null })
       } catch (err) {
-        const message = err instanceof ConversionError ? err.message : 'Something went wrong converting this file. It may be corrupt.'
+        const message =
+          err instanceof ConversionError
+            ? err.message
+            : isLoadFailure(err)
+              ? LOAD_FAILURE
+              : 'Something went wrong converting this file. It may be corrupt.'
         if (!(err instanceof ConversionError)) console.error(err)
         patch(id, { status: 'error', result: null, error: message })
       }
