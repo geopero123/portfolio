@@ -77,7 +77,10 @@
   background: var(--fam);
 }
 .el-n { font: 500 10px/1 var(--font-mono); padding-top: 3px; color: var(--color-ink-2); }
-.el-sym { align-self: center; font-size: clamp(26px, 2.6vw, 36px); font-weight: 750; letter-spacing: -.04em; line-height: 1; font-variation-settings: "wdth" 85; }
+/* The symbol scales with the viewport but must never outgrow its own tile:
+   in the 13-across table a tile is only ~54px wide. */
+.el { container-type: inline-size; }
+.el-sym { align-self: center; font-size: clamp(26px, 2.6vw, 36px); font-size: min(clamp(26px, 2.6vw, 36px), 70cqi); font-weight: 750; letter-spacing: -.04em; line-height: 1; font-variation-settings: "wdth" 85; }
 .el-name { font: 500 9.5px/1.1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--color-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .el-sm { padding: 4px 5px; border-width: 1.25px; }
 .el-sm::before { height: 3px; }

@@ -62,7 +62,7 @@ function EmptyState({ onBrowse }) {
             ))}
           </ul>
         </div>
-        <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7 lg:grid-cols-[repeat(13,minmax(0,1fr))]">
+        <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7 xl:grid-cols-[repeat(13,minmax(0,1fr))]">
           {Object.entries(ELEMENTS).map(([key, el], i) => (
             <li key={key}>
               <Element
