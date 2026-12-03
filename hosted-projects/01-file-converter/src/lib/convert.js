@@ -333,7 +333,11 @@ async function parseDelimited(file, delimiter) {
 
 async function convertTabular(file, target, delimiter) {
   const { Papa, rows, errors } = await parseDelimited(file, delimiter)
-  const warning = errors.length ? `${errors.length} malformed row${errors.length > 1 ? 's' : ''} skipped` : null
+  // Papa keeps rows it could not parse cleanly (wrong field count, stray
+  // quotes) rather than dropping them, so do not claim they were skipped.
+  const warning = errors.length
+    ? `${errors.length} row${errors.length > 1 ? 's' : ''} could not be read cleanly — check ${errors.length > 1 ? 'them' : 'it'} in the output`
+    : null
 
   if (target === 'json') {
     const text = JSON.stringify(rows, null, 2)
