@@ -13,6 +13,7 @@ import { SAMPLE } from './lib/sample.js'
 const STORAGE_KEY = 'quire:document'
 const SETTINGS_KEY = 'quire:settings'
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+const STORAGE_FULL = 'This document is too large to keep in browser storage — export it before closing the tab.'
 
 const VIEWS = [
   { id: 'write', label: 'Write', Icon: PenLine },
@@ -33,7 +34,7 @@ export default function App() {
   const [markdown, setMarkdown] = useState(() => loadStored(STORAGE_KEY, null) ?? SAMPLE)
   const [view, setView] = useState('split')
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? 'light')
-  const [saved, setSaved] = useState(true)
+  const [saveState, setSaveState] = useState('saved') // 'saved' | 'saving' | 'failed'
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState(null)
   const [exportOpen, setExportOpen] = useState(false)
@@ -47,6 +48,7 @@ export default function App() {
   const imageInput = useRef(null)
   const exportRef = useRef(null)
   const syncing = useRef(null)
+  const storageFull = useRef(false)
 
   /* -------------------------------------------------------------- theme -- */
 
@@ -63,13 +65,23 @@ export default function App() {
   /* ------------------------------------------------------------ persist -- */
 
   useEffect(() => {
-    setSaved(false)
+    setSaveState('saving')
     const timer = setTimeout(() => {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(markdown))
-        setSaved(true)
+        setSaveState('saved')
+        if (storageFull.current) {
+          storageFull.current = false
+          setNotice((n) => (n?.text === STORAGE_FULL ? null : n))
+        }
       } catch {
-        setNotice({ level: 'warn', text: 'This document is too large to keep in browser storage — export it before closing the tab.' })
+        // Settle on a visible failure instead of "Saving…" forever, and warn
+        // once per failure rather than after every pause in typing.
+        setSaveState('failed')
+        if (!storageFull.current) {
+          storageFull.current = true
+          setNotice({ level: 'warn', text: STORAGE_FULL })
+        }
       }
     }, 500)
     return () => clearTimeout(timer)
@@ -438,14 +450,19 @@ export default function App() {
         <p className="chrome tnum">
           {stats.words.toLocaleString()} words · {stats.characters.toLocaleString()} characters · {stats.minutes} min read
         </p>
-        <p className="chrome flex items-center gap-1.5">
-          {saved ? (
+        <p className={`chrome flex items-center gap-1.5 ${saveState === 'failed' ? 'text-danger' : ''}`}>
+          {saveState === 'saved' && (
             <>
               <Check className="size-3 text-accent" strokeWidth={3} />
               Saved locally
             </>
-          ) : (
-            'Saving…'
+          )}
+          {saveState === 'saving' && 'Saving…'}
+          {saveState === 'failed' && (
+            <>
+              <AlertTriangle className="size-3" strokeWidth={2.4} />
+              Not saved — too large
+            </>
           )}
         </p>
       </footer>
