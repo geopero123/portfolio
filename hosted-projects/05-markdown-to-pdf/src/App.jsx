@@ -487,6 +487,8 @@ export default function App() {
         ref={imageInput}
         type="file"
         accept="image/*"
+        tabIndex={-1}
+        aria-label="Insert image"
         className="sr-only"
         onChange={(e) => {
           const file = e.target.files?.[0]
