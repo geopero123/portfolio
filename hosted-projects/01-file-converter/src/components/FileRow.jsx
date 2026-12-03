@@ -26,7 +26,13 @@ export default function FileRow({ item, target, index, onRemove, onDownload }) {
       <div className="flex items-center gap-2">
         <Thumb item={item} />
         <ArrowRight className="hidden size-4 text-ink-3 sm:block" strokeWidth={2.2} aria-hidden="true" />
-        {out && <Element el={out} small className={`hidden size-[52px] shrink-0 sm:grid ${status === 'done' ? 'stamp' : ''}`} key={`${target}-${status}`} />}
+        {/* .el sets display outside Tailwind's layers, so `hidden` on the tile
+            itself loses; hide a wrapper instead to give phones the name room. */}
+        {out && (
+          <span className="hidden shrink-0 sm:block">
+            <Element el={out} small className={`size-[52px] ${status === 'done' ? 'stamp' : ''}`} key={`${target}-${status}`} />
+          </span>
+        )}
       </div>
 
       <div className="min-w-0">
