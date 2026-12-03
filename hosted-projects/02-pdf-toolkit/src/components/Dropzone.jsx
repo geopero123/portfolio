@@ -76,6 +76,9 @@ export default function Dropzone({ onFiles, accept, multiple = true, title, hint
         type="file"
         accept={accept}
         multiple={multiple}
+        // The button above opens it; keep it out of the tab order but named.
+        tabIndex={-1}
+        aria-label={title}
         className="sr-only"
         onChange={(e) => {
           handle(e.target.files)
