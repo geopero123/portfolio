@@ -82,7 +82,7 @@ export default function App() {
           <p className="max-w-[62ch] text-[12.5px] leading-relaxed text-paper-200/70">
             Built on <span className="font-mono text-paper-100">pdf-lib</span> for writing and{' '}
             <span className="font-mono text-paper-100">pdf.js</span> for reading. Both run in this tab — your
-            documents are never uploaded, and the app keeps working with the network switched off.
+            documents are never uploaded.
           </p>
         </div>
       </footer>

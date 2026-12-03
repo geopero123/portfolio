@@ -2,7 +2,7 @@
 
 Five PDF operations that run entirely in the browser. Merge, split, compress,
 turn images into a PDF, and render PDF pages back out as images. No upload, no
-account, no server — the app keeps working with the network switched off.
+account, no server.
 
 ![Split view](docs/screenshot.png)
 
@@ -96,5 +96,8 @@ behind a strict CSP, `worker-src 'self' blob:` needs to be allowed.
 
 ## Privacy
 
-No network requests after load. Documents are read into memory, worked on, and
-handed back as downloads. Nothing is transmitted, logged, or retained.
+Documents are read into memory, worked on, and handed back as downloads.
+Nothing is transmitted, logged, or retained. The only requests after the page
+loads fetch the app's own `pdf.js` and `pdf-lib` code the first time they are
+needed; if that fails (offline, or a tab left open across a deploy), the app
+says so and asks for a reload.

@@ -36,8 +36,21 @@ export class PdfError extends Error {
   }
 }
 
+/**
+ * pdf.js and pdf-lib are separate chunks fetched on first use, so they can fail
+ * to arrive: the network is down, or the site was redeployed under an open tab
+ * and the old chunk names are gone. Browsers word this differently.
+ */
+export const LOAD_FAILURE = 'Folio could not load its PDF engine. Check your connection, then reload the page.'
+export function isLoadFailure(err) {
+  return /dynamically imported module|Importing a module script failed|error loading dynamically imported/i.test(
+    err?.message ?? '',
+  )
+}
+
 /** Human-readable reasons, because "InvalidPDFException" helps nobody. */
 function describe(err, filename) {
+  if (isLoadFailure(err)) return LOAD_FAILURE
   const name = err?.name ?? ''
   if (name === 'PasswordException') {
     return `${filename} is password-protected. Remove the password in your PDF reader first.`

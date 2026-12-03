@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { PdfError, openDocument, pageDimensions, readBytes, renderPageToCanvas, canvasToBlob } from './lib/pdf.js'
+import {
+  LOAD_FAILURE,
+  PdfError,
+  canvasToBlob,
+  isLoadFailure,
+  openDocument,
+  pageDimensions,
+  readBytes,
+  renderPageToCanvas,
+} from './lib/pdf.js'
 
 export const MAX_BYTES = 200 * 1024 * 1024 // 200 MB per file
 
@@ -75,7 +84,8 @@ export function usePdfDocs({ multiple = true } = {}) {
           return [...prev, ...loaded]
         })
       }
-      setError(problems.length ? problems.join(' ') : null)
+      // A failed engine load reports the same sentence for every file.
+      setError(problems.length ? [...new Set(problems)].join(' ') : null)
     },
     [multiple],
   )
@@ -189,7 +199,11 @@ export function useJob() {
       return out
     } catch (err) {
       const message =
-        err?.name === 'PdfError' ? err.message : `Something went wrong: ${err?.message ?? 'unknown error'}`
+        err?.name === 'PdfError'
+          ? err.message
+          : isLoadFailure(err)
+            ? LOAD_FAILURE
+            : `Something went wrong: ${err?.message ?? 'unknown error'}`
       if (err?.name !== 'PdfError') console.error(err)
       setState({ busy: false, progress: null, note: null, error: message })
       return null
