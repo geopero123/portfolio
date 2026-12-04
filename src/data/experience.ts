@@ -16,7 +16,7 @@ export const experience: readonly ExperienceEntry[] = [
   {
     role: 'Full-stack developer',
     organization: 'An online booking platform for sports venues',
-    period: 'Feb 2025 - Sep 2026',
+    period: 'Sep 2025 - Sep 2026',
     description: [
       'Worked on a Georgian platform for booking football pitches, tennis courts and bowling lanes online, with live availability, card payment and SMS confirmation.',
       'Built landing pages and popup modals, worked on backend features and fixed bugs across the stack.',
