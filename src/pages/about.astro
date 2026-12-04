@@ -8,7 +8,6 @@ import { SITE } from '../site.config';
 
 const tempest = getProject('tempest-archive')!;
 const quire = getProject('quire')!;
-const smaller = getProject('smaller')!;
 const folio = getProject('folio')!;
 const transmute = getProject('transmute')!;
 const signal = getProject('signal')!;
@@ -20,7 +19,7 @@ const worksWith = ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS 
 const kinds = [
   { name: 'Frontend', body: 'React and Next.js, with TypeScript when a project is big enough to want it. I care about the parts people rarely notice: layout that survives long strings, keyboard focus that goes where you expect, and no layout shift while fonts load.', examples: [tempest, quire] },
   { name: 'Full stack', body: 'Laravel and PHP with MySQL on the server side, and Supabase when a project needs sign-in and a hosted database quickly. Tempest Archive is the largest: a linked content model, accounts, and every route prerendered for search.', examples: [tempest, siteforge] },
-  { name: 'Browser tools', body: 'Five browser applications that do real work locally: PDF operations, image compression, Markdown to PDF, file conversion, and QR codes and barcodes. No uploads and no accounts.', examples: [quire, smaller, folio, transmute, signal] },
+  { name: 'Browser tools', body: 'Browser applications that do real work locally: PDF operations, Markdown to PDF, file conversion, and QR codes and barcodes. No uploads and no accounts.', examples: [quire, folio, transmute, signal] },
   { name: 'Experiments', body: 'Small studies in geometry and interaction. The wire sculpture further down this page is one. Tempest Rebirth is the largest: a 3D action RPG where every model, texture and sound is generated in code.', examples: [rebirth] },
 ];
 
@@ -35,19 +34,17 @@ const steps = [
 const lessons = [
   { p: tempest, what: 'Content architecture, spoiler-aware filtering, accounts, and prerendering the 304 URLs in its sitemap for search. It is the largest thing I have built.' },
   { p: quire, what: 'Laying out a document and writing a real PDF in the browser, with searchable text and working links instead of a screenshot.' },
-  { p: smaller, what: 'Canvas API conversion and compression for a list of images, showing the size saved before you download, in plain JavaScript with no framework.' },
   { p: folio, what: 'A page-level document workflow on pdf-lib and pdf.js: merge, split, compress and convert without anything leaving the tab.' },
   { p: transmute, what: 'Three conversion families behind one drop zone, with the awkward cases (JPG transparency, GIF palettes, PDF page sizes) handled and explained.' },
   { p: signal, what: 'Getting QR codes right: payload escaping proven by decoding tests, scannability warnings, and one geometry shared by the preview, the PNG and the SVG.' },
 ];
 
 const source = [
-  { name: 'Portfolio-setup', note: 'All five browser tools in one repository.', href: SITE.projectsRepository },
-  { name: '05-markdown-to-pdf', note: 'QUIRE: editor, preview and PDF engine. React.', href: quire.source! },
-  { name: '03-image-compressor', note: 'Smaller: Canvas conversion, resizing and compression in one HTML page. JavaScript.', href: smaller.source! },
-  { name: '02-pdf-toolkit', note: 'Folio: pdf-lib and pdf.js operations. React.', href: folio.source! },
-  { name: '01-file-converter', note: 'Transmute: images, DOCX and tabular data, converted locally. React.', href: transmute.source! },
-  { name: '04-qr-generator', note: 'SIGNAL: QR codes with tested escaping and nine barcode formats. React.', href: signal.source! },
+  { name: 'browser-tools', note: 'The four browser tools in one repository.', href: SITE.projectsRepository },
+  { name: 'quire', note: 'QUIRE: editor, preview and PDF engine. React.', href: quire.source! },
+  { name: 'folio', note: 'Folio: pdf-lib and pdf.js operations. React.', href: folio.source! },
+  { name: 'transmute', note: 'Transmute: images, DOCX and tabular data, converted locally. React.', href: transmute.source! },
+  { name: 'signal', note: 'SIGNAL: QR codes with tested escaping and nine barcode formats. React.', href: signal.source! },
   { name: 'siteforge', note: 'SiteForge: the audit worker, queue and reporting code. Next.js and TypeScript.', href: siteforge.source! },
   { name: 'play-tensura', note: 'Tempest Rebirth: the game, its shaders and its synthesized audio. TypeScript and Three.js.', href: rebirth.source! },
   { name: 'portfolio', note: 'This site, with its tests. Astro.', href: SITE.siteSource },

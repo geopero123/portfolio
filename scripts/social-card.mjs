@@ -21,7 +21,6 @@ const cards = [
   { file: 'og-quire', kicker: 'Browser application', title: 'QUIRE', line: 'Markdown in, a real PDF out', host: 'quire.madebygio.dev', shot: 'quire' },
   { file: 'og-siteforge', kicker: 'Web application', title: 'SiteForge', line: 'Find what breaks before your users do', host: 'siteforge.madebygio.dev', shot: 'siteforge' },
   { file: 'og-tempest-rebirth', kicker: 'Browser game', title: 'Tempest Rebirth', line: 'A 3D action RPG in the browser', host: 'play.tempestarchive.com', shot: 'rebirth' },
-  { file: 'og-smaller', kicker: 'Browser application', title: 'Smaller', line: 'Make images lighter', host: 'kilo.madebygio.dev', shot: 'smaller' },
   { file: 'og-folio', kicker: 'Browser application', title: 'Folio', line: 'PDF tools that stay on your device', host: 'folio.madebygio.dev', shot: 'folio' },
   { file: 'og-transmute', kicker: 'Browser application', title: 'Transmute', line: 'Drop a file, pick what it becomes', host: 'convert.madebygio.dev', shot: 'convert' },
   { file: 'og-signal', kicker: 'Browser application', title: 'SIGNAL', line: 'QR codes and barcodes that scan', host: 'qr.madebygio.dev', shot: 'qr' },

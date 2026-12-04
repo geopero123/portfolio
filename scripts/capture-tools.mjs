@@ -15,7 +15,6 @@ const browser = await chromium.launch({ ...(channel ? { channel } : {}), headles
 
 const tools = [
   ['quire', 'https://quire.madebygio.dev/'],
-  ['smaller', 'https://kilo.madebygio.dev/'],
   ['folio', 'https://folio.madebygio.dev/'],
   ['convert', 'https://convert.madebygio.dev/'],
   ['qr', 'https://qr.madebygio.dev/'],

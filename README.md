@@ -29,9 +29,9 @@ The footer of every page says the site is tested for accessibility, layout, keyb
 
 ## Pages
 
-- `/`: introduction, three projects in detail (Tempest Archive, QUIRE, SiteForge), five more projects, experience, the stack by project, a short about section, and contact.
+- `/`: introduction, three projects in detail (Tempest Archive, QUIRE, SiteForge), four more projects, experience, the stack by project, a short about section, and contact.
 - `/about`: experience, what I build, how I build, what each project taught me, the wire sculpture experiment, and links to source.
-- `/projects/<slug>/`: eight pages generated from `src/data/projects.ts`. The slugs are `tempest-archive`, `quire`, `siteforge`, `tempest-rebirth`, `transmute`, `signal`, `folio` and `smaller`. `/projects/kilo` redirects to `/projects/smaller` (see `vercel.json`).
+- `/projects/<slug>/`: seven pages generated from `src/data/projects.ts`. The slugs are `tempest-archive`, `quire`, `siteforge`, `tempest-rebirth`, `transmute`, `signal` and `folio`. The removed `/projects/smaller` and `/projects/kilo` redirect to `/#projects` (see `vercel.json`).
 - Unknown routes serve the custom 404 page.
 
 ## Structure
@@ -66,12 +66,11 @@ The footer of every page says the site is tested for accessibility, layout, keyb
 Verified on 9 November 2026 (re-check before changing any numbers, and update `VERIFIED_ON` in `src/data/projects.ts`):
 
 - Tempest Archive's sitemap lists 304 URLs (84 characters, 85 skills, 59 story records, 36 locations, 26 factions, plus section and policy pages). The live index pages show 39/28/13/10 (Anime), 53/45/21/16 (Moderate) and 84/85/36/26 (Full) characters/skills/locations/factions.
-- `kilo.madebygio.dev` serves an app named **Smaller**: a single HTML page with inline JavaScript. The site presents it as Smaller at `/projects/smaller`; only the live subdomain still says `kilo`.
 - `public/samples/quire-field-notes.pdf` is QUIRE's built-in sample document exported from the live app: 2 pages, 13.4 KB, with the table, selectable text and a link annotation.
 
 Tempest Archive (https://tempestarchive.com/) is a fan companion site for *That Time I Got Reincarnated as a Slime*. Its repository is not public, so no source link is shown.
 
-The five browser tools come from [geopero123/Portfolio-setup](https://github.com/geopero123/Portfolio-setup), branch `claude/five-utility-react-apps-ajzt9l`, deployed as separate Vercel projects at `convert.`, `folio.`, `kilo.`, `qr.` and `quire.madebygio.dev`. Their checked-out sources live under `hosted-projects/`. If that repository or branch is renamed, change `TOOLS_REPO` in `src/site.config.ts`; every source link on the site follows it.
+The browser tools are deployed as separate Vercel projects at `convert.`, `folio.`, `kilo.`, `qr.` and `quire.madebygio.dev`. The site shows four of them; Smaller (`kilo.`) stays live but is no longer listed. Their deployed sources live under `hosted-projects/` and are published with `npm run publish:tools`. The public copy of the four listed tools is [geopero123/browser-tools](https://github.com/geopero123/browser-tools) (branch `main`), where each folder is named after its tool: `01-file-converter` is `transmute/`, `02-pdf-toolkit` is `folio/`, `04-qr-generator` is `signal/` and `05-markdown-to-pdf` is `quire/`. After changing a tool here, copy it there too. If that repository or branch is renamed, change `TOOLS_REPO` in `src/site.config.ts`; every source link on the site follows it.
 
 ## Recording Tempest Rebirth
 

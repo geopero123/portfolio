@@ -13,13 +13,13 @@ import RebirthClip from './RebirthClip.astro';
 /**
  * Selected work. Three featured projects, each in the order a reviewer asks:
  * what does it let people do, my role, one engineering decision, evidence to inspect.
- * The other five follow as cards with their real names and domains.
+ * The other four follow as cards with their real names and domains.
  */
 const tempest = getProject('tempest-archive')!;
 const quire = getProject('quire')!;
 const siteforge = getProject('siteforge')!;
 const rebirth = getProject('tempest-rebirth')!;
-const toolCards = ['transmute', 'signal', 'folio', 'smaller'].map(slug => getProject(slug)!);
+const toolCards = ['transmute', 'signal', 'folio'].map(slug => getProject(slug)!);
 const host = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const external = (href: string) => /^https?:/.test(href);
 
@@ -152,7 +152,7 @@ const pipeline = ['Next.js app', 'Queue', 'Worker', 'Chromium and repository sca
   <div class="shell more">
     <div class="more-head">
       <h3 id="more-title">More projects</h3>
-      <p>A 3D browser game and four tools that work on your device. All five are live.</p>
+      <p>A 3D browser game and three tools that work on your device. All four are live.</p>
     </div>
 
     <article class="card card-wide">
@@ -194,7 +194,7 @@ const pipeline = ['Next.js app', 'Queue', 'Worker', 'Chromium and repository sca
     </ul>
 
     <div class="work-bottom">
-      <p>The five browser tools live in one repository and deploy separately to their own subdomains. Tempest Archive's repository is private.</p>
+      <p>The browser tools live in one repository and deploy separately to their own subdomains. Tempest Archive's repository is private.</p>
       <div class="actions">
         <a class="text-link" href={SITE.projectsRepository} target="_blank" rel="noopener noreferrer"><Icon name="github" /> Tools source</a>
         <a class="text-link" href={SITE.siteSource} target="_blank" rel="noopener noreferrer"><Icon name="github" /> This site's source</a>

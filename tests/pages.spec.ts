@@ -117,9 +117,9 @@ test('the sitemap lists every page and nothing else', async ({ request }) => {
   expect((await (await request.get('/robots.txt')).text())).toContain(`Sitemap: ${origin}/sitemap-index.xml`);
 });
 
-test('the old Smaller address redirects', () => {
+test('removed project pages redirect to the work section', () => {
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
-  expect(config.redirects).toContainEqual({ source: '/projects/kilo', destination: '/projects/smaller', permanent: true });
+  expect(config.redirects).toContainEqual({ source: '/projects/:slug(smaller|kilo)', destination: '/#projects', permanent: false });
 });
 
 test('the résumé and the QUIRE sample are real PDFs', async ({ request }) => {

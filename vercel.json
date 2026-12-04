@@ -16,9 +16,9 @@
       ]
     },
     {
-      "source": "/projects/kilo",
-      "destination": "/projects/smaller",
-      "permanent": true
+      "source": "/projects/:slug(smaller|kilo)",
+      "destination": "/#projects",
+      "permanent": false
     }
   ],
   "headers": [

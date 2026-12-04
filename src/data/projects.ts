@@ -6,7 +6,6 @@ import tempestTimeline from '../assets/projects/tempest-timeline.png';
 import tempestCharacters from '../assets/projects/tempest-characters.png';
 import tempestMobile from '../assets/projects/tempest-mobile.png';
 import quire from '../assets/projects/quire.png';
-import smaller from '../assets/projects/smaller.png';
 import folio from '../assets/projects/folio.png';
 import convert from '../assets/projects/convert.png';
 import qr from '../assets/projects/qr.png';
@@ -145,7 +144,7 @@ export const projects: Project[] = [
     year: '2026',
     stack: ['React 19', 'Vite', 'Tailwind CSS', 'pdf-lib'],
     live: 'https://quire.madebygio.dev',
-    source: `${toolsBase}/05-markdown-to-pdf`,
+    source: `${toolsBase}/quire`,
     image: quire,
     alt: "QUIRE in split view: Markdown source on ruled paper on the left, and the typeset \"Field Notes on Kettle Design\" page on the right, with Write, Split, Read and Export controls above",
     sample: {
@@ -162,9 +161,9 @@ export const projects: Project[] = [
       },
       evidence: [
         { label: 'Sample PDF', text: "QUIRE's built-in sample, exported from the live app: 2 pages, 13.4 KB, with a table, extractable text and a working link annotation.", href: '/samples/quire-field-notes.pdf', download: true },
-        { label: 'Link annotations', text: 'addLink() in src/lib/pdf.js', href: toolsFile('05-markdown-to-pdf/src/lib/pdf.js', 346) },
-        { label: 'Lazy PDF engine', text: 'loadPdfLib() dynamic import', href: toolsFile('05-markdown-to-pdf/src/lib/pdf.js', 20) },
-        { label: 'Encoding guard', text: 'toWinAnsi() transliterates or reports', href: toolsFile('05-markdown-to-pdf/src/lib/pdf.js', 102) },
+        { label: 'Link annotations', text: 'addLink() in src/lib/pdf.js', href: toolsFile('quire/src/lib/pdf.js', 346) },
+        { label: 'Lazy PDF engine', text: 'loadPdfLib() dynamic import', href: toolsFile('quire/src/lib/pdf.js', 19) },
+        { label: 'Encoding guard', text: 'toWinAnsi() transliterates or reports', href: toolsFile('quire/src/lib/pdf.js', 102) },
       ],
     },
     facts: [
@@ -174,31 +173,6 @@ export const projects: Project[] = [
     ],
     story: [
       { heading: 'Why', body: ['Most "Markdown to PDF" tools rasterise the page or route it through a server. QUIRE lays the document out itself and writes a proper PDF in the browser, so the output stays light, searchable and private.'] },
-    ],
-  },
-  {
-    // The app is branded "Smaller"; its subdomain is still kilo.madebygio.dev.
-    slug: 'smaller',
-    name: 'Smaller',
-    tagline: "Make images lighter",
-    summary: "Convert, resize and compress a batch of images in the browser, and see how much each file shrinks before you download.",
-    description:
-      'Convert, resize and compress a list of images in the browser. Choose WebP, JPEG, PNG or AVIF, set dimensions and quality, and see the original size, new size and reduction before you download.',
-    type: 'Browser application',
-    role: 'Design & development',
-    year: '2026',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Canvas API'],
-    live: 'https://kilo.madebygio.dev',
-    source: toolsFile('03-image-compressor/index.html'),
-    image: smaller,
-    alt: "Smaller on a cream page: the headline \"Make images lighter\" in heavy black and red type above a dashed drop zone that reads \"Drop images to weigh them\" with a Choose images button",
-    facts: [
-      { label: 'Several images at once', text: 'Drop, choose or paste images into one list; the same export settings apply to every image in it.' },
-      { label: 'Size before download', text: 'Each image shows its original size, new size and reduction, and an option keeps the original file when re-encoding it at the same format and size would make it larger.' },
-      { label: 'Formats', text: 'Reads JPG, PNG, WebP, AVIF, GIF, BMP, SVG and other browser-supported images; writes WebP, JPEG, PNG, or AVIF where the browser can encode it.' },
-    ],
-    story: [
-      { heading: 'Why', body: ['Image tools that upload your photos to a server are slow and a little uncomfortable. Smaller decodes each image, redraws it at the target size on a canvas and re-encodes it, all in the tab. The whole app is one HTML page with inline CSS and JavaScript, no framework.'] },
     ],
   },
   {
@@ -213,7 +187,7 @@ export const projects: Project[] = [
     year: '2026',
     stack: ['React 19', 'Vite', 'Tailwind CSS', 'pdf.js', 'pdf-lib'],
     live: 'https://folio.madebygio.dev',
-    source: `${toolsBase}/02-pdf-toolkit`,
+    source: `${toolsBase}/folio`,
     image: folio,
     alt: "Folio on a dark green cutting-mat grid: five numbered tabs (Merge, Split, Compress, Images to PDF, PDF to images) above a cream Merge panel with a drop zone reading \"Drop PDFs to merge\"",
     facts: [
@@ -237,7 +211,7 @@ export const projects: Project[] = [
     year: '2026',
     stack: ['React 19', 'Vite', 'Tailwind CSS', 'pdf.js', 'docx', 'pdfmake', 'Canvas API'],
     live: 'https://convert.madebygio.dev',
-    source: `${toolsBase}/01-file-converter`,
+    source: `${toolsBase}/transmute`,
     image: convert,
     alt: "Transmute on a cream page: the headline \"Drop a file. Pick what it becomes.\" above a periodic table of 13 file formats, with a side panel of target formats, a quality slider and a Transmute file button",
     facts: [
@@ -263,7 +237,7 @@ export const projects: Project[] = [
     year: '2026',
     stack: ['React 19', 'Vite', 'Tailwind CSS', 'qrcode', 'JsBarcode', 'SVG'],
     live: 'https://qr.madebygio.dev',
-    source: `${toolsBase}/04-qr-generator`,
+    source: `${toolsBase}/signal`,
     image: qr,
     alt: "SIGNAL in bright blue and yellow: an empty code preview with PNG and SVG export on the left, and content tabs (Link, Text, Wi-Fi, Contact, Email, SMS) above colour, module shape, quiet zone and error-correction controls",
     facts: [

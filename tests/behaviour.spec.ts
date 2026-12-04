@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { PDFDocument } from 'pdf-lib';
-import { phone } from './site';
+import { phone, projectSlugs } from './site';
 
 test.describe('Tempest Archive spoiler demo', () => {
   test('switching level swaps the screenshot, the row and the note', async ({ page }) => {
@@ -191,7 +191,7 @@ test.describe('navigation', () => {
   test('project pages link to the next project in a full loop', async ({ page }) => {
     await page.goto('/projects/tempest-archive');
     const seen = new Set<string>();
-    for (let step = 0; step < 8; step += 1) {
+    for (let step = 0; step < projectSlugs.length; step += 1) {
       const here = new URL(page.url()).pathname;
       seen.add(here);
       const next = page.getByRole('navigation', { name: 'Next project' }).getByRole('link');
@@ -201,7 +201,7 @@ test.describe('navigation', () => {
       await expect(page).toHaveURL(target);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     }
-    expect(seen.size).toBe(8);
+    expect(seen.size).toBe(projectSlugs.length);
     await expect(page).toHaveURL('/projects/tempest-archive');
   });
 });
@@ -333,7 +333,7 @@ test.describe('motion', () => {
   test('the headline is split into words for the eye only', async ({ page }) => {
     await page.goto('/');
     const title = page.getByRole('heading', { level: 1 });
-    await expect(title).toHaveText('Giorgi Giorgashvili, React developer. I build web apps and browser tools, and all eight are live to try.');
+    await expect(title).toHaveText('Giorgi Giorgashvili, React developer. I build web apps and browser tools, and all seven are live to try.');
     await expect(page.getByRole('heading', { level: 1, name: /^Giorgi Giorgashvili, React developer\. I build web apps/ })).toBeVisible();
     // Once the words have risen, none is left clipped out of its box.
     await expect.poll(() => title.locator('.word > span').evaluateAll(words => words.every(word => getComputedStyle(word).transform === 'none' && !word.getAnimations().length))).toBe(true);

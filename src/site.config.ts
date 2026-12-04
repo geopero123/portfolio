@@ -4,12 +4,12 @@
  */
 
 /**
- * The repository that holds the five browser tools. Every source link on the site is
+ * The repository that holds the browser tools. Every source link on the site is
  * built from these two values, so renaming the repository or its branch is one edit here.
  */
 export const TOOLS_REPO = {
-  url: "https://github.com/geopero123/Portfolio-setup",
-  ref: "claude/five-utility-react-apps-ajzt9l",
+  url: "https://github.com/geopero123/browser-tools",
+  ref: "main",
 } as const;
 
 export const SITE = {
@@ -21,7 +21,7 @@ export const SITE = {
   location: "Tbilisi, Georgia",
   titleDefault: "Giorgi Giorgashvili - React developer in Tbilisi",
   /** Meta description for the home page. Keep it under 160 characters. */
-  description: "Giorgi Giorgashvili (Gio) is a React developer in Tbilisi. Eight live projects, including Tempest Archive and browser tools that never upload your files.",
+  description: "Giorgi Giorgashvili (Gio) is a React developer in Tbilisi. Seven live projects, including Tempest Archive and browser tools that never upload your files.",
   languages: [
     { code: "ka", label: "Georgian (native)" },
     { code: "en", label: "English (B2-C1)" },
