@@ -15,7 +15,7 @@ const esc = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // Keep in step with src/data/projects.ts (name, tagline, type, live host, main screenshot).
 const cards = [
-  { file: 'social-card', kicker: 'Portfolio', title: 'Giorgi Giorgashvili', line: 'React developer in Tbilisi. Web apps and browser tools, all live to try', host: 'madebygio.dev', shot: 'tempest-home', shotHost: 'tempestarchive.com' },
+  { file: 'social-card', kicker: 'Portfolio', title: 'Giorgi', line: 'React developer in Tbilisi. Web apps and browser tools, all live to try', host: 'madebygio.dev', shot: 'tempest-home', shotHost: 'tempestarchive.com' },
   { file: 'og-about', kicker: 'About', title: 'I build for the web', line: 'Experience, what I build, how I work, and the source code', host: 'madebygio.dev/about', sculpture: true },
   { file: 'og-tempest-archive', kicker: 'Content archive & web app', title: 'Tempest Archive', line: 'A spoiler-aware Tensura companion', host: 'tempestarchive.com', shot: 'tempest-home' },
   { file: 'og-quire', kicker: 'Browser application', title: 'QUIRE', line: 'Markdown in, a real PDF out', host: 'quire.madebygio.dev', shot: 'quire' },

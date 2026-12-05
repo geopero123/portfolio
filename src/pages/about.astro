@@ -53,7 +53,7 @@ const source = [
 const description = `About ${SITE.fullName} (Gio), a React and full-stack developer in Tbilisi: experience, what I build, how I work, and the source code.`;
 const schema = [{ "@type": "ProfilePage", "@id": `${SITE.url}/about#page`, name: "About Gio", url: `${SITE.url}/about`, mainEntity: { "@type": "Person", name: SITE.fullName, alternateName: SITE.author, jobTitle: SITE.role, url: SITE.url, sameAs: [SITE.socials.github], knowsLanguage: SITE.languages.map(language => language.code), knowsAbout: ['React', 'Next.js', 'TypeScript', 'Laravel', 'PHP', 'MySQL', 'Supabase'] } }];
 ---
-<Layout title="About Giorgi Giorgashvili" description={description} schema={schema} image="/og-about.png">
+<Layout title="About Giorgi" description={description} schema={schema} image="/og-about.png">
   <section class="page-hero shell" aria-labelledby="about-heading">
     <h1 id="about-heading">I'm Giorgi. <span>I build for the web: mostly React, and more and more of the stack behind it.</span></h1>
     <p class="page-lead">I like a small idea built carefully more than a big idea built loosely, and I put what I build on a public domain so it can be used and checked.</p>

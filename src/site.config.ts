@@ -16,12 +16,12 @@ export const SITE = {
   url: "https://madebygio.dev",
   name: "madebygio",
   author: "Gio",
-  fullName: "Giorgi Giorgashvili",
+  fullName: "Giorgi",
   role: "React Developer",
   location: "Tbilisi, Georgia",
-  titleDefault: "Giorgi Giorgashvili - React developer in Tbilisi",
+  titleDefault: "Giorgi - React developer in Tbilisi",
   /** Meta description for the home page. Keep it under 160 characters. */
-  description: "Giorgi Giorgashvili (Gio) is a React developer in Tbilisi. Seven live projects, including Tempest Archive and browser tools that never upload your files.",
+  description: "Giorgi (Gio) is a React developer in Tbilisi. Seven live projects, including Tempest Archive and browser tools that never upload your files.",
   languages: [
     { code: "ka", label: "Georgian (native)" },
     { code: "en", label: "English (B2-C1)" },

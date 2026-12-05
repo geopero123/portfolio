@@ -2,7 +2,7 @@
 
 [![Portfolio CI](https://github.com/geopero123/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/geopero123/portfolio/actions/workflows/ci.yml)
 
-Giorgi Giorgashvili's developer portfolio. A static Astro site with a dark theme: one stylesheet, self-hosted type, and a few small TypeScript scripts. No CSS framework and no animation library.
+Giorgi's developer portfolio. A static Astro site with a dark theme: one stylesheet, self-hosted type, and a few small TypeScript scripts. No CSS framework and no animation library.
 
 ## Develop and verify
 

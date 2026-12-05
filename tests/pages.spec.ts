@@ -135,5 +135,5 @@ test('the 404 page offers a way back', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
   await page.getByRole('link', { name: 'Back to the home page' }).click();
   await expect(page).toHaveURL('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Giorgi Giorgashvili');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Giorgi');
 });

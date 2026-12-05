@@ -173,7 +173,7 @@ test.describe('navigation', () => {
 
     await page.goBack();
     await expect(page).toHaveURL('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Giorgi Giorgashvili');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Giorgi');
   });
 
   test('the Work and Contact links mark the section in view', async ({ page }) => {
@@ -333,8 +333,8 @@ test.describe('motion', () => {
   test('the headline is split into words for the eye only', async ({ page }) => {
     await page.goto('/');
     const title = page.getByRole('heading', { level: 1 });
-    await expect(title).toHaveText('Giorgi Giorgashvili, React developer. I build web apps and browser tools, and all seven are live to try.');
-    await expect(page.getByRole('heading', { level: 1, name: /^Giorgi Giorgashvili, React developer\. I build web apps/ })).toBeVisible();
+    await expect(title).toHaveText('Giorgi, React developer. I build web apps and browser tools, and all seven are live to try.');
+    await expect(page.getByRole('heading', { level: 1, name: /^Giorgi, React developer\. I build web apps/ })).toBeVisible();
     // Once the words have risen, none is left clipped out of its box.
     await expect.poll(() => title.locator('.word > span').evaluateAll(words => words.every(word => getComputedStyle(word).transform === 'none' && !word.getAnimations().length))).toBe(true);
   });
