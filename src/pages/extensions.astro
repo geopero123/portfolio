@@ -14,7 +14,7 @@ const extensions = [
       '18 unit tests for the fee maths and the page parser; about 28 KB of JavaScript.',
     ],
     demo: '/extensions/fba-profit-panel/sidepanel/sidepanel.html?p=us',
-    repo: 'https://github.com/geopero123/fba-profit-panel',
+    repo: null as string | null, // re-enable once public: https://github.com/geopero123/fba-profit-panel
     shots: [
       { src: '/extensions/fba-panel.png', alt: 'FBA Profit Panel showing a $34.99 product, fees of $12.89, net profit $11.50 and 109% ROI' },
       { src: '/extensions/fba-panel-dark.png', alt: 'FBA Profit Panel in dark mode on a German book page with VAT and closing fee' },
@@ -32,7 +32,7 @@ const extensions = [
       '31 unit tests for the parser, snapshot de-duplication and export.',
     ],
     demo: '/extensions/price-trail/popup.html',
-    repo: 'https://github.com/geopero123/price-trail',
+    repo: null as string | null, // re-enable once public: https://github.com/geopero123/price-trail
     shots: [
       { src: '/extensions/pt-detail.png', alt: 'Price Trail detail view with a price and sales-rank chart and target price line' },
       { src: '/extensions/pt-list.png', alt: 'Price Trail list of tracked products with price changes' },
@@ -55,7 +55,7 @@ const extensions = [
         <ul class="ext-points">{x.points.map((p) => <li>{p}</li>)}</ul>
         <div class="actions">
           <a class="button button-primary" href={x.demo}>Try the live demo</a>
-          <a class="text-link" href={x.repo} rel="noopener">Source on GitHub</a>
+          {x.repo && <a class="text-link" href={x.repo} rel="noopener">Source on GitHub</a>}
         </div>
       </div>
       <div class="ext-shots">
