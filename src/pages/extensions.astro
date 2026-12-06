@@ -44,6 +44,10 @@ const extensions = [
   <section class="page-hero shell" aria-labelledby="ext-heading">
     <h1 id="ext-heading">Chrome extensions. <span>Tools that sit on top of the page you already use.</span></h1>
     <p class="page-lead">Two Manifest V3 extensions for Amazon sellers, written in TypeScript with no framework. Both demos below run the real extension code in your browser on sample data, so you can try them without installing anything.</p>
+    <figure class="ext-video">
+      <video src="/extensions/demo.mp4" poster="/extensions/demo-poster.jpg" controls muted playsinline preload="none" width="520" height="1000" aria-describedby="ext-video-cap"></video>
+      <figcaption id="ext-video-cap">A 33-second walkthrough, no sound: typing a buy cost in FBA Profit Panel and watching fees, profit and ROI update; the German VAT example; then Price Trail’s price and sales-rank chart.</figcaption>
+    </figure>
   </section>
 
   {extensions.map((x) => (
@@ -66,6 +70,9 @@ const extensions = [
 </Layout>
 
 <style>
+  .ext-video { margin-top: 32px; display: grid; gap: 10px; max-width: 300px; }
+  .ext-video video { width: 100%; height: auto; border-radius: var(--r-l); border: 1px solid var(--line); background: var(--card); }
+  .ext-video figcaption { color: var(--ink-3, var(--ink)); font-size: 14px; line-height: 1.45; }
   .ext { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   .ext-text { display: grid; gap: 20px; }
   .ext-points { display: grid; gap: 10px; padding-left: 1.1em; color: var(--ink-2, var(--ink)); max-width: 60ch; }
