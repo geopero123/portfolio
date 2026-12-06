@@ -1,7 +1,11 @@
 /* THEME_CSS + CHART_CSS are injected from TS so the badge and popup share one palette. */
 *{box-sizing:border-box}
 html,body{margin:0}
-body{width:400px;min-height:520px;max-height:600px;background:var(--pt-bg);color:var(--pt-text);font:13px/1.4 var(--pt-sans);-webkit-font-smoothing:antialiased}
+/* Chrome caps popups at 600px tall. The body is the scroll container (not the
+   document), so a vertical scrollbar narrows the content instead of pushing it
+   out sideways and clipping the right edge. */
+html{overflow:hidden;background:var(--pt-bg)}
+body{width:400px;min-height:520px;max-height:600px;overflow-y:auto;scrollbar-width:thin;background:var(--pt-bg);color:var(--pt-text);font:13px/1.4 var(--pt-sans);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .mono{font-family:var(--pt-mono);font-variant-numeric:tabular-nums}
@@ -78,6 +82,8 @@ select{height:30px;padding:0 6px;border:1px solid var(--pt-border);border-radius
 .tile .k{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--pt-muted)}
 .tile .v{font:600 13px var(--pt-mono);margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tile .s{font:500 10px var(--pt-mono);color:var(--pt-muted)}
+/* Trend colours must beat the muted sub-text colour above (same specificity + 1 class). */
+.tile .s.down{color:var(--pt-down)}.tile .s.up{color:var(--pt-up)}
 .seg{display:inline-flex;border:1px solid var(--pt-border);border-radius:7px;overflow:hidden}
 .seg button{border:0;background:none;padding:3px 8px;font:600 10.5px var(--pt-mono);color:var(--pt-muted)}
 .seg button[aria-pressed="true"]{background:var(--pt-text);color:var(--pt-bg)}

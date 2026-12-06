@@ -53,7 +53,7 @@ export function initNavigation() {
     header.classList.toggle('is-scrolled', scrollY > 8);
     const path = location.pathname.replace(/\/$/, '') || '/';
     if (path !== '/') {
-      setCurrent(path.startsWith('/about') ? 'about' : path.startsWith('/projects') ? 'projects' : undefined, 'page');
+      setCurrent(path.startsWith('/about') ? 'about' : path.startsWith('/extensions') ? 'extensions' : path.startsWith('/projects') ? 'projects' : undefined, 'page');
       return;
     }
     // On the home page, mark the section that has reached the upper third of the window.

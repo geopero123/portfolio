@@ -9,9 +9,9 @@ const extensions = [
     lead: 'A side panel for Amazon sellers. Open any product page and it shows the price and Best Sellers Rank, then works out fees, net profit, ROI and margin as you type your buy cost.',
     points: [
       'Reads ASIN, price, sales rank and sub-ranks, dimensions and weight from the page, with fallbacks for the three layouts Amazon uses for rank, in five languages.',
-      'Referral, FBA size-tier and closing fees from one config file; break-even and maximum buy cost at your target ROI; UK/EU VAT.',
+      'Fees from Amazon’s 2026 US rate card (referral, FBA size tiers incl. low-price and small bulky, closing fee, fuel surcharge), each table with its source; break-even and maximum buy cost at your target ROI; UK/EU VAT.',
       'Fee and product data sit behind provider interfaces, so live Amazon SP-API fees can be plugged in through a backend without touching the UI.',
-      '18 unit tests for the fee maths and the page parser; about 28 KB of JavaScript.',
+      'Checked against 9 live Amazon pages (US, UK, DE); 29 unit tests, including sanitized real-page fixtures.',
     ],
     demo: '/extensions/fba-profit-panel/sidepanel/sidepanel.html?p=us',
     repo: null as string | null, // re-enable once public: https://github.com/geopero123/fba-profit-panel
@@ -29,7 +29,7 @@ const extensions = [
       'A small badge on the product page (inside a Shadow DOM, so Amazon’s CSS can’t break it) shows lowest, highest and last change.',
       'Popup with search, filters and sorting; a hand-written SVG chart of price and rank with 7D/30D/90D ranges.',
       'Target-price notifications, CSV and JSON export, JSON import. All data stays in the browser.',
-      '31 unit tests for the parser, snapshot de-duplication and export.',
+      'Checked against 8 live Amazon pages; 39 unit tests plus an end-to-end run of the real extension in Chromium.',
     ],
     demo: '/extensions/price-trail/popup.html',
     repo: null as string | null, // re-enable once public: https://github.com/geopero123/price-trail

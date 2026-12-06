@@ -27,7 +27,10 @@
 
   <main id="app" hidden>
     <section class="product">
-      <img id="p-img" class="thumb" alt="" />
+      <div class="thumb" id="p-thumb">
+        <img id="p-img" alt="" referrerpolicy="no-referrer" hidden />
+        <svg id="p-img-ph" class="thumb-ph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Zm-2 0H5v9.6l3.3-3.3a1 1 0 0 1 1.4 0l4.3 4.3 1.8-1.8a1 1 0 0 1 1.4 0l1.8 1.8V5Zm-4 3.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"/></svg>
+      </div>
       <div class="product-info">
         <h1 id="p-title" class="title"></h1>
         <div class="meta">
@@ -43,6 +46,7 @@
       <div class="stat">
         <div class="label">Price</div>
         <div id="s-price" class="value"></div>
+        <div id="s-price-note" class="sub wrap" hidden></div>
       </div>
       <div class="stat">
         <div class="label">Sales rank</div>
@@ -80,10 +84,6 @@
             <span>Tier</span>
             <select id="in-tier">
               <option value="">Auto</option>
-              <option value="small_standard">Small standard</option>
-              <option value="large_standard">Large standard</option>
-              <option value="large_bulky">Large bulky</option>
-              <option value="extra_large">Extra-large</option>
             </select>
           </label>
           <label class="field">
