@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const extensions = [
+  {
+    id: 'fba',
+    name: 'FBA Profit Panel',
+    kind: 'Chrome side panel · Manifest V3 · TypeScript',
+    lead: 'A side panel for Amazon sellers. Open any product page and it shows the price and Best Sellers Rank, then works out fees, net profit, ROI and margin as you type your buy cost.',
+    points: [
+      'Reads ASIN, price, sales rank and sub-ranks, dimensions and weight from the page, with fallbacks for the three layouts Amazon uses for rank, in five languages.',
+      'Referral, FBA size-tier and closing fees from one config file; break-even and maximum buy cost at your target ROI; UK/EU VAT.',
+      'Fee and product data sit behind provider interfaces, so live Amazon SP-API fees can be plugged in through a backend without touching the UI.',
+      '18 unit tests for the fee maths and the page parser; about 28 KB of JavaScript.',
+    ],
+    demo: '/extensions/fba-profit-panel/sidepanel/sidepanel.html?p=us',
+    repo: 'https://github.com/geopero123/fba-profit-panel',
+    shots: [
+      { src: '/extensions/fba-panel.png', alt: 'FBA Profit Panel showing a $34.99 product, fees of $12.89, net profit $11.50 and 109% ROI' },
+      { src: '/extensions/fba-panel-dark.png', alt: 'FBA Profit Panel in dark mode on a German book page with VAT and closing fee' },
+    ],
+  },
+  {
+    id: 'pt',
+    name: 'Price Trail',
+    kind: 'Chrome popup + on-page badge · Manifest V3 · TypeScript',
+    lead: 'Records the price and sales rank of every Amazon product you look at, then shows the history as a chart, with alerts when a price drops to your target.',
+    points: [
+      'A small badge on the product page (inside a Shadow DOM, so Amazon’s CSS can’t break it) shows lowest, highest and last change.',
+      'Popup with search, filters and sorting; a hand-written SVG chart of price and rank with 7D/30D/90D ranges.',
+      'Target-price notifications, CSV and JSON export, JSON import. All data stays in the browser.',
+      '31 unit tests for the parser, snapshot de-duplication and export.',
+    ],
+    demo: '/extensions/price-trail/popup.html',
+    repo: 'https://github.com/geopero123/price-trail',
+    shots: [
+      { src: '/extensions/pt-detail.png', alt: 'Price Trail detail view with a price and sales-rank chart and target price line' },
+      { src: '/extensions/pt-list.png', alt: 'Price Trail list of tracked products with price changes' },
+    ],
+  },
+];
+---
+<Layout title="Chrome extensions" description="Two Chrome extensions for Amazon sellers by Giorgi: an FBA profit calculator side panel and a price and sales-rank history tracker, with live demos.">
+  <section class="page-hero shell" aria-labelledby="ext-heading">
+    <h1 id="ext-heading">Chrome extensions. <span>Tools that sit on top of the page you already use.</span></h1>
+    <p class="page-lead">Two Manifest V3 extensions for Amazon sellers, written in TypeScript with no framework. Both demos below run the real extension code in your browser on sample data, so you can try them without installing anything.</p>
+  </section>
+
+  {extensions.map((x) => (
+    <section class="shell section section-rule ext" aria-labelledby={`${x.id}-title`}>
+      <div class="ext-text">
+        <p class="label">{x.kind}</p>
+        <h2 id={`${x.id}-title`}>{x.name}</h2>
+        <p class="lead">{x.lead}</p>
+        <ul class="ext-points">{x.points.map((p) => <li>{p}</li>)}</ul>
+        <div class="actions">
+          <a class="button button-primary" href={x.demo}>Try the live demo</a>
+          <a class="text-link" href={x.repo} rel="noopener">Source on GitHub</a>
+        </div>
+      </div>
+      <div class="ext-shots">
+        {x.shots.map((s, i) => <img src={s.src} alt={s.alt} loading="eager" decoding="async" />)}
+      </div>
+    </section>
+  ))}
+</Layout>
+
+<style>
+  .ext { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .ext-text { display: grid; gap: 20px; }
+  .ext-points { display: grid; gap: 10px; padding-left: 1.1em; color: var(--ink-2, var(--ink)); max-width: 60ch; }
+  .ext-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .ext-shots img { width: 100%; height: auto; border-radius: var(--r-l); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  @media (max-width: 860px) {
+    .ext { grid-template-columns: 1fr; }
+  }
+</style>

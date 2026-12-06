@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Price Trail</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="stylesheet" href="demo-frame.css" />
+</head>
+<body>
+  <div class="demo-note" role="note"><a class="demo-back" href="../">← All extensions</a><strong>Price Trail: live demo</strong><span>This is the real popup code, running on generated demo history. In Chrome it records prices as you browse Amazon. Click a product for its chart.</span></div>
+  <main id="app" aria-live="polite"></main>
+  <input type="file" id="import-file" accept="application/json,.json" hidden />
+  <div id="toast" role="status" hidden></div>
+  <script src="demo-shim.js"></script>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

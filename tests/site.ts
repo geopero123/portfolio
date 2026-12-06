@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 
 /** Every route the site builds. Keep the slugs in step with src/data/projects.ts. */
 export const projectSlugs = ['tempest-archive', 'quire', 'siteforge', 'tempest-rebirth', 'transmute', 'signal', 'folio'];
-export const routes = ['/', '/about', ...projectSlugs.map(slug => `/projects/${slug}`)];
+export const routes = ['/', '/about', '/extensions', ...projectSlugs.map(slug => `/projects/${slug}`)];
 export const notFound = '/this-page-does-not-exist';
 export const everyPage = [...routes, notFound];
 

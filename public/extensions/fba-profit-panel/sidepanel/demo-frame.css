@@ -1,0 +1,12 @@
+/* Web-demo frame: shows the extension UI at its real side-panel/popup width. */
+@media (min-width: 520px) {
+  html { background: #0f0e0c; }
+  body { max-width: 400px; margin: 24px auto !important; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 48px rgb(0 0 0 / .45); min-height: auto !important; }
+}
+.demo-note { font: 13px/1.45 system-ui, sans-serif; background: #1f1c19; color: #f3efe7; padding: 12px 14px; display: grid; gap: 4px; }
+.demo-note strong { color: #f28b63; font-weight: 600; }
+.demo-note a { color: #f28b63; }
+.demo-back { font-size: 12px; text-decoration: none; opacity: .85; }
+.demo-links { font-weight: 600; }
+/* The real popup caps its height at 600px (Chrome's popup limit); on a web page let it grow. */
+body { max-height: none !important; }

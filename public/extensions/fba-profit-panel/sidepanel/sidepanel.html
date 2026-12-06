@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>FBA Profit Panel</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+  <link rel="stylesheet" href="demo-frame.css" />
+</head>
+<body>
+  <div class="demo-note" role="note"><a class="demo-back" href="../../">← All extensions</a><strong>FBA Profit Panel: live demo</strong><span>This is the real side panel code, running on sample product data. In Chrome it reads the Amazon page you are on. Edit the buy cost to recalculate.</span><span class="demo-links"><a href="?p=us">US product</a> · <a href="?p=de">German book (VAT)</a></span></div>
+  <header class="bar">
+    <img class="logo" src="../icons/icon32.png" alt="" width="20" height="20" />
+    <span class="brand">FBA Profit Panel</span>
+    <span id="mp" class="chip" title="Marketplace"></span>
+    <button id="open-settings" class="icon-btn" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.4L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+    </button>
+  </header>
+
+  <section id="empty" class="empty" hidden>
+    <div class="empty-icon">$</div>
+    <h2>Open an Amazon product page</h2>
+    <p>Go to any <code>/dp/</code> or <code>/gp/product/</code> page on amazon.com, .ca, .co.uk, .de, .fr, .it or .es and this panel fills in automatically.</p>
+  </section>
+
+  <main id="app" hidden>
+    <section class="product">
+      <img id="p-img" class="thumb" alt="" />
+      <div class="product-info">
+        <h1 id="p-title" class="title"></h1>
+        <div class="meta">
+          <button id="p-asin" class="asin" title="Copy ASIN"><span id="p-asin-text"></span>
+            <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+          </button>
+          <span id="p-rating" class="rating"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="label">Price</div>
+        <div id="s-price" class="value"></div>
+      </div>
+      <div class="stat">
+        <div class="label">Sales rank</div>
+        <div id="s-bsr" class="value"></div>
+        <div id="s-bsr-cat" class="sub"></div>
+      </div>
+      <ul id="s-subranks" class="subranks"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Profit calculator</h2>
+      <div class="grid">
+        <label class="field">
+          <span>Buy cost</span>
+          <div class="input"><i class="cur"></i><input id="in-buy" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" autofocus /></div>
+        </label>
+        <label class="field">
+          <span>Sale price</span>
+          <div class="input"><i class="cur"></i><input id="in-sale" type="number" inputmode="decimal" min="0" step="0.01" /></div>
+        </label>
+        <label class="field">
+          <span>Inbound ship / unit</span>
+          <div class="input"><i class="cur"></i><input id="in-ship" type="number" inputmode="decimal" min="0" step="0.01" /></div>
+        </label>
+        <label class="field">
+          <span>Prep / unit</span>
+          <div class="input"><i class="cur"></i><input id="in-prep" type="number" inputmode="decimal" min="0" step="0.01" /></div>
+        </label>
+      </div>
+
+      <details id="fulfil" class="fulfil">
+        <summary><span>Size tier</span> <b id="tier-summary"></b></summary>
+        <div class="grid">
+          <label class="field">
+            <span>Tier</span>
+            <select id="in-tier">
+              <option value="">Auto</option>
+              <option value="small_standard">Small standard</option>
+              <option value="large_standard">Large standard</option>
+              <option value="large_bulky">Large bulky</option>
+              <option value="extra_large">Extra-large</option>
+            </select>
+          </label>
+          <label class="field">
+            <span id="weight-label">Weight</span>
+            <div class="input"><input id="in-weight" type="number" inputmode="decimal" min="0" step="0.01" /><i id="weight-unit" class="unit"></i></div>
+          </label>
+        </div>
+        <p id="dims" class="hint"></p>
+      </details>
+    </section>
+
+    <section id="results" class="results">
+      <div class="kpis">
+        <div class="kpi kpi-main"><div class="label">Net profit</div><div id="r-profit" class="value"></div></div>
+        <div class="kpi"><div class="label">ROI</div><div id="r-roi" class="value"></div></div>
+        <div class="kpi"><div class="label">Margin</div><div id="r-margin" class="value"></div></div>
+      </div>
+      <p id="r-verdict" class="verdict"></p>
+
+      <table class="breakdown">
+        <tbody>
+          <tr><th>Sale price</th><td id="b-price"></td></tr>
+          <tr class="vat-row"><th>VAT on sale</th><td id="b-vat"></td></tr>
+          <tr><th>Referral fee <small id="b-ref-pct"></small></th><td id="b-ref"></td></tr>
+          <tr><th>FBA fulfillment <small id="b-fba-tier"></small></th><td id="b-fba"></td></tr>
+          <tr class="closing-row"><th>Closing fee <small>media</small></th><td id="b-close"></td></tr>
+          <tr class="vatfee-row"><th>VAT on fees</th><td id="b-vatfee"></td></tr>
+          <tr class="total"><th>Total Amazon fees</th><td id="b-fees"></td></tr>
+          <tr><th>Buy + ship + prep</th><td id="b-landed"></td></tr>
+          <tr class="total"><th>Net profit</th><td id="b-profit"></td></tr>
+        </tbody>
+      </table>
+
+      <div class="limits">
+        <div><span>Break-even buy cost</span><b id="l-breakeven"></b></div>
+        <div><span>Max buy cost at <em id="l-roi-target"></em> ROI</span><b id="l-maxbuy"></b></div>
+      </div>
+      <ul id="warnings" class="warnings"></ul>
+    </section>
+
+    <footer class="note">
+      <span class="badge">Estimates</span>
+      <span id="fee-source"></span>. All fee tables live in <code>src/fees/config.ts</code>. Live SP-API fees are planned for Phase 2.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="demo-shim.js"></script>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
