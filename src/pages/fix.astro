@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../site.config';
+
+/** Fix service page: where the videos, WhatsApp profile and outreach messages point. */
+const PRICE = 30;
+const WHATSAPP = '995557021402';
+const waText = encodeURIComponent("Hi Gio! My website is broken. Here's the link: ");
+const waHref = `https://wa.me/${WHATSAPP}?text=${waText}`;
+const mailHref = `mailto:${SITE.socials.email}?subject=${encodeURIComponent('Website fix')}&body=${encodeURIComponent('Hi Gio,\n\nMy website: \nWhat is wrong: \n')}`;
+
+const problems = [
+  { name: '"Error establishing a database connection"', note: 'The whole site replaced by one line of text.' },
+  { name: 'White screen', note: 'A blank page after an update, often a plugin or theme crash.' },
+  { name: '"Not secure" warning', note: 'SSL certificate missing, expired, or mixed content.' },
+  { name: 'Every page but the home page shows 404', note: 'Usually permalinks or the .htaccess file.' },
+  { name: 'Checkout or payments broken', note: 'Stripe, PayPal or WooCommerce errors at the last step.' },
+  { name: 'Contact form does not send email', note: 'Messages from customers silently going nowhere.' },
+  { name: 'Layout broken on phones', note: 'Overlapping text, cut-off buttons, sideways scrolling.' },
+  { name: 'An update broke something', note: 'WordPress, a plugin or the theme, rolled back or fixed.' },
+];
+
+const steps = [
+  { name: 'Send the link', text: 'Your website address and a screenshot of what you see. WhatsApp or email.' },
+  { name: 'Get a price', text: `I check the site and tell you what is wrong and what it costs before I touch anything. Most fixes are $${PRICE}.` },
+  { name: 'Give temporary access', text: 'Your hosting panel or a temporary WordPress admin login. You change the password when I am done.' },
+  { name: 'It works again', text: 'Usually the same day. I tell you what was wrong and how to stop it happening again.' },
+];
+
+const description = `WordPress or website broken? Database errors, white screens, "Not secure" warnings, broken checkout. Fixed the same day, most fixes $${PRICE}.`;
+---
+<Layout title="Website fixes" description={description}>
+  <section class="page-hero shell" aria-labelledby="fix-heading">
+    <h1 id="fix-heading">Your website is broken. <span>I will fix it today.</span></h1>
+    <p class="page-lead">WordPress errors, white screens, "Not secure" warnings, checkouts that stopped working. Send me the link and a screenshot, and I will tell you what is wrong and the price before I start. Most fixes are <strong>${PRICE}</strong>.</p>
+    <div class="actions fix-actions">
+      <a class="button button-primary" href={waHref} rel="noopener">Message me on WhatsApp</a>
+      <a class="button" href={mailHref}>Email {SITE.socials.email}</a>
+    </div>
+  </section>
+
+  <section class="shell section section-rule" aria-labelledby="fix-what">
+    <div class="section-head">
+      <h2 id="fix-what">What I fix</h2>
+      <p>If your problem is not on this list, send it anyway. If I cannot fix it, I will say so and it costs nothing.</p>
+    </div>
+    <ul class="fix-grid">
+      {problems.map(p => <li><strong>{p.name}</strong><span>{p.note}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="shell section section-rule" aria-labelledby="fix-how">
+    <div class="section-head">
+      <h2 id="fix-how">How it works</h2>
+      <p>No calls needed. Everything happens in messages, with screenshots of what I changed.</p>
+    </div>
+    <ol class="fix-steps">
+      {steps.map((s, i) => <li><span class="fix-num">{i + 1}</span><strong>{s.name}</strong><p>{s.text}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="shell section section-rule" aria-labelledby="fix-check">
+    <div class="section-head">
+      <h2 id="fix-check">Not sure what is wrong?</h2>
+      <p>Run a free check with SiteForge, my website audit tool. It opens your site in a real browser and lists what is broken, with evidence. Then send me the report.</p>
+    </div>
+    <div class="actions">
+      <a class="button" href="https://siteforge.madebygio.dev">Free site check</a>
+      <a class="button button-primary" href={waHref} rel="noopener">Or just message me</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .fix-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .fix-grid li { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); }
+  .fix-grid span { color: var(--ink-3); font-size: 15px; }
+  .fix-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; counter-reset: none; }
+  .fix-steps li { display: flex; flex-direction: column; gap: 8px; }
+  .fix-steps p { color: var(--ink-3); font-size: 15px; }
+  .fix-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); font-weight: 600; }
+</style>
