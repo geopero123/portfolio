@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const decks = [
+  {
+    id: 'bagrat',
+    href: '/presentation/bagrat-iii/',
+    img: '/presentation/bagrat-preview.jpg',
+    alt: 'Cover slide: ბაგრატ III, with a fresco of the king over Bagrati Cathedral',
+    lang: 'ka',
+    kind: 'History · Georgian · 13 slides',
+    title: 'ბაგრატ III — გაერთიანებული საქართველოს პირველი მეფე',
+    lead: 'The first king of a united Georgia, told as a book: every slide turns like a page.',
+    feature: 'Page-turn transitions',
+  },
+  {
+    id: 'ai',
+    href: '/presentation/ai-in-communication/',
+    img: '/presentation/ai-preview.jpg',
+    alt: 'Cover slide: AI in Communication, by Giorgi Giorgashvili',
+    lang: 'en',
+    kind: 'Media Lab · English · 6 slides',
+    title: 'AI in Communication',
+    lead: 'Deepfakes, voice clones and the $25 million video call, with three ways to stay safe.',
+    feature: 'Morph transitions',
+  },
+];
+---
+<Layout title="Presentations" description="School presentations by Giorgi, built as web pages: Bagrat III with page-turn transitions, and AI in Communication with morph transitions.">
+  <section class="page-hero shell" aria-labelledby="pres-heading">
+    <h1 id="pres-heading">Presentations. <span>Slides that run in any browser.</span></h1>
+    <p class="page-lead">Open one, press <kbd>F</kbd> for full screen and use the arrow keys or a clicker. <kbd>N</kbd> shows the speaker notes. No PowerPoint needed, and each deck also works offline from a USB stick.</p>
+  </section>
+
+  <section class="shell deck-grid" aria-label="Presentations">
+    {decks.map((d) => (
+      <article class="deck-card">
+        <a class="deck-shot" href={d.href} data-astro-reload aria-label={`Open ${d.title}`}>
+          <img src={d.img} alt={d.alt} width="1280" height="720" loading="eager" decoding="async" />
+          <span class="deck-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="deck-body">
+          <p class="label">{d.kind}</p>
+          <h2 lang={d.lang}>{d.title}</h2>
+          <p class="deck-lead">{d.lead}</p>
+          <div class="actions">
+            <a class="button button-primary" href={d.href} data-astro-reload>Open presentation</a>
+            <span class="deck-tag mono">{d.feature}</span>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+</Layout>
+
+<style>
+  kbd { font-family: var(--mono); font-size: 13px; padding: 2px 7px; border: 1px solid var(--line-2); border-radius: 6px; color: var(--ink); background: var(--raised); }
+  .deck-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); padding-bottom: clamp(56px, 7vw, 96px); }
+  .deck-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); overflow: hidden; }
+  .deck-shot { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--raised); }
+  .deck-shot img { width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--ease); }
+  .deck-card:hover .deck-shot img { scale: 1.04; }
+  .deck-play { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--ink); color: var(--paper); font-size: 18px; padding-left: 3px; box-shadow: var(--shadow); transition: transform .4s var(--ease); }
+  .deck-card:hover .deck-play { transform: scale(1.08); }
+  .deck-body { display: grid; gap: 12px; padding: 24px; }
+  .deck-body h2 { font-size: clamp(22px, 2.4vw, 28px); }
+  .deck-lead { max-width: 52ch; }
+  .deck-body .actions { margin-top: 8px; }
+  .deck-tag { color: var(--ink-3); }
+  @media (max-width: 760px) { .deck-grid { grid-template-columns: 1fr; } }
+</style>
