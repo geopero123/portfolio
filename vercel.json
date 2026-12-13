@@ -19,6 +19,16 @@
       "source": "/projects/:slug(smaller|kilo)",
       "destination": "/#projects",
       "permanent": false
+    },
+    {
+      "source": "/presentations",
+      "destination": "/presentation",
+      "permanent": false
+    },
+    {
+      "source": "/presentations/:path*",
+      "destination": "/presentation/:path*",
+      "permanent": false
     }
   ],
   "headers": [
