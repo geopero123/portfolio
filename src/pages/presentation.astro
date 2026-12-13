@@ -29,7 +29,7 @@ const decks = [
 <Layout title="Presentations" description="School presentations by Giorgi, built as web pages: Bagrat III with page-turn transitions, and AI in Communication with morph transitions.">
   <section class="page-hero shell" aria-labelledby="pres-heading">
     <h1 id="pres-heading">Presentations. <span>Slides that run in any browser.</span></h1>
-    <p class="page-lead">Open one, press <kbd>F</kbd> for full screen and use the arrow keys or a clicker. <kbd>N</kbd> shows the speaker notes. No PowerPoint needed, and each deck also works offline from a USB stick.</p>
+    <p class="page-lead">Open one, press <kbd>F</kbd> for full screen and use the arrow keys or a clicker. <kbd>L</kbd> brightens the slides for a sunlit room and <kbd>T</kbd> shows a practice timer. Speaker notes open as a separate page for your phone or printer. No PowerPoint needed, and each deck also works offline from a USB stick.</p>
   </section>
 
   <section class="shell deck-grid" aria-label="Presentations">
@@ -45,6 +45,7 @@ const decks = [
           <p class="deck-lead">{d.lead}</p>
           <div class="actions">
             <a class="button button-primary" href={d.href} data-astro-reload>Open presentation</a>
+            <a class="text-link" href={d.href + 'notes.html'} data-astro-reload>Speaker notes</a>
             <span class="deck-tag mono">{d.feature}</span>
           </div>
         </div>
