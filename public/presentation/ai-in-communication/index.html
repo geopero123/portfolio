@@ -110,16 +110,18 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
 @keyframes tick { to { transform: translateX(-50%); } }
 
 /* ---------- 2 what is it ---------- */
-.what-main { width: 1060px; height: 100%; display: flex; flex-direction: column; }
+.what-main { width: 100%; height: 100%; display: flex; flex-direction: column; }
 .what-photo { position: absolute; right: 0; top: 0; width: 690px; height: 1080px; margin: 0; overflow: hidden; }
 .what-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
-.s-what .folio { color: #fff; mix-blend-mode: difference; }
-.body { font-size: 29px; line-height: 1.45; margin-top: 34px; color: #222; max-width: 1000px; }
-.kinds { list-style: none; padding: 0; margin-top: 34px; border-bottom: 2px solid var(--ink); }
-.kinds li { display: grid; grid-template-columns: 330px 1fr; align-items: baseline; border-top: 2px solid var(--ink); padding: 15px 0 13px; font-size: 28px; }
-.kinds b { font-weight: 800; font-variation-settings: "wdth" 70; text-transform: uppercase; font-size: 34px; }
-.kinds span { color: #333; }
-.why { margin-top: auto; font-size: 31px; line-height: 1.35; font-weight: 600; max-width: 1000px; }
+
+.body { font-size: 29px; line-height: 1.42; margin-top: 26px; color: #222; max-width: 1240px; }
+.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 30px; }
+.kind { position: relative; margin: 0; rotate: var(--r); }
+.kind img { width: 100%; height: 262px; object-fit: cover; outline: 3px solid var(--ink); }
+.kind::before { content: ""; position: absolute; left: 50%; top: -17px; width: 120px; height: 34px; margin-left: -60px; background: rgba(225,37,27,.86); rotate: -3deg; z-index: 2; }
+.kind .kl { position: absolute; left: -10px; top: 204px; background: var(--red); color: #fff; font-style: italic; font-weight: 800; font-variation-settings: "wdth" 75; text-transform: uppercase; font-size: 44px; line-height: 1; padding: 9px 16px 5px 14px; }
+.kind figcaption { font-size: 26px; line-height: 1.3; margin-top: 16px; font-weight: 500; }
+.why { margin-top: auto; font-size: 31px; line-height: 1.35; font-weight: 600; max-width: 1400px; }
 .why i { display: block; font-style: italic; font-weight: 800; font-variation-settings: "wdth" 80; text-transform: uppercase; color: var(--red); font-size: 22px; letter-spacing: .06em; margin-bottom: 10px; }
 
 /* ---------- 3 example ---------- */
@@ -148,9 +150,9 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
 .tips { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; flex: 1; }
 .tip { border-left: 2px solid var(--ink); padding: 0 44px; display: flex; flex-direction: column; }
 .tip:first-child { border-left: 0; padding-left: 0; }
-.tip .t-num { margin: 0; font-weight: 800; font-variation-settings: "wdth" 62; font-size: 250px; line-height: .8; color: var(--red); }
+.tip .t-num { margin: 0 0 0 -6px; font-weight: 800; font-variation-settings: "wdth" 62; font-size: 250px; line-height: .8; color: var(--red); }
 .tip h3 { font-weight: 800; font-variation-settings: "wdth" 72; text-transform: uppercase; font-size: 46px; line-height: .98; margin-top: 30px; }
-.tip p:not(.t-num) { font-size: 28px; line-height: 1.42; margin-top: 18px; color: #222; }
+.tip p:not(.t-num) { font-size: 30px; line-height: 1.42; margin-top: 18px; color: #222; }
 
 /* ---------- 5 reflection ---------- */
 .s-refl { background: var(--ink); color: #fff; }
@@ -191,11 +193,58 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
 .slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: .5; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
+.s-what .hd { font-size: 104px; margin-top: 30px; }
+.why { font-size: 29px !important; }
+/* tips icons */
+.t-top { display: flex; justify-content: space-between; align-items: flex-end; }
+.t-top svg { width: 180px; height: 180px; color: var(--ink); margin-bottom: 14px; }
+/* reflection image */
+.refl-img { position: absolute; right: 0; top: 0; width: 820px; height: 1080px; object-fit: cover; opacity: .55; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.s-refl > *:not(.refl-img) { position: relative; }
+.s-refl > .folio { position: absolute; }
+.s-refl .refl { max-width: 1280px; gap: 64px; }
+.s-refl .q-a { font-size: 34px; }
+/* side rail + crop marks: poster furniture */
+.rail { position: absolute; right: 34px; bottom: 96px; margin: 0; writing-mode: vertical-rl; rotate: 180deg; font-size: 16px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--grey); white-space: nowrap; }
+.s-what::before, .s-ex::before, .s-tips::before { content: ""; position: absolute; inset: 30px; pointer-events: none; z-index: 5;
+  background:
+   linear-gradient(var(--ink),var(--ink)) left top / 34px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) left top / 2px 34px no-repeat,
+   linear-gradient(var(--ink),var(--ink)) right top / 34px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) right top / 2px 34px no-repeat,
+   linear-gradient(var(--ink),var(--ink)) left bottom / 34px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) left bottom / 2px 34px no-repeat,
+   linear-gradient(var(--ink),var(--ink)) right bottom / 34px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) right bottom / 2px 34px no-repeat; }
+.s-ex::before { left: 790px; }
+/* hazard tape under the punchline */
+.punch::after { content: ""; display: block; height: 18px; margin-top: 22px; background: repeating-linear-gradient(-45deg, var(--ink) 0 18px, transparent 18px 36px); }
+/* cold open */
+.cold { position: absolute; inset: 0; background: #0B0B0B; z-index: 7; display: flex; flex-direction: column; justify-content: center; padding: 0 112px; transition: opacity 500ms linear, visibility 0s 500ms; }
+.cold-img { position: absolute; right: 0; top: 0; width: 900px; height: 1080px; object-fit: cover; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%); mask-image: linear-gradient(90deg, transparent, #000 50%); }
+.cold-l, .cold-b { position: relative; }
+.cold-l { font-weight: 800; font-variation-settings: "wdth" 66; text-transform: uppercase; font-size: 116px; line-height: 1; color: #fff; margin: 0 0 26px; max-width: 1300px; }
+.cold-l.l2 { color: #9A9A9A; }
+.cold-b { font-size: 150px; margin-top: 30px; --d: 4200ms; }
+.slide.active .cold-l { animation: up 1100ms var(--ease-out) both; }
+.slide.active .cold-l.l1 { animation-delay: 600ms; } .slide.active .cold-l.l2 { animation-delay: 2300ms; }
+.s-cover[data-at="1"] .cold { opacity: 0; visibility: hidden; }
+.s-cover[data-at="0"] .live { visibility: hidden; }
+.s-cover[data-at="0"] .live, .s-cover[data-at="0"] .live * { animation: none !important; }
+.s-cover .live { position: absolute; inset: 0; padding: 96px 112px 180px; display: flex; flex-direction: column; justify-content: center; }
+.s-cover .live > * { position: relative; }
+.s-cover .live > .cover-img, .s-cover .live > .folio { position: absolute; }
+.s-cover .live .kb-bar { background: var(--paper); color: var(--ink); }
+
 </style>
 </head>
 <body data-transition="wipe" style="--hud:#E1251B">
 <div id="viewport"><div id="stage">
-<section class="slide s-cover" id="cover">
+<section class="slide s-cover" id="cover" data-at="0">
+  <i class="step" data-step="1" hidden></i>
+  <div class="cold">
+    <img class="cold-img" src="assets/face-red.jpg" alt="A face half in shadow, printed in red halftone dots">
+    <p class="cold-l l1">Your boss calls you<br>on video.</p>
+    <p class="cold-l l2">It looks like him.<br>It sounds like him.</p>
+    <p class="kb-bar cold-b"><span>It isn’t him.</span></p>
+  </div>
+  <div class="live">
   <img class="cover-img" src="assets/cover-ht.jpg" alt="Red halftone print of faces on a group video call">
   <p class="folio light" data-morph="folio">01 / 06</p>
   <div class="cover-bars">
@@ -208,7 +257,8 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
     <p class="tagbar small" data-morph="tag"><span>Media Lab · Digital communication</span></p>
   </div>
   <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span></div></div>
-  <aside>Hello everyone! My name is Giorgi Giorgashvili, and my topic is AI in communication. Today you can get a call from your mum, or join a video call with your boss — and it might not be them at all. Let me explain how that is possible, show you a real case, and give you three tips to stay safe.</aside>
+  </div>
+  <aside>[Start on the black screen and read the three lines out loud. Then click.] Hello everyone! My name is Giorgi Giorgashvili, and my topic is AI in communication. Today you can get a call from your mum, or join a video call with your boss — and it might not be them at all. Let me explain how that is possible, show you a real case, and give you three tips to stay safe.</aside>
 </section>
 
 <section class="slide s-what" id="what">
@@ -216,15 +266,15 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
   <div class="what-main">
     <p class="tagbar" data-morph="tag"><span>What is it?</span></p>
     <h2 class="hd"><span class="ln"><span style="--d:350ms">AI can write, speak —</span></span><span class="ln"><span style="--d:430ms">and look <em>like us.</em></span></span></h2>
-    <p class="body up" style="--d:620ms">AI in communication means using artificial intelligence to create or change messages. It can answer like a person, write and translate for us — or copy a real person’s face and voice. A fake video or call made this way is called a <b>deepfake</b>.</p>
-    <ol class="kinds">
-      <li class="up" style="--d:760ms"><b>Chatbots</b><span>answer and write like a real person</span></li>
-      <li class="up" style="--d:840ms"><b>Voice cloning</b><span>copies a voice from a short clip</span></li>
-      <li class="up" style="--d:920ms"><b>Deepfake video</b><span>puts a real face on a fake person</span></li>
-    </ol>
-    <p class="why up" style="--d:1050ms"><i>Why it matters</i>We use AI every day, often without noticing. It can help us — or trick us, because fakes now look and sound real.</p>
+    <p class="body up" style="--d:620ms">AI in communication means using artificial intelligence to create or change messages — even to copy a real person’s face and voice. A fake video or call made this way is called a <b>deepfake</b>.</p>
+    <div class="kinds">
+      <figure class="kind up" style="--d:760ms;--r:-1.2deg"><img src="assets/k-chat.jpg" alt="Hands typing on a phone, printed as halftone dots"><span class="kl">Chatbots</span><figcaption>answer and write like a real person</figcaption></figure>
+      <figure class="kind up" style="--d:860ms;--r:.8deg"><img src="assets/k-voice.jpg" alt="A studio microphone, printed as halftone dots"><span class="kl">Voice cloning</span><figcaption>copies a voice from a short clip</figcaption></figure>
+      <figure class="kind up" style="--d:960ms;--r:-.6deg"><img data-morph="photo" src="assets/k-face.jpg" alt="A face half in shadow, printed as halftone dots"><span class="kl">Deepfake video</span><figcaption>puts a real face on a fake person</figcaption></figure>
+    </div>
+    <p class="why up" style="--d:1100ms"><i>Why it matters</i>We use AI every day, often without noticing. It can help us — or trick us, because fakes now look and sound real.</p>
   </div>
-  <figure class="what-photo" data-morph="photo"><img src="assets/laptop-conf-ht.jpg" alt="A laptop on a desk showing a video call with several people, printed as halftone dots"></figure>
+  <p class="rail" aria-hidden="true">Media Lab — Digital communication issues — Giorgi Giorgashvili</p>
   <aside>So, what is it? AI in communication means using artificial intelligence to create or change messages. Chatbots can answer and write like a real person. Voice cloning can copy someone's voice from a short clip. And a deepfake video can put a real person's face on someone else. Why is this important? Because we use AI every day, often without noticing. It can help us — but it can also trick us, because the fakes now look and sound real.</aside>
 </section>
 
@@ -254,6 +304,7 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
       <p class="kb-bar ink"><span>Seeing is no longer believing.</span></p>
     </div>
   </div>
+  <p class="rail" aria-hidden="true">Media Lab — Digital communication issues — Giorgi Giorgashvili</p>
   <aside>Here is a real example. In January 2024, a finance worker at Arup, a big British engineering company, got an email from the company's chief financial officer about a secret payment. [click] He was suspicious, so he joined a video call. On the call he saw the boss and other colleagues — they looked and sounded real. [click] So he made 15 transfers. Later he checked with head office, and found out the truth: everyone on that call, except him, was a deepfake. [click] The company lost about 25 million US dollars. Why does it matter? If even a live video call can be fake, "seeing is believing" is not true anymore.</aside>
 </section>
 
@@ -262,14 +313,16 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
   <p class="tagbar" data-morph="tag"><span>Solutions</span></p>
   <h2 class="hd"><span class="ln"><span style="--d:350ms">3 ways to stay safe.</span></span></h2>
   <div class="tips">
-    <div class="tip step" data-step="1"><p class="t-num">1</p><h3>Check on another channel</h3><p>Got a strange or urgent request? Call the person back on a number you already know — not the one in the message.</p></div>
-    <div class="tip step" data-step="2"><p class="t-num">2</p><h3>Agree on a code word</h3><p>Choose a secret word or phrase with your family. A clone can copy a voice, but not a secret. The FBI recommends this.</p></div>
-    <div class="tip step" data-step="3"><p class="t-num">3</p><h3>Pause before you act or share</h3><p>Hurry and secrecy are red flags. Before you send money or forward a shocking video, check trusted sources.</p></div>
+    <div class="tip step" data-step="1"><div class="t-top"><p class="t-num">1</p><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="9" fill="none" stroke="currentColor" stroke-width="9"/><path d="M46 62l11 12 19-26" fill="none" stroke="#E1251B" stroke-width="10" stroke-linecap="square"/></svg></div><h3>Check on another channel</h3><p>Got a strange or urgent request? Call the person back on a number you already know — not the one in the message.</p></div>
+    <div class="tip step" data-step="2"><div class="t-top"><p class="t-num">2</p><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 16h100v66H58l-24 24V82H10z" fill="none" stroke="currentColor" stroke-width="9"/><g fill="#E1251B"><circle cx="38" cy="49" r="8"/><circle cx="60" cy="49" r="8"/><circle cx="82" cy="49" r="8"/></g></svg></div><h3>Agree on a code word</h3><p>Choose a secret word or phrase with your family. A clone can copy a voice, but not a secret. The FBI recommends this.</p></div>
+    <div class="tip step" data-step="3"><div class="t-top"><p class="t-num">3</p><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="9"/><rect x="40" y="36" width="14" height="48" fill="#E1251B"/><rect x="66" y="36" width="14" height="48" fill="#E1251B"/></svg></div><h3>Pause before you act or share</h3><p>Hurry and secrecy are red flags. Before you send money or forward a shocking video, check trusted sources.</p></div>
   </div>
+  <p class="rail" aria-hidden="true">Media Lab — Digital communication issues — Giorgi Giorgashvili</p>
   <aside>So how can we protect ourselves? Here are three practical tips. [click] One: check on another channel. If you get a strange or urgent request, call the person back on a number you already know. [click] Two: agree on a code word with your family — a secret word that only you know. A clone can copy a voice, but it can't copy a secret. Even the FBI recommends this. [click] Three: pause before you act or share. Scammers want you to hurry and keep secrets, so that is a red flag. Before you send money or forward a shocking video, check trusted sources.</aside>
 </section>
 
 <section class="slide s-refl" id="reflection">
+  <img class="refl-img" src="assets/face-red.jpg" alt="">
   <p class="folio light" data-morph="folio">05 / 06</p>
   <p class="tagbar" data-morph="tag"><span>Reflection</span></p>
   <div class="refl">
@@ -290,7 +343,7 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
       <li class="up" style="--d:380ms"><p class="s-k">CNN Business · 17 May 2024</p><p class="s-t">“British engineering giant Arup revealed as $25 million deepfake scam victim”</p><p class="s-m">Kathleen Magramo · cnn.com</p></li>
       <li class="up" style="--d:500ms"><p class="s-k">FBI Internet Crime Complaint Center · 3 Dec 2024</p><p class="s-t">“Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud”</p><p class="s-m">PSA I-120324-PSA · ic3.gov/PSA/2024/PSA241203</p></li>
     </ol>
-    <p class="photos up" style="--d:620ms">Photos: Unsplash — Rodrigo Rodrigues, Chris Montgomery</p>
+    <p class="photos up" style="--d:620ms">Photos: Unsplash — Chris Montgomery, Jonas Leupe, Jukka Aalho, Stormseeker</p>
   </div>
   <div class="end-panel" data-morph="red">
     <p class="ty"><span class="ln"><span style="--d:450ms">Thank</span></span><span class="ln"><span style="--d:540ms">you.</span></span></p>
