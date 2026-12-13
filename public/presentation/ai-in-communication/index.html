@@ -5,302 +5,260 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>AI in Communication — Giorgi Giorgashvili</title>
-<link rel="preload" href="assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Slide engine: 1920x1080 stage scaled to the window, page-flip and morph transitions */
-html, body { margin: 0; height: 100%; background: #050403; overflow: hidden; }
-body { cursor: default; -webkit-font-smoothing: antialiased; }
+/* Slide engine v2: 1920x1080 stage, WebGL page curl (book) and wipe + magic move (editorial) */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; }
 body.idle { cursor: none; }
-
-#viewport { position: fixed; inset: 0; perspective: 3200px; }
-#stage { position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; width: 1920px; height: 1080px; transform-origin: center center; transform-style: preserve-3d; }
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform-origin: 50% 50%; overflow: hidden; }
 
 .slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; box-sizing: border-box; }
 .slide.active, .slide.show { display: flex; }
 .slide aside { display: none !important; }
-:where(.slide) :where(h1, h2, h3, h4, p, ul, ol, figure, table) { margin: 0; }
+:where(.slide) :where(h1, h2, h3, h4, p, ul, ol, figure, table, blockquote) { margin: 0; }
 :where(.slide) img { display: block; }
 
-/* Frozen copies used while a page turns */
-.static, .static * { animation: none !important; transition: none !important; }
+/* While a slide is printed on a turning page, it shows its finished state */
+body.snap .slide *, body.snap .slide::before, body.snap .slide::after, .slide.landed .build { animation: none !important; transition: none !important; }
 
-/* Page flip */
-.half { position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }
-.half > .slide { position: absolute; top: 0; }
-.half.l { left: 0; } .half.l > .slide { left: 0; }
-.half.r { left: 960px; } .half.r > .slide { left: -960px; }
-.leaf { position: absolute; top: 0; width: 960px; height: 1080px; transform-style: preserve-3d; z-index: 5; will-change: transform; }
-.leaf.r { left: 960px; transform-origin: 0 50%; }
-.leaf.l { left: 0; transform-origin: 100% 50%; }
-.leaf .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.leaf .face > .slide { position: absolute; top: 0; }
-.leaf .back { transform: rotateY(180deg); }
-.leaf.r .front > .slide { left: -960px; } .leaf.r .back > .slide { left: 0; }
-.leaf.l .front > .slide { left: 0; } .leaf.l .back > .slide { left: -960px; }
-.leaf .fx-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
-.leaf.r .front .fx-shade { background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(255,255,255,.10) 80%, rgba(0,0,0,.25)); }
-.leaf.r .back .fx-shade { background: linear-gradient(270deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(255,255,255,.10) 80%, rgba(0,0,0,.25)); }
-.leaf.l .front .fx-shade { background: linear-gradient(270deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(255,255,255,.10) 80%, rgba(0,0,0,.25)); }
-.leaf.l .back .fx-shade { background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(255,255,255,.10) 80%, rgba(0,0,0,.25)); }
-.cover { z-index: 4; }
-.spine { position: absolute; top: 0; left: 930px; width: 60px; height: 1080px; z-index: 6; pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(0,0,0,.35) 50%, transparent); opacity: 0; }
-.dropshade { position: absolute; top: 0; width: 960px; height: 1080px; z-index: 3; pointer-events: none; opacity: 0; }
-.dropshade.r { left: 960px; background: linear-gradient(90deg, rgba(0,0,0,.55), transparent 70%); }
-.dropshade.l { left: 0; background: linear-gradient(270deg, rgba(0,0,0,.55), transparent 70%); }
+#curl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 30; display: none; pointer-events: none; }
+#curl.on { display: block; }
 
-/* Morph fallback */
-.slide.xfade-in { animation: xfadeIn 600ms cubic-bezier(.2,.7,.2,1) both; }
-@keyframes xfadeIn { from { opacity: 0; transform: scale(1.02); } }
-::view-transition-group(*) { animation-duration: 900ms; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
-::view-transition-old(root) { animation: 500ms ease both vtOut; }
-::view-transition-new(root) { animation: 700ms cubic-bezier(.2,.7,.2,1) 120ms both vtIn; }
-@keyframes vtOut { to { opacity: 0; filter: blur(6px); } }
-@keyframes vtIn { from { opacity: 0; filter: blur(6px); } }
+/* Editorial wipe */
+.wipe-bar { position: absolute; top: -60px; height: 1200px; width: 220px; z-index: 25; pointer-events: none; transform-origin: 50% 50%; }
+.morph-layer { position: absolute; inset: 0; z-index: 26; pointer-events: none; display: block !important; background: none !important; }
+.morph-layer > * { position: absolute !important; margin: 0 !important; transform-origin: 0 0; }
 
 /* Controls */
-#hud { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; z-index: 50; pointer-events: none; }
-#bar { height: 100%; width: 0; background: var(--hud, #D9AB4E); transition: width 600ms cubic-bezier(.2,.7,.2,1); }
-#count { position: fixed; right: 18px; bottom: 14px; z-index: 50; font: 600 13px/1 system-ui, sans-serif; letter-spacing: .08em;
-  color: rgba(255,255,255,.55); background: rgba(0,0,0,.35); padding: 7px 10px; border-radius: 99px; transition: opacity .4s; }
+#hud { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; z-index: 50; pointer-events: none; }
+#bar { height: 100%; width: 0; background: var(--hud, #fff); transition: width 900ms cubic-bezier(.77,0,.18,1); }
+#count { position: fixed; right: 18px; bottom: 14px; z-index: 50; font: 600 12px/1 system-ui, sans-serif; letter-spacing: .1em;
+  color: rgba(255,255,255,.6); background: rgba(0,0,0,.4); padding: 7px 10px; border-radius: 99px; transition: opacity .5s; }
 body.idle #count { opacity: 0; }
-#help { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 60; font: 500 15px/1.4 system-ui, sans-serif;
-  color: #fff; background: rgba(10,10,10,.78); border: 1px solid rgba(255,255,255,.14); padding: 12px 18px; border-radius: 12px;
-  backdrop-filter: blur(8px); transition: opacity .6s; white-space: nowrap; }
-#help kbd { font: 600 13px/1 ui-monospace, monospace; background: rgba(255,255,255,.12); border-radius: 5px; padding: 3px 6px; margin: 0 2px; }
+#help { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 60; font: 500 14px/1.4 system-ui, sans-serif;
+  color: #fff; background: rgba(12,12,12,.82); padding: 11px 16px; border-radius: 10px; transition: opacity .6s; white-space: nowrap; }
+#help kbd { font: 600 12px/1 ui-monospace, monospace; background: rgba(255,255,255,.14); border-radius: 4px; padding: 3px 6px; margin: 0 2px; }
 #help.gone { opacity: 0; pointer-events: none; }
-#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 42vh; overflow: auto; z-index: 70; display: none;
-  background: rgba(12,12,12,.94); color: #f2efe8; font: 400 20px/1.55 system-ui, sans-serif; padding: 22px 28px 30px; border-top: 1px solid rgba(255,255,255,.15); }
-#notes b { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 8px; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; z-index: 70; display: none;
+  background: rgba(14,14,14,.95); color: #f2f0ea; font: 400 20px/1.55 system-ui, sans-serif; padding: 20px 28px 28px; }
+#notes b { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 8px; }
 body.show-notes #notes { display: block; }
 #tap { position: fixed; inset: 0; z-index: 10; }
-
+body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #tap { display: none !important; }
 @media print { #hud, #count, #help, #notes { display: none; } }
-@media (prefers-reduced-motion: reduce) { .slide * { animation-duration: 1ms !important; animation-delay: 0ms !important; } }
 
-@font-face { font-family: "Instrument Sans"; src: url("assets/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: block; }
-@font-face { font-family: "JetBrains Mono"; src: url("assets/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: block; }
+@font-face { font-family: "Archivo"; src: url("assets/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: block; }
+@font-face { font-family: "Archivo"; src: url("assets/archivo-italic.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: block; }
 
-:root {
-  --bg: #07090D; --bg2: #0C1017; --panel: #111722; --line: rgba(230,240,255,.12);
-  --ink: #EEF2F7; --ink2: #A9B3C2; --ink3: #6F7A8B;
-  --mint: #6EF2CF; --mint-dk: #2BBF9C; --red: #FF5C63; --violet: #8B7CFF;
-  --sans: "Instrument Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
-}
-.slide { flex-direction: column; padding: 112px 128px 120px; color: var(--ink); font-family: var(--sans);
-  background: radial-gradient(1200px 700px at 85% -10%, rgba(110,242,207,.10), transparent 60%),
-              radial-gradient(900px 600px at -10% 110%, rgba(139,124,255,.12), transparent 60%), var(--bg); }
-.slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: 64px 64px; mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%); }
-.slide > * { position: relative; z-index: 1; }
+:root { --paper: #F2F2F0; --ink: #0D0D0D; --grey: #5E5E5E; --red: #E1251B; --wipe: #E1251B; --wipe2: #0D0D0D;
+  --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-io: cubic-bezier(.77, 0, .18, 1); }
 
-@keyframes rise { from { opacity: 0; transform: translateY(28px); filter: blur(6px); } }
-.slide.active .rise { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms + 150ms); }
+.slide { flex-direction: column; padding: 96px 112px; background: var(--paper); color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif; font-weight: 400; font-variation-settings: "wdth" 100; }
+.slide b { font-weight: 700; }
 
-/* Chip in the top-left, the same on every slide so it morphs between them */
-.chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; font: 600 22px/1 var(--mono); letter-spacing: .08em;
-  text-transform: uppercase; color: var(--ink2); background: rgba(255,255,255,.04); border: 1px solid var(--line); padding: 14px 20px 14px 14px; border-radius: 99px; margin-bottom: 44px; }
-.chip .num { color: var(--bg); background: var(--mint); border-radius: 99px; padding: 6px 12px; }
-.chip .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 6px rgba(255,92,99,.18); margin-left: 6px; animation: rec 1.6s ease-in-out infinite; }
-@keyframes rec { 50% { opacity: .35; } }
+/* ---------- motion vocabulary ---------- */
+@keyframes up { from { opacity: 0; transform: translateY(42px); } }
+@keyframes lnUp { from { transform: translateY(108%); } }
+@keyframes barIn { from { clip-path: inset(0 100% 0 0); } }
+@keyframes squeeze { from { font-variation-settings: "wdth" 125; letter-spacing: .06em; } }
+@keyframes kbz { from { transform: scale(1.14); } }
+.slide.active .up { animation: up 950ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.ln { display: block; overflow: hidden; padding: .06em 0 .04em; margin: -.06em 0 -.04em; }
+.ln > span { display: inline-block; }
+.slide.active .ln > span { animation: lnUp 1050ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
 
-.title { font: 650 80px/1.04 var(--sans); letter-spacing: -.03em; max-width: 1500px; text-wrap: balance; }
-.hl { background: linear-gradient(92deg, var(--mint), #9FF7FF 60%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hl.red { background: linear-gradient(92deg, var(--red), #FF9A6B); -webkit-background-clip: text; background-clip: text; }
-.lead { font: 400 29px/1.48 var(--sans); color: var(--ink2); margin-top: 30px; max-width: 980px; }
-.lead b { color: var(--ink); font-weight: 650; }
+/* Red label bars, set like a protest poster */
+.kb-bar { display: block; width: fit-content; overflow: hidden; background: var(--red); color: #fff; margin: 0;
+  font-style: italic; font-weight: 800; font-variation-settings: "wdth" 75; text-transform: uppercase; line-height: .96; padding: .1em .24em .04em .2em; }
+.kb-bar > span { display: inline-block; }
+.slide.active .kb-bar { animation: barIn 850ms var(--ease-io) both; animation-delay: var(--d, 250ms); }
+.slide.active .kb-bar > span { animation: lnUp 900ms var(--ease-out) both; animation-delay: calc(var(--d, 250ms) + 260ms); }
+.kb-bar.ink { background: var(--ink); }
+.tagbar { display: block; width: fit-content; background: var(--red); color: #fff; margin: 0; font-style: italic; font-weight: 800;
+  font-variation-settings: "wdth" 80; text-transform: uppercase; font-size: 30px; line-height: 1; letter-spacing: .02em; padding: 12px 18px 10px 16px; white-space: nowrap; }
+.tagbar.small { font-size: 24px; }
+.folio { position: absolute; top: 74px; right: 112px; margin: 0; font-weight: 600; font-size: 22px; letter-spacing: .12em; font-variation-settings: "wdth" 100; color: var(--ink); white-space: nowrap; }
+.folio.light { color: #fff; }
 
-/* Photo frames with "face tracking" corners */
-.frame { position: relative; margin: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.55); border: 1px solid var(--line); flex: none; }
-.frame img { width: 100%; height: 100%; object-fit: cover; }
-.frame .c { position: absolute; width: 46px; height: 46px; border: 4px solid var(--mint); }
-.frame .tl { left: 22px; top: 22px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
-.frame .tr { right: 22px; top: 22px; border-left: 0; border-bottom: 0; border-radius: 0 10px 0 0; }
-.frame .bl { left: 22px; bottom: 22px; border-right: 0; border-top: 0; border-radius: 0 0 0 10px; }
-.frame .br { right: 22px; bottom: 22px; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
-.frame figcaption { position: absolute; left: 24px; bottom: 82px; font: 500 20px/1 var(--mono); color: var(--ink); background: rgba(7,9,13,.72); padding: 10px 14px; border-radius: 8px; }
+.hd { font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase; font-size: 118px; line-height: .9; letter-spacing: -.005em; margin-top: 40px; }
+.hd em { font-style: normal; color: var(--red); }
 
-/* Cover */
-.cover { justify-content: flex-start; background: var(--bg); }
-.cover-img { position: absolute !important; z-index: 0 !important; right: 0; top: 0; width: 1500px; height: 1080px; object-fit: cover; object-position: 30% 50%; filter: saturate(1.1) contrast(1.15) brightness(1.9); }
-.cover-shade { position: absolute !important; inset: 0; z-index: 0 !important; background:
-  radial-gradient(600px 420px at 72% 46%, rgba(110,242,207,.20), transparent 70%),
-  linear-gradient(90deg, var(--bg) 0%, var(--bg) 22%, rgba(7,9,13,.75) 48%, rgba(7,9,13,.15) 100%); }
-.scan { position: absolute !important; inset: 0; z-index: 0 !important; pointer-events: none; opacity: .35;
-  background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px); }
-.cover-text { margin-top: auto; }
-.glitch { font: 700 168px/.92 var(--sans); letter-spacing: -.045em; text-shadow: -4px 0 rgba(255,92,99,.55), 4px 0 rgba(110,242,207,.55); }
-.slide.active .glitch { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both, glitch 2.4s steps(1) 1.2s 1; animation-delay: 260ms, 1.2s; }
-@keyframes glitch { 0%,100% { transform: none; } 8% { transform: translate(6px,-2px) skewX(-6deg); } 12% { transform: translate(-5px,2px); } 16% { transform: none; } 60% { transform: translate(-3px,0) skewX(4deg); } 63% { transform: none; } }
-.tag { font: 400 40px/1.3 var(--sans); color: var(--ink2); margin-top: 30px; }
-.tag em { font-style: normal; color: var(--mint); }
-.wave { display: flex; align-items: center; gap: 7px; height: 70px; margin-top: 44px; }
-.wave i { width: 7px; height: 100%; border-radius: 4px; background: linear-gradient(var(--mint), var(--violet)); transform-origin: center; animation: wv 1.3s ease-in-out infinite; }
-.wave i:nth-child(3n) { animation-delay: -.3s; } .wave i:nth-child(3n+1) { animation-delay: -.7s; } .wave i:nth-child(4n) { animation-delay: -1s; animation-duration: 1.1s; }
-@keyframes wv { 0%,100% { transform: scaleY(.18); } 50% { transform: scaleY(1); } }
-.by { font: 600 30px/1 var(--mono); letter-spacing: .04em; color: var(--ink); margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--line); width: 640px; }
+/* ---------- 1 cover ---------- */
+.s-cover { background: #0B0B0B; color: #fff; justify-content: center; }
+.cover-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: 28% 50%;
+  filter: grayscale(1) contrast(1.2) brightness(3.2); }
+.slide.active .cover-img.kb { animation: kbz 9s var(--ease-out) both; }
+.cover-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,11,.92) 0%, rgba(11,11,11,.55) 50%, rgba(11,11,11,.15) 100%); }
+.s-cover > * { position: relative; }
+.s-cover > .cover-img, .s-cover > .cover-shade, .s-cover > .folio { position: absolute; }
+.cover-bars .big { font-size: 172px; }
+.cover-bars .b1 { --d: 150ms; }
+.cover-bars .b2 { --d: 330ms; margin-top: 14px; }
+.stretch { font-variation-settings: "wdth" 72; }
+.slide.active .kb-bar > .stretch { animation: lnUp 900ms var(--ease-out) both, squeeze 1900ms var(--ease-out) both; animation-delay: 590ms, 590ms; }
+.cover-tag { font-size: 46px; line-height: 1.2; font-weight: 500; font-variation-settings: "wdth" 92; margin-top: 46px; max-width: 1100px; }
+.cover-foot { position: absolute !important; left: 112px; right: 112px; bottom: 88px; display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-foot p { margin: 0; }
+.cover-foot .up { font-size: 34px; font-variation-settings: "wdth" 100; }
 
-/* What is it */
-.two { display: grid; grid-template-columns: 1fr 520px; gap: 80px; flex: 1; min-height: 0; align-items: stretch; }
-.col { display: flex; flex-direction: column; }
-.tall { width: 520px; height: 800px; margin-top: -110px; }
-.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; margin-bottom: 36px; }
-.kind { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 24px 26px; }
-.kind .k-ico { width: 44px; height: 44px; color: var(--mint); margin-bottom: 14px; }
-.kind.alert .k-ico { color: var(--red); }
-.kind h3 { font: 650 28px/1.15 var(--sans); }
-.kind p { font: 400 23px/1.35 var(--sans); color: var(--ink2); margin-top: 8px; }
-.why { margin-top: auto; border-left: 5px solid var(--mint); padding: 6px 0 6px 28px; }
-.why-k { font: 600 22px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mint); margin-bottom: 12px; }
-.why p:last-child { font: 400 27px/1.45 var(--sans); color: var(--ink); max-width: 1000px; }
+/* ---------- 2 what is it ---------- */
+.what-main { width: 1060px; height: 100%; display: flex; flex-direction: column; }
+.what-photo { position: absolute; right: 0; top: 0; width: 690px; height: 1080px; margin: 0; overflow: hidden; }
+.what-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; filter: grayscale(1) contrast(1.15); }
+.s-what .folio { color: #fff; mix-blend-mode: difference; }
+.body { font-size: 29px; line-height: 1.45; margin-top: 34px; color: #222; max-width: 1000px; }
+.kinds { list-style: none; padding: 0; margin-top: 34px; border-bottom: 2px solid var(--ink); }
+.kinds li { display: grid; grid-template-columns: 330px 1fr; align-items: baseline; border-top: 2px solid var(--ink); padding: 15px 0 13px; font-size: 28px; }
+.kinds b { font-weight: 800; font-variation-settings: "wdth" 70; text-transform: uppercase; font-size: 34px; }
+.kinds span { color: #333; }
+.why { margin-top: auto; font-size: 31px; line-height: 1.35; font-weight: 600; max-width: 1000px; }
+.why i { display: block; font-style: italic; font-weight: 800; font-variation-settings: "wdth" 80; text-transform: uppercase; color: var(--red); font-size: 22px; letter-spacing: .06em; margin-bottom: 10px; }
 
-/* Example */
-.ex { grid-template-columns: 720px 1fr; gap: 72px; flex: none; }
-.wide { width: 720px; height: 540px; }
-.where { font: 600 22px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--red); margin-bottom: 18px; }
-#example .title { font-size: 72px; }
-.story { list-style: none; padding: 0; margin-top: 30px; counter-reset: s; display: grid; gap: 18px; }
-.story li { counter-increment: s; position: relative; padding-left: 62px; font: 400 26px/1.42 var(--sans); color: var(--ink2); }
-.story li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-  font: 700 20px/1 var(--mono); color: var(--bg); background: var(--ink); }
-.story li:last-child::before { background: var(--red); }
-.story b { color: var(--ink); font-weight: 650; }
-.stats { display: grid; grid-template-columns: 250px 220px 300px 1fr; gap: 20px; margin-top: auto; }
-.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; }
-.stat .big { font: 700 58px/1 var(--sans); letter-spacing: -.03em; }
-.stat .big.red { color: var(--red); }
-.stat p:last-child { font: 400 22px/1.3 var(--sans); color: var(--ink2); margin-top: 8px; }
-.stat.note { display: flex; align-items: center; background: linear-gradient(120deg, rgba(255,92,99,.14), rgba(255,92,99,.03)); border-color: rgba(255,92,99,.35); }
-.stat.note p { font-size: 25px; color: var(--ink); margin: 0; line-height: 1.4; }
+/* ---------- 3 example ---------- */
+.ex-photo { position: absolute; left: 0; top: 0; width: 760px; height: 1080px; margin: 0; overflow: hidden; }
+.ex-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; filter: grayscale(1) contrast(1.15); }
+.ex-photo figcaption { position: absolute; left: 40px; bottom: 40px; background: var(--ink); color: #fff; font-size: 20px; padding: 9px 13px 8px; letter-spacing: .02em; }
+.ex-main { position: absolute; left: 856px; right: 112px; top: 96px; bottom: 96px; display: flex; flex-direction: column; }
+.where { margin-top: 30px; font-size: 24px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+.money { font-weight: 800; font-variation-settings: "wdth" 62; font-size: 196px; line-height: .9; color: var(--red); margin-top: 14px; font-feature-settings: "tnum"; letter-spacing: -.01em; }
+.money b { font-weight: 800; }
+.money-sub { font-size: 34px; font-weight: 600; margin-top: 4px; }
+.story { list-style: none; padding: 0; margin-top: 34px; counter-reset: st; }
+.story li { counter-increment: st; position: relative; padding-left: 58px !important; border-top: 2px solid var(--ink); padding: 14px 0 12px; font-size: 26px; line-height: 1.38; }
+.story li::before { position: absolute; left: 0; top: 14px; content: counter(st, decimal-leading-zero); font-weight: 800; font-variation-settings: "wdth" 70; color: var(--red); }
+.ex-main .kb-bar { margin-top: auto; font-size: 60px; }
 
-/* Solutions */
-.tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 64px; flex: 1; }
-.tip { position: relative; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); border: 1px solid var(--line); border-radius: 26px; padding: 40px 40px 44px; overflow: hidden; display: flex; flex-direction: column; }
-.tip::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--mint), var(--violet)); }
-.tip .t-num { font: 700 150px/.85 var(--sans); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 2px rgba(110,242,207,.75); margin-bottom: 36px; }
-.tip h3 { font: 650 42px/1.1 var(--sans); letter-spacing: -.02em; }
-.tip p { font: 400 28px/1.45 var(--sans); color: var(--ink2); margin-top: 18px; }
+/* ---------- 4 solutions ---------- */
+.s-tips .hd { font-size: 150px; }
+.tips { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; flex: 1; }
+.tip { border-left: 2px solid var(--ink); padding: 0 44px; display: flex; flex-direction: column; }
+.tip:first-child { border-left: 0; padding-left: 0; }
+.tip .t-num { font-weight: 800; font-variation-settings: "wdth" 62; font-size: 250px; line-height: .8; color: var(--red); }
+.tip h3 { font-weight: 800; font-variation-settings: "wdth" 72; text-transform: uppercase; font-size: 46px; line-height: .98; margin-top: 30px; }
+.tip p:not(.t-num) { font-size: 28px; line-height: 1.42; margin-top: 18px; color: #222; }
 
-/* Reflection */
-.refl { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 64px; flex: 1; }
-.q { border-top: 2px solid var(--line); padding-top: 34px; }
-.q-k { font: 600 24px/1.3 var(--mono); letter-spacing: .04em; color: var(--mint); text-transform: uppercase; }
-.q-a { font: 400 38px/1.42 var(--sans); color: var(--ink2); margin-top: 26px; letter-spacing: -.01em; }
-.q-a b { color: var(--ink); font-weight: 650; }
+/* ---------- 5 reflection ---------- */
+.s-refl { background: var(--ink); color: #fff; }
+.refl { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; margin-top: 64px; }
+.q { border-top: 2px solid rgba(255,255,255,.9); padding-top: 26px; }
+.q-k { font-style: italic; font-weight: 800; font-variation-settings: "wdth" 80; text-transform: uppercase; font-size: 26px; letter-spacing: .04em; color: var(--red); }
+.q-a { font-size: 38px; line-height: 1.36; margin-top: 18px; color: #EDEDED; font-weight: 400; }
+.motto { margin-top: auto; }
+.motto .huge { font-size: 150px; }
+.motto .m1 { --d: 800ms; }
+.motto .m2 { --d: 960ms; margin-top: 12px; }
 
-/* Sources */
-.srcs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
-.src { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 32px 36px 36px; }
-.s-k { font: 600 20px/1.3 var(--mono); letter-spacing: .04em; color: var(--mint); text-transform: uppercase; }
-.src h3 { font: 600 34px/1.25 var(--sans); margin-top: 16px; letter-spacing: -.01em; }
-.src p:last-child { font: 400 23px/1.4 var(--mono); color: var(--ink3); margin-top: 16px; }
-.photos { font: 400 22px/1 var(--mono); color: var(--ink3); margin-top: 26px; }
-.thanks { margin-top: auto; display: flex; align-items: baseline; gap: 40px; }
-.ty { font: 700 128px/1 var(--sans); letter-spacing: -.045em; background: linear-gradient(92deg, var(--mint), #9FF7FF 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.qq { font: 400 44px/1 var(--sans); color: var(--ink2); }
-
-#what .title { font-size: 74px; }
-.motto { margin-top: auto; font: 700 96px/1 var(--sans); letter-spacing: -.04em; color: var(--ink); }
-.motto span { color: var(--mint); }
+/* ---------- 6 sources / end ---------- */
+.s-end { padding: 0; flex-direction: row; }
+.src-col { flex: 1; min-width: 0; padding: 96px 96px 96px 112px; display: flex; flex-direction: column; }
+.srcs { list-style: none; padding: 0; margin-top: 52px; border-bottom: 2px solid var(--ink); }
+.srcs li { border-top: 2px solid var(--ink); padding: 26px 0 30px; }
+.s-k { font-weight: 800; font-variation-settings: "wdth" 80; text-transform: uppercase; font-size: 22px; letter-spacing: .05em; color: var(--red); }
+.s-t { font-weight: 700; font-variation-settings: "wdth" 88; font-size: 40px; line-height: 1.15; margin-top: 12px; }
+.s-m { font-size: 23px; color: var(--grey); margin-top: 12px; }
+.photos { margin-top: auto; font-size: 22px; color: var(--grey); }
+.end-panel { flex: none; width: 760px; box-sizing: border-box; position: relative; background: var(--red); color: #fff; padding: 96px; display: flex; flex-direction: column; justify-content: flex-end; }
+.end-panel .folio { right: 96px; }
+.ty { font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase; font-size: 250px; line-height: .84; }
+.qq { font-size: 46px; font-weight: 500; margin-top: 30px; }
 
 </style>
 </head>
-<body data-transition="morph" style="--hud:#6EF2CF">
+<body data-transition="wipe" style="--hud:#E1251B">
 <div id="viewport"><div id="stage">
-<section class="slide cover" id="cover">
-  <img class="cover-img" data-morph="photo" src="assets/dark-phone.jpg" alt="A person in a dark room lit only by a phone screen">
+<section class="slide s-cover" id="cover">
+  <img class="cover-img kb" src="assets/dark-phone.jpg" alt="A person in a dark room lit only by a phone screen">
   <div class="cover-shade"></div>
-  <div class="scan"></div>
-  <p class="chip rise" data-morph="chip" style="--i:0"><span class="dot"></span>Media Lab · Digital communication issues</p>
-  <div class="cover-text">
-    <h1 class="glitch rise" data-text="AI in Communication" style="--i:1">AI in<br>Communication</h1>
-    <p class="tag rise" style="--i:2">When you can’t trust your <em>eyes</em> and <em>ears</em> anymore</p>
-    <div class="wave rise" style="--i:3" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="by rise" style="--i:4">Giorgi Giorgashvili</p>
+  <p class="folio light" data-morph="folio">01 / 06</p>
+  <div class="cover-bars">
+    <p class="kb-bar big b1"><span>AI in</span></p>
+    <p class="kb-bar big b2"><span class="stretch">Communication</span></p>
+  </div>
+  <p class="cover-tag up" style="--d:900ms">When you can’t trust your eyes and ears anymore.</p>
+  <div class="cover-foot">
+    <p class="up" style="--d:1100ms"><b>Giorgi Giorgashvili</b></p>
+    <p class="tagbar small" data-morph="tag"><span>Media Lab · Digital communication</span></p>
   </div>
   <aside>Hello everyone! My name is Giorgi Giorgashvili, and my topic is AI in communication. Today you can get a call from your mum, or join a video call with your boss — and it might not be them at all. Let me explain how that is possible, show you a real case, and give you three tips to stay safe.</aside>
 </section>
 
-<section class="slide" id="what">
-  <p class="chip" data-morph="chip"><span class="num">01</span>What is it?</p>
-  <div class="two">
-    <div class="col">
-      <h2 class="title rise" data-morph="title" style="--i:0">AI can now write, speak and <span class="hl">look like us</span></h2>
-      <p class="lead rise" style="--i:1">AI in communication means using artificial intelligence to create or change messages. It can answer like a person, write and translate for us — or copy a real person’s face and voice. A fake video or call made this way is called a <b>deepfake</b>.</p>
-      <div class="kinds rise" style="--i:2">
-        <div class="kind"><div class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></div><h3>Chatbots</h3><p>Answer and write like a real person</p></div>
-        <div class="kind"><div class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Voice cloning</h3><p>Copies a voice from a short clip</p></div>
-        <div class="kind alert"><div class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v6a8 8 0 0 1-16 0z"/><path d="M8 10h2M14 10h2M9 15c1.8 1.3 4.2 1.3 6 0"/></svg></div><h3>Deepfake video</h3><p>Puts a real face on a fake person</p></div>
-      </div>
-      <div class="why rise" style="--i:3"><p class="why-k">Why is it important?</p><p>We use AI every day, often without noticing. It can help us communicate — but it can also trick us, because fakes now look and sound real.</p></div>
-    </div>
-    <figure class="frame tall rise" data-morph="photo" style="--i:1">
-      <img src="assets/laptop-conf.jpg" alt="A laptop on a desk showing a video call with several people">
-      <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-    </figure>
+<section class="slide s-what" id="what">
+  <p class="folio" data-morph="folio">02 / 06</p>
+  <div class="what-main">
+    <p class="tagbar" data-morph="tag"><span>What is it?</span></p>
+    <h2 class="hd"><span class="ln"><span style="--d:350ms">AI can write, speak —</span></span><span class="ln"><span style="--d:430ms">and look <em>like us.</em></span></span></h2>
+    <p class="body up" style="--d:620ms">AI in communication means using artificial intelligence to create or change messages. It can answer like a person, write and translate for us — or copy a real person’s face and voice. A fake video or call made this way is called a <b>deepfake</b>.</p>
+    <ol class="kinds">
+      <li class="up" style="--d:760ms"><b>Chatbots</b><span>answer and write like a real person</span></li>
+      <li class="up" style="--d:840ms"><b>Voice cloning</b><span>copies a voice from a short clip</span></li>
+      <li class="up" style="--d:920ms"><b>Deepfake video</b><span>puts a real face on a fake person</span></li>
+    </ol>
+    <p class="why up" style="--d:1050ms"><i>Why it matters</i>We use AI every day, often without noticing. It can help us — or trick us, because fakes now look and sound real.</p>
   </div>
+  <figure class="what-photo" data-morph="photo"><img src="assets/laptop-conf.jpg" alt="A laptop on a desk showing a video call with several people"></figure>
   <aside>So, what is it? AI in communication means using artificial intelligence to create or change messages. Chatbots can answer and write like a real person. Voice cloning can copy someone's voice from a short clip. And a deepfake video can put a real person's face on someone else. Why is this important? Because we use AI every day, often without noticing. It can help us — but it can also trick us, because the fakes now look and sound real.</aside>
 </section>
 
-<section class="slide" id="example">
-  <p class="chip" data-morph="chip"><span class="num">02</span>Real-life example</p>
-  <div class="two ex">
-    <figure class="frame wide rise" data-morph="photo" style="--i:1">
-      <img src="assets/macbook-call.jpg" alt="A laptop showing a group video call, next to a coffee mug">
-      <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-      <figcaption>Illustration only — not the real call</figcaption>
-    </figure>
-    <div class="col">
-      <p class="where rise" style="--i:0">Arup · Hong Kong · January 2024</p>
-      <h2 class="title rise" data-morph="title" style="--i:0">The <span class="hl red">$25 million</span> video call</h2>
-      <ol class="story">
-        <li class="rise" style="--i:1"><b>A message from the “boss”.</b> A finance worker gets an email from the company’s chief financial officer about a secret payment.</li>
-        <li class="rise" style="--i:2"><b>A video call.</b> The boss and other colleagues join. They look and sound exactly like the real people.</li>
-        <li class="rise" style="--i:3"><b>The money is gone.</b> He makes 15 transfers. Later he checks with head office — everyone else on the call was a deepfake.</li>
-      </ol>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat rise" style="--i:4"><p class="big red">$25.6M</p><p>lost (HK$200 million)</p></div>
-    <div class="stat rise" style="--i:5"><p class="big">15</p><p>bank transfers</p></div>
-    <div class="stat rise" style="--i:6"><p class="big">1</p><p>real person on the call — the victim</p></div>
-    <div class="stat note rise" style="--i:7"><p>Why it matters: if even a live video call can be fake, <b>“seeing is believing” is not true anymore.</b></p></div>
+<section class="slide s-ex" id="example">
+  <figure class="ex-photo" data-morph="photo"><img src="assets/macbook-call.jpg" alt="A laptop showing a group video call, next to a coffee mug"><figcaption>Illustration — not the real call</figcaption></figure>
+  <p class="folio" data-morph="folio">03 / 06</p>
+  <div class="ex-main">
+    <p class="tagbar" data-morph="tag"><span>Real-life example</span></p>
+    <p class="where up" style="--d:380ms">Arup · Hong Kong · January 2024</p>
+    <p class="money"><span class="ln"><span style="--d:420ms">$<b data-count="25600000">25,600,000</b></span></span></p>
+    <p class="money-sub up" style="--d:560ms">sent to scammers after one video call.</p>
+    <ol class="story">
+      <li class="up" style="--d:700ms"><b>An email from the “boss”</b> asks a finance worker to make a secret payment.</li>
+      <li class="up" style="--d:790ms"><b>A video call</b> with the boss and colleagues. They look and sound real.</li>
+      <li class="up" style="--d:880ms"><b>15 transfers later</b> he checks with head office. Everyone else on the call was a deepfake.</li>
+    </ol>
+    <p class="kb-bar ink up" style="--d:1050ms"><span>Seeing is no longer believing.</span></p>
   </div>
   <aside>Here is a real example. In January 2024, a finance worker at Arup, a big British engineering company, got an email from the company's chief financial officer about a secret payment. He was suspicious, so he joined a video call. On the call he saw the boss and other colleagues — they looked and sounded real. So he made 15 transfers: about 25 million US dollars. Later he checked with head office, and found out the truth: everyone on that call, except him, was a deepfake. Why does it matter? If even a live video call can be fake, "seeing is believing" is not true anymore.</aside>
 </section>
 
-<section class="slide" id="solutions">
-  <p class="chip" data-morph="chip"><span class="num">03</span>Solutions</p>
-  <h2 class="title rise" data-morph="title" style="--i:0">3 ways to stay <span class="hl">safe</span></h2>
+<section class="slide s-tips" id="solutions">
+  <p class="folio" data-morph="folio">04 / 06</p>
+  <p class="tagbar" data-morph="tag"><span>Solutions</span></p>
+  <h2 class="hd"><span class="ln"><span style="--d:350ms">3 ways to stay safe.</span></span></h2>
   <div class="tips">
-    <div class="tip rise" style="--i:1"><p class="t-num">1</p><h3>Check on another channel</h3><p>Got a strange or urgent request? Call the person back on a number you already know — not the one in the message.</p></div>
-    <div class="tip rise" style="--i:2"><p class="t-num">2</p><h3>Agree on a code word</h3><p>Choose a secret word or phrase with your family. A voice clone can copy a voice, but not a secret. The FBI recommends this.</p></div>
-    <div class="tip rise" style="--i:3"><p class="t-num">3</p><h3>Pause before you act or share</h3><p>Hurry and secrecy are red flags. Before you send money or forward a shocking video, check trusted sources.</p></div>
+    <div class="tip"><p class="t-num"><span class="ln"><span style="--d:480ms">1</span></span></p><h3 class="up" style="--d:600ms">Check on another channel</h3><p class="up" style="--d:680ms">Got a strange or urgent request? Call the person back on a number you already know — not the one in the message.</p></div>
+    <div class="tip"><p class="t-num"><span class="ln"><span style="--d:580ms">2</span></span></p><h3 class="up" style="--d:700ms">Agree on a code word</h3><p class="up" style="--d:780ms">Choose a secret word or phrase with your family. A clone can copy a voice, but not a secret. The FBI recommends this.</p></div>
+    <div class="tip"><p class="t-num"><span class="ln"><span style="--d:680ms">3</span></span></p><h3 class="up" style="--d:800ms">Pause before you act or share</h3><p class="up" style="--d:880ms">Hurry and secrecy are red flags. Before you send money or forward a shocking video, check trusted sources.</p></div>
   </div>
   <aside>So how can we protect ourselves? Here are three practical tips. One: check on another channel. If you get a strange or urgent request, call the person back on a number you already know. Two: agree on a code word with your family — a secret word that only you know. A clone can copy a voice, but it can't copy a secret. Even the FBI recommends this. Three: pause before you act or share. Scammers want you to hurry and keep secrets, so that is a red flag. Before you send money or forward a shocking video, check trusted sources.</aside>
 </section>
 
-<section class="slide" id="reflection">
-  <p class="chip" data-morph="chip"><span class="num">04</span>Reflection</p>
-  <h2 class="title rise" data-morph="title" style="--i:0">What this project <span class="hl">taught me</span></h2>
+<section class="slide s-refl" id="reflection">
+  <p class="folio light" data-morph="folio">05 / 06</p>
+  <p class="tagbar" data-morph="tag"><span>Reflection</span></p>
   <div class="refl">
-    <div class="q rise" style="--i:1"><p class="q-k">What did I learn?</p><p class="q-a">AI can copy a face or a voice from a few short clips found online. So a call, a voice message or a video is not proof anymore — <b>I have to check before I trust.</b></p></div>
-    <div class="q rise" style="--i:2"><p class="q-k">Why is this important for students today?</p><p class="q-a">We share videos and voice messages every day, and we use AI for school and chats. That makes us easy targets — and it means <b>we must use AI honestly ourselves.</b></p></div>
+    <div class="q"><p class="q-k up" style="--d:380ms">What did I learn?</p><p class="q-a up" style="--d:480ms">AI can copy a face or a voice from a few short clips found online. A call, a voice message or a video is not proof anymore.</p></div>
+    <div class="q"><p class="q-k up" style="--d:560ms">Why does it matter for students?</p><p class="q-a up" style="--d:660ms">We share videos and voice messages every day and use AI for school and chats. That makes us easy targets — and we must use AI honestly ourselves.</p></div>
   </div>
-  <p class="motto rise" style="--i:3">Check <span>before</span> you trust.</p>
+  <div class="motto">
+    <p class="kb-bar huge m1"><span>Check before</span></p>
+    <p class="kb-bar huge m2"><span>you trust.</span></p>
+  </div>
   <aside>Finally, my reflection. While preparing this presentation, I learned that AI can copy a face or a voice from just a few short clips found online. So a call, a voice message or a video is not proof anymore — I have to check before I trust. Why is this important for students today? Because we share videos and voice messages every day, and we use AI for school and chats. That makes us easy targets — and it means we must use AI honestly ourselves.</aside>
 </section>
 
-<section class="slide" id="sources">
-  <p class="chip" data-morph="chip"><span class="num">05</span>Sources</p>
-  <h2 class="title rise" data-morph="title" style="--i:0">Sources</h2>
-  <div class="srcs">
-    <div class="src rise" style="--i:1"><p class="s-k">CNN Business · 17 May 2024</p><h3>“British engineering giant Arup revealed as $25 million deepfake scam victim”</h3><p>Kathleen Magramo · cnn.com</p></div>
-    <div class="src rise" style="--i:2"><p class="s-k">FBI · Internet Crime Complaint Center · 3 Dec 2024</p><h3>“Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud”</h3><p>Public Service Announcement I-120324-PSA · ic3.gov/PSA/2024/PSA241203</p></div>
+<section class="slide s-end" id="sources">
+  <div class="src-col">
+    <p class="tagbar" data-morph="tag"><span>Sources</span></p>
+    <ol class="srcs">
+      <li class="up" style="--d:380ms"><p class="s-k">CNN Business · 17 May 2024</p><p class="s-t">“British engineering giant Arup revealed as $25 million deepfake scam victim”</p><p class="s-m">Kathleen Magramo · cnn.com</p></li>
+      <li class="up" style="--d:500ms"><p class="s-k">FBI Internet Crime Complaint Center · 3 Dec 2024</p><p class="s-t">“Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud”</p><p class="s-m">PSA I-120324-PSA · ic3.gov/PSA/2024/PSA241203</p></li>
+    </ol>
+    <p class="photos up" style="--d:620ms">Photos: Unsplash — Zeyad Taha, Rodrigo Rodrigues, Chris Montgomery</p>
   </div>
-  <p class="photos rise" style="--i:3">Photos from Unsplash: Zeyad Taha, Rodrigo Rodrigues, Chris Montgomery</p>
-  <div class="thanks rise" style="--i:4"><p class="ty">Thank you!</p><p class="qq">Any questions?</p></div>
+  <div class="end-panel">
+    <p class="folio light" data-morph="folio">06 / 06</p>
+    <p class="ty"><span class="ln"><span style="--d:450ms">Thank</span></span><span class="ln"><span style="--d:540ms">you.</span></span></p>
+    <p class="qq up" style="--d:760ms">Any questions?</p>
+  </div>
   <aside>My two sources were CNN Business, which reported the Arup case, and the FBI's warning about criminals using generative AI. Thank you for listening! Do you have any questions?</aside>
 </section>
 
@@ -311,94 +269,243 @@ body.show-notes #notes { display: block; }
 <div id="help"><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>N</kbd> speaker notes</div>
 <div id="notes"></div>
 <script>
-// Slide engine. Keys: arrows / Space / PageUp / PageDown (clickers), Home, End, F fullscreen, N notes.
+// Slide engine v2. Keys: arrows / Space / PageUp / PageDown (clickers), Home, End, F full screen, N notes.
+// body[data-transition="curl"]: WebGL page curl between pre-rendered page images (window.PAGES).
+// body[data-transition="wipe"]: slanted bar wipe with magic move of [data-morph] elements.
 (() => {
+  const qs = new URLSearchParams(location.search);
   const stage = document.getElementById('stage');
   const slides = [...stage.querySelectorAll(':scope > .slide')];
-  const mode = document.body.dataset.transition || 'flip'; // 'flip' | 'morph'
-  const bar = document.getElementById('bar');
-  const count = document.getElementById('count');
-  const notes = document.getElementById('notes');
+  const mode = document.body.dataset.transition || 'wipe';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, busy = false;
+  let cur = 0, busy = false, scale = 1, queued = null;
 
-  // Scale the 1920x1080 stage to the window
+  // Snapshot mode: used at build time to print each page
+  if (qs.has('snap')) {
+    document.body.classList.add('snap');
+    const n = Math.max(0, Math.min(slides.length - 1, parseInt(qs.get('snap'), 10) || 0));
+    slides[n].classList.add('active');
+    stage.style.left = '0'; stage.style.top = '0'; stage.style.margin = '0';
+    return;
+  }
+
+  const bar = document.getElementById('bar'), count = document.getElementById('count'), notes = document.getElementById('notes');
+  const canvas = document.getElementById('curl');
+
   const fit = () => {
-    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-    stage.style.transform = `scale(${s})`;
+    scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${scale})`;
+    if (canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(1920 * scale * dpr); canvas.height = Math.round(1080 * scale * dpr);
+    }
   };
   addEventListener('resize', fit); fit();
-
-  slides.forEach((s, i) => { s.setAttribute('aria-roledescription', 'slide'); s.setAttribute('aria-label', `${i + 1} / ${slides.length}`); });
 
   const hud = () => {
     bar.style.width = `${((cur + 1) / slides.length) * 100}%`;
     count.textContent = `${cur + 1} / ${slides.length}`;
     const a = slides[cur].querySelector('aside');
-    notes.innerHTML = `<b>Notes · ${cur + 1}/${slides.length}</b>` + (a ? a.innerHTML : '—');
+    notes.innerHTML = `<b>${cur + 1} / ${slides.length}</b>` + (a ? a.innerHTML : '');
     history.replaceState(null, '', `#${cur + 1}`);
   };
+  const show = (i, landed) => {
+    slides.forEach((s, k) => { if (k !== i) s.classList.remove('active', 'landed'); });
+    slides[i].classList.toggle('landed', !!landed);
+    slides[i].classList.add('active');
+  };
 
-  const freeze = (s) => { const c = s.cloneNode(true); c.removeAttribute('id'); c.classList.remove('active'); c.classList.add('static', 'show'); c.setAttribute('aria-hidden', 'true'); return c; };
-  const half = (s, side, cls = '') => { const h = document.createElement('div'); h.className = `half ${side} ${cls}`; h.appendChild(freeze(s)); return h; };
-
-  function flip(from, to, dir) {
-    return new Promise((done) => {
-      const A = slides[from], B = slides[to];
-      const side = dir > 0 ? 'r' : 'l', other = dir > 0 ? 'l' : 'r';
-      B.classList.add('active');           // the new page underneath, playing its entrance
-      const cover = half(A, other, 'cover'); // old page's still half
-      const leaf = document.createElement('div'); leaf.className = `leaf ${side}`;
-      const front = document.createElement('div'); front.className = 'face front'; front.appendChild(freeze(A));
-      const back = document.createElement('div'); back.className = 'face back'; back.appendChild(freeze(B));
-      const fs = document.createElement('div'); fs.className = 'fx-shade'; front.appendChild(fs);
-      const bs = document.createElement('div'); bs.className = 'fx-shade'; back.appendChild(bs);
-      leaf.append(front, back);
-      const spine = document.createElement('div'); spine.className = 'spine';
-      const drop = document.createElement('div'); drop.className = `dropshade ${side}`;
-      A.classList.remove('active');
-      stage.append(cover, drop, leaf, spine);
-      const dur = 1150, ease = 'cubic-bezier(.55,.06,.25,1)';
-      const deg = dir > 0 ? -180 : 180;
-      leaf.animate([
-        { transform: 'rotateY(0deg) translateZ(0)' },
-        { transform: `rotateY(${deg / 2}deg) translateZ(40px) scaleY(1.015)`, offset: .5 },
-        { transform: `rotateY(${deg}deg) translateZ(0)` }], { duration: dur, easing: ease, fill: 'forwards' });
-      fs.animate([{ opacity: 0 }, { opacity: 1, offset: .5 }, { opacity: 1 }], { duration: dur, easing: ease, fill: 'forwards' });
-      bs.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: dur, easing: ease, fill: 'forwards' });
-      spine.animate([{ opacity: 0 }, { opacity: 1, offset: .4 }, { opacity: 0 }], { duration: dur, fill: 'forwards' });
-      drop.animate([{ opacity: 0 }, { opacity: .9, offset: .45 }, { opacity: 0 }], { duration: dur, easing: ease, fill: 'forwards' })
-        .finished.then(() => { cover.remove(); leaf.remove(); spine.remove(); drop.remove(); done(); });
-    });
+  /* ---------- WebGL page curl ---------- */
+  let gl = null, prog = null, uni = {}, texCache = new Map(), imgs = [];
+  function initGL() {
+    if (!canvas || !window.PAGES || window.PAGES.length !== slides.length) return false;
+    try { gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false, preserveDrawingBuffer: false }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    const vs = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
+    const fs = `precision highp float;
+varying vec2 vUv; uniform sampler2D uA; uniform sampler2D uB; uniform float uT; uniform float uDir;
+const float PI = 3.14159265; const float ASP = 1.7777778;
+vec4 tex(sampler2D s, vec2 q){ vec2 uv = vec2(q.x/ASP, q.y); if (uDir < 0.0) uv.x = 1.0 - uv.x; return texture2D(s, clamp(uv, 0.0, 1.0)); }
+bool inPage(vec2 q){ return q.x >= 0.5*ASP && q.x <= ASP && q.y >= 0.0 && q.y <= 1.0; }
+void main(){
+  vec2 uv = vUv; if (uDir < 0.0) uv.x = 1.0 - uv.x;
+  vec2 P = vec2(uv.x*ASP, uv.y);
+  float t = clamp(uT, 0.0, 1.0);
+  float e = t < 0.5 ? 4.0*t*t*t : 1.0 - pow(-2.0*t + 2.0, 3.0)/2.0;
+  float bump = sin(PI*t);
+  float R = 0.17*bump + 0.0004;
+  float phi = 0.32*bump;
+  vec2 n = vec2(cos(phi), -sin(phi));
+  vec2 F = vec2(mix(ASP + 0.38, 0.5*ASP, e), 0.5);
+  float d = dot(P - F, n);
+  vec3 col; bool done = false;
+  if (d < 0.0) {
+    float s = PI*R - d; vec2 Q = P + n*(s - d);
+    if (inPage(Q)) { col = tex(uB, vec2(ASP - Q.x, Q.y)).rgb * (0.94 + 0.06*smoothstep(0.0, 0.25, -d)); done = true; }
   }
-
-  async function morph(from, to) {
-    const A = slides[from], B = slides[to];
-    const swap = () => { A.classList.remove('active'); B.classList.add('active'); };
-    if (document.startViewTransition && !reduce) {
-      A.querySelectorAll('[data-morph]').forEach((el) => (el.style.viewTransitionName = el.dataset.morph));
-      const t = document.startViewTransition(() => {
-        A.querySelectorAll('[data-morph]').forEach((el) => (el.style.viewTransitionName = ''));
-        swap();
-        B.querySelectorAll('[data-morph]').forEach((el) => (el.style.viewTransitionName = el.dataset.morph));
-      });
-      try { await t.finished; } catch (e) { /* skipped */ }
-      B.querySelectorAll('[data-morph]').forEach((el) => (el.style.viewTransitionName = ''));
-    } else {
-      swap(); B.classList.add('xfade-in');
-      await new Promise((r) => setTimeout(r, 600)); B.classList.remove('xfade-in');
+  if (!done && d >= 0.0 && d <= R) {
+    float th = PI - asin(d/R); float s = R*th; vec2 Q = P + n*(s - d);
+    if (inPage(Q)) { col = tex(uB, vec2(ASP - Q.x, Q.y)).rgb * (0.60 + 0.40*(-cos(th))); done = true; }
+    else {
+      th = asin(d/R); s = R*th; Q = P + n*(s - d);
+      if (inPage(Q)) { col = tex(uA, Q).rgb * (0.50 + 0.50*cos(th)); col += vec3(0.10)*pow(sin(th), 6.0); done = true; }
     }
   }
+  if (!done && d < 0.0 && inPage(P)) { col = tex(uA, P).rgb * (1.0 - 0.28*bump*exp(d/0.07)); done = true; }
+  if (!done) {
+    if (P.x < 0.5*ASP) col = tex(uA, P).rgb;
+    else { float dist = max(d - R, 0.0); col = tex(uB, P).rgb * (1.0 - 0.6*bump*exp(-dist/0.045)); }
+  }
+  float sp = abs(P.x - 0.5*ASP);
+  col *= 1.0 - 0.22*bump*exp(-sp/0.018);
+  gl_FragColor = vec4(col, 1.0);
+}`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    } catch (e) { console.warn('curl disabled:', e); gl = null; return false; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['uA', 'uB', 'uT', 'uDir'].forEach((k) => (uni[k] = gl.getUniformLocation(prog, k)));
+    gl.uniform1i(uni.uA, 0); gl.uniform1i(uni.uB, 1);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    imgs = window.PAGES.map((src) => { const i = new Image(); i.src = src; return i; });
+    return true;
+  }
+  async function tex(i) {
+    if (texCache.has(i)) return texCache.get(i);
+    const img = imgs[i]; if (!img.complete) await img.decode().catch(() => {});
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    texCache.set(i, t); return t;
+  }
+  const draw = (t, dir) => {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform1f(uni.uT, t); gl.uniform1f(uni.uDir, dir);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+  async function curl(from, to, dir) {
+    const [ta, tb] = await Promise.all([tex(from), tex(to)]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ta);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tb);
+    draw(0, dir); canvas.classList.add('on');
+    await new Promise((r) => requestAnimationFrame(r));
+    slides[from].classList.remove('active', 'landed');
+    const dur = 1500, t0 = performance.now();
+    await new Promise((done) => {
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / dur);
+        draw(t, dir);
+        if (t < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+    show(to, true);
+    await new Promise((r) => requestAnimationFrame(r));
+    canvas.classList.remove('on');
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  }
 
+  /* ---------- Editorial wipe + magic move ---------- */
+  const ease = (t) => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2); // quart in-out
+  const sRect = (el) => { const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale }; };
+  const cloneAt = (el, r, layer) => {
+    const c = el.cloneNode(true); c.removeAttribute('id');
+    const cs = getComputedStyle(el);
+    ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontStretch', 'lineHeight', 'fontVariationSettings', 'letterSpacing', 'color', 'background', 'padding', 'textTransform', 'borderRadius', 'boxShadow', 'filter', 'textAlign', 'whiteSpace', 'objectFit', 'objectPosition'].forEach((p) => (c.style[p] = cs[p]));
+    Object.assign(c.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px', boxSizing: 'border-box', overflow: 'hidden' });
+    c.querySelectorAll('*').forEach((n) => (n.style.animation = 'none'));
+    layer.appendChild(c); return c;
+  };
+  async function wipe(from, to, dir) {
+    const A = slides[from], B = slides[to], dur = 1150, K = 150, W = 230;
+    const poly = (x) => (dir > 0
+      ? `polygon(${x}px 0, 2400px 0, 2400px 1080px, ${x - K}px 1080px)`
+      : `polygon(-480px 0, ${x}px 0, ${x - K}px 1080px, -480px 1080px)`);
+    const x0 = dir > 0 ? 1920 + K + W + 40 : -W - 40, x1 = dir > 0 ? -W - 40 : 1920 + K + W + 40;
+    B.style.clipPath = poly(x0); B.style.zIndex = 2; A.style.zIndex = 1;
+    B.classList.add('active');
+    // magic move pairs
+    const layer = document.createElement('div'); layer.className = 'morph-layer';
+    const pairs = [];
+    B.querySelectorAll('[data-morph]').forEach((eb) => {
+      const ea = A.querySelector(`[data-morph="${eb.dataset.morph}"]`);
+      if (!ea) return;
+      const ra = sRect(ea), rb = sRect(eb);
+      pairs.push({ ea, eb, ra, rb, ca: cloneAt(ea, ra, layer), cb: cloneAt(eb, rb, layer) });
+    });
+    stage.appendChild(layer);
+    pairs.forEach((p) => { p.ea.style.visibility = 'hidden'; p.eb.style.visibility = 'hidden'; });
+    const red = document.createElement('div'); red.className = 'wipe-bar'; red.style.background = 'var(--wipe, #E2231A)';
+    const ink = document.createElement('div'); ink.className = 'wipe-bar'; ink.style.background = 'var(--wipe2, #111)'; ink.style.width = '34px';
+    const ang = Math.atan(K / 1080) * 180 / Math.PI;
+    stage.append(red, ink);
+    const t0 = performance.now();
+    await new Promise((done) => {
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / dur), e = ease(t);
+        const x = x0 + (x1 - x0) * e;
+        B.style.clipPath = poly(x);
+        // bars ride the edge: red just ahead of the reveal, a thin ink line behind it
+        const mid = x - K / 2;
+        if (dir > 0) {
+          red.style.transform = `translateX(${mid - W}px) skewX(${ang}deg)`;
+          ink.style.transform = `translateX(${mid - W - 34 - 10 * Math.sin(Math.PI * t) * 3}px) skewX(${ang}deg)`;
+        } else {
+          red.style.transform = `translateX(${mid + K}px) skewX(${-ang}deg)`;
+          ink.style.transform = `translateX(${mid + K + W + 10 * Math.sin(Math.PI * t) * 3}px) skewX(${-ang}deg)`;
+        }
+        A.style.transform = `scale(${1 - 0.05 * e}) translateX(${-dir * 90 * e}px)`;
+        A.style.filter = `brightness(${1 - 0.45 * e})`;
+        pairs.forEach((p) => {
+          const { ra, rb } = p;
+          const g = { left: ra.x + (rb.x - ra.x) * e, top: ra.y + (rb.y - ra.y) * e, width: ra.w + (rb.w - ra.w) * e, height: ra.h + (rb.h - ra.h) * e };
+          for (const c of [p.ca, p.cb]) { c.style.left = g.left + 'px'; c.style.top = g.top + 'px'; c.style.width = g.width + 'px'; c.style.height = g.height + 'px'; }
+          p.ca.style.opacity = 1 - Math.min(1, Math.max(0, (t - 0.12) / 0.3));
+          p.cb.style.opacity = Math.min(1, Math.max(0, (t - 0.38) / 0.3));
+        });
+        if (t < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+    pairs.forEach((p) => { p.ea.style.visibility = ''; p.eb.style.visibility = ''; });
+    layer.remove(); red.remove(); ink.remove();
+    A.classList.remove('active'); A.style.transform = ''; A.style.filter = ''; A.style.zIndex = '';
+    B.style.clipPath = ''; B.style.zIndex = '';
+  }
+
+  async function fade(from, to) {
+    const B = slides[to];
+    B.style.opacity = 0; B.style.zIndex = 2; B.classList.add('active');
+    await B.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease' }).finished;
+    B.style.opacity = ''; B.style.zIndex = ''; slides[from].classList.remove('active', 'landed');
+  }
+
+  const curlOK = mode === 'curl' && initGL();
   async function go(n) {
     n = Math.max(0, Math.min(slides.length - 1, n));
-    if (n === cur || busy) return;
+    if (n === cur) return;
+    if (busy) { queued = n; return; }
     busy = true;
     const from = cur; cur = n; hud();
-    if (reduce) { slides[from].classList.remove('active'); slides[n].classList.add('active'); }
-    else if (mode === 'flip') await flip(from, n, n > from ? 1 : -1);
-    else await morph(from, n);
+    try {
+      if (reduce) show(n, mode === 'curl');
+      else if (curlOK) await curl(from, n, n > from ? 1 : -1);
+      else if (mode === 'wipe') await wipe(from, n, n > from ? 1 : -1);
+      else await fade(from, n);
+    } catch (e) { console.error(e); show(n, mode === 'curl'); }
+    // safety: exactly one visible slide, nothing left over
+    stage.querySelectorAll('.morph-layer, .wipe-bar').forEach((el) => el.remove());
+    if (canvas) canvas.classList.remove('on');
+    slides.forEach((s, k) => { if (k !== cur) { s.classList.remove('active', 'landed'); s.style.clipPath = ''; s.style.transform = ''; s.style.filter = ''; s.style.zIndex = ''; } });
     busy = false;
+    if (queued !== null) { const q = queued; queued = null; go(q); }
   }
 
   const next = () => go(cur + 1), prev = () => go(cur - 1);
@@ -418,16 +525,32 @@ body.show-notes #notes { display: block; }
   let sx = null;
   tap.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
   tap.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) (dx < 0 ? next : prev)(); sx = null; });
-
   const help = document.getElementById('help');
-  let helpT = setTimeout(() => help.classList.add('gone'), 6000);
+  const helpT = setTimeout(() => help.classList.add('gone'), 6000);
   function hideHelp() { clearTimeout(helpT); help.classList.add('gone'); }
   let idle; addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2500); });
 
-  const start = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-  cur = start; slides[cur].classList.add('active'); hud();
-  // warm up images of every slide so turns never wait on loading
-  slides.forEach((s) => s.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; i.decoding = 'sync'; }));
+  cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  show(cur, false); hud();
+  // expose for testing
+  window.__deck = { go, get cur() { return cur; }, get busy() { return busy; }, curl: curlOK };
+})();
+
+
+// Count-up for [data-count] when its slide arrives
+(() => {
+  const fmt = (n) => n.toLocaleString('en-US');
+  const run = (el) => { const to = +el.dataset.count, t0 = performance.now(), dur = 1700;
+    const step = (now) => { const t = Math.min(1, (now - t0 - 350) / dur); const e = t <= 0 ? 0 : 1 - Math.pow(1 - t, 4);
+      el.textContent = fmt(Math.round(to * e)); if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); };
+  if (new URLSearchParams(location.search).has('snap')) return;
+  document.querySelectorAll('.slide').forEach((s) => {
+    let was = s.classList.contains('active');
+    if (was) s.querySelectorAll('[data-count]').forEach(run);
+    new MutationObserver(() => { const now = s.classList.contains('active'); if (now && !was) s.querySelectorAll('[data-count]').forEach(run); was = now; })
+      .observe(s, { attributes: true, attributeFilter: ['class'] });
+  });
 })();
 
 </script>

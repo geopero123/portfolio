@@ -6,82 +6,52 @@
 <meta name="robots" content="noindex">
 <title>ბაგრატ III — გაერთიანებული საქართველოს პირველი მეფე</title>
 <link rel="icon" href="assets/fresco.jpg">
-<link rel="preload" href="fonts/NotoSerifGeorgian-XBd.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:'Noto Sans Georgian';src:url('fonts/NotoSansGeorgian.ttf') format('truetype');font-weight:400;font-display:block}
 @font-face{font-family:'Noto Sans Georgian SemiBold';src:url('fonts/NotoSansGeorgian-SemiBold.ttf') format('truetype');font-weight:400;font-display:block}
 @font-face{font-family:'Noto Serif Georgian XBd';src:url('fonts/NotoSerifGeorgian-XBd.ttf') format('truetype');font-weight:400;font-display:block}
 @font-face{font-family:'Noto Serif Georgian SmBd';src:url('fonts/NotoSerifGeorgian-SmBd.ttf') format('truetype');font-weight:400;font-display:block}
-/* Slide engine: 1920x1080 stage scaled to the window, page-flip and morph transitions */
-html, body { margin: 0; height: 100%; background: #050403; overflow: hidden; }
-body { cursor: default; -webkit-font-smoothing: antialiased; }
+/* Slide engine v2: 1920x1080 stage, WebGL page curl (book) and wipe + magic move (editorial) */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; }
 body.idle { cursor: none; }
-
-#viewport { position: fixed; inset: 0; perspective: 3200px; }
-#stage { position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; width: 1920px; height: 1080px; transform-origin: center center; transform-style: preserve-3d; }
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform-origin: 50% 50%; overflow: hidden; }
 
 .slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; box-sizing: border-box; }
 .slide.active, .slide.show { display: flex; }
 .slide aside { display: none !important; }
-:where(.slide) :where(h1, h2, h3, h4, p, ul, ol, figure, table) { margin: 0; }
+:where(.slide) :where(h1, h2, h3, h4, p, ul, ol, figure, table, blockquote) { margin: 0; }
 :where(.slide) img { display: block; }
 
-/* Frozen copies used while a page turns */
-.static, .static * { animation: none !important; transition: none !important; }
+/* While a slide is printed on a turning page, it shows its finished state */
+body.snap .slide *, body.snap .slide::before, body.snap .slide::after, .slide.landed .build { animation: none !important; transition: none !important; }
 
-/* Page flip */
-.half { position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }
-.half > .slide { position: absolute; top: 0; }
-.half.l { left: 0; } .half.l > .slide { left: 0; }
-.half.r { left: 960px; } .half.r > .slide { left: -960px; }
-.leaf { position: absolute; top: 0; width: 960px; height: 1080px; transform-style: preserve-3d; z-index: 5; will-change: transform; }
-.leaf.r { left: 960px; transform-origin: 0 50%; }
-.leaf.l { left: 0; transform-origin: 100% 50%; }
-.leaf .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.leaf .face > .slide { position: absolute; top: 0; }
-.leaf .back { transform: rotateY(180deg); }
-.leaf.r .front > .slide { left: -960px; } .leaf.r .back > .slide { left: 0; }
-.leaf.l .front > .slide { left: 0; } .leaf.l .back > .slide { left: -960px; }
-.leaf .fx-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
-.leaf.r .front .fx-shade { background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(255,255,255,.10) 80%, rgba(0,0,0,.25)); }
-.leaf.r .back .fx-shade { background: linear-gradient(270deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(255,255,255,.10) 80%, rgba(0,0,0,.25)); }
-.leaf.l .front .fx-shade { background: linear-gradient(270deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(255,255,255,.10) 80%, rgba(0,0,0,.25)); }
-.leaf.l .back .fx-shade { background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 35%, rgba(255,255,255,.10) 80%, rgba(0,0,0,.25)); }
-.cover { z-index: 4; }
-.spine { position: absolute; top: 0; left: 930px; width: 60px; height: 1080px; z-index: 6; pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(0,0,0,.35) 50%, transparent); opacity: 0; }
-.dropshade { position: absolute; top: 0; width: 960px; height: 1080px; z-index: 3; pointer-events: none; opacity: 0; }
-.dropshade.r { left: 960px; background: linear-gradient(90deg, rgba(0,0,0,.55), transparent 70%); }
-.dropshade.l { left: 0; background: linear-gradient(270deg, rgba(0,0,0,.55), transparent 70%); }
+#curl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 30; display: none; pointer-events: none; }
+#curl.on { display: block; }
 
-/* Morph fallback */
-.slide.xfade-in { animation: xfadeIn 600ms cubic-bezier(.2,.7,.2,1) both; }
-@keyframes xfadeIn { from { opacity: 0; transform: scale(1.02); } }
-::view-transition-group(*) { animation-duration: 900ms; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
-::view-transition-old(root) { animation: 500ms ease both vtOut; }
-::view-transition-new(root) { animation: 700ms cubic-bezier(.2,.7,.2,1) 120ms both vtIn; }
-@keyframes vtOut { to { opacity: 0; filter: blur(6px); } }
-@keyframes vtIn { from { opacity: 0; filter: blur(6px); } }
+/* Editorial wipe */
+.wipe-bar { position: absolute; top: -60px; height: 1200px; width: 220px; z-index: 25; pointer-events: none; transform-origin: 50% 50%; }
+.morph-layer { position: absolute; inset: 0; z-index: 26; pointer-events: none; display: block !important; background: none !important; }
+.morph-layer > * { position: absolute !important; margin: 0 !important; transform-origin: 0 0; }
 
 /* Controls */
-#hud { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; z-index: 50; pointer-events: none; }
-#bar { height: 100%; width: 0; background: var(--hud, #D9AB4E); transition: width 600ms cubic-bezier(.2,.7,.2,1); }
-#count { position: fixed; right: 18px; bottom: 14px; z-index: 50; font: 600 13px/1 system-ui, sans-serif; letter-spacing: .08em;
-  color: rgba(255,255,255,.55); background: rgba(0,0,0,.35); padding: 7px 10px; border-radius: 99px; transition: opacity .4s; }
+#hud { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; z-index: 50; pointer-events: none; }
+#bar { height: 100%; width: 0; background: var(--hud, #fff); transition: width 900ms cubic-bezier(.77,0,.18,1); }
+#count { position: fixed; right: 18px; bottom: 14px; z-index: 50; font: 600 12px/1 system-ui, sans-serif; letter-spacing: .1em;
+  color: rgba(255,255,255,.6); background: rgba(0,0,0,.4); padding: 7px 10px; border-radius: 99px; transition: opacity .5s; }
 body.idle #count { opacity: 0; }
-#help { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 60; font: 500 15px/1.4 system-ui, sans-serif;
-  color: #fff; background: rgba(10,10,10,.78); border: 1px solid rgba(255,255,255,.14); padding: 12px 18px; border-radius: 12px;
-  backdrop-filter: blur(8px); transition: opacity .6s; white-space: nowrap; }
-#help kbd { font: 600 13px/1 ui-monospace, monospace; background: rgba(255,255,255,.12); border-radius: 5px; padding: 3px 6px; margin: 0 2px; }
+#help { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 60; font: 500 14px/1.4 system-ui, sans-serif;
+  color: #fff; background: rgba(12,12,12,.82); padding: 11px 16px; border-radius: 10px; transition: opacity .6s; white-space: nowrap; }
+#help kbd { font: 600 12px/1 ui-monospace, monospace; background: rgba(255,255,255,.14); border-radius: 4px; padding: 3px 6px; margin: 0 2px; }
 #help.gone { opacity: 0; pointer-events: none; }
-#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 42vh; overflow: auto; z-index: 70; display: none;
-  background: rgba(12,12,12,.94); color: #f2efe8; font: 400 20px/1.55 system-ui, sans-serif; padding: 22px 28px 30px; border-top: 1px solid rgba(255,255,255,.15); }
-#notes b { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 8px; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; z-index: 70; display: none;
+  background: rgba(14,14,14,.95); color: #f2f0ea; font: 400 20px/1.55 system-ui, sans-serif; padding: 20px 28px 28px; }
+#notes b { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 8px; }
 body.show-notes #notes { display: block; }
 #tap { position: fixed; inset: 0; z-index: 10; }
-
+body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #tap { display: none !important; }
 @media print { #hud, #count, #help, #notes { display: none; } }
-@media (prefers-reduced-motion: reduce) { .slide * { animation-duration: 1ms !important; animation-delay: 0ms !important; } }
 
 :root {
   --ink: #16110C;
@@ -244,9 +214,25 @@ section.split { padding: 0; flex-direction: row; }
 .facts tr:last-child td { border-bottom: 2px solid var(--line); }
 .dark .credits { max-width: 1500px; }
 
+/* Builds play only on first open; a page that arrives by turning is already printed */
+.slide.landed .rise, .slide.landed .fade { animation: none; }
+/* After a page lands: slow camera drift on photos (starts from the printed state, so nothing jumps) */
+@keyframes drift { to { transform: scale(1.06); } }
+.slide.landed .kb, .slide.landed .split-img, .slide.landed .bg-img { animation: drift 22s cubic-bezier(.3,0,.3,1) forwards; transform-origin: 60% 40%; }
+/* Gold leaf catching the light once */
+@keyframes glint { from { background-position: -160% 0; } to { background-position: 260% 0; } }
+.rule { background: linear-gradient(100deg, var(--gold) 0%, var(--gold) 40%, #FFF3C8 50%, var(--gold) 60%, var(--gold) 100%) var(--gold); background-size: 220% 100%; background-position: -160% 0; }
+.slide.active .rule { animation: glint 1.6s ease-in-out .5s both; }
+.slide.active .bignum { background: linear-gradient(100deg, var(--gold) 40%, #FFF1C2 50%, var(--gold) 60%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: glint 2.2s ease-in-out .3s both; }
+body.snap .bignum { color: var(--gold) !important; background: none !important; }
+/* Key year marker breathes twice */
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(142,42,42,.55); } 100% { box-shadow: 0 0 0 22px rgba(142,42,42,0); } }
+.slide.active .tl-dot.key { animation: ring 1.4s ease-out .4s 3; }
+.credits { column-count: 2; column-gap: 96px; font-size: 26px; line-height: 1.75; max-width: none !important; margin-top: 44px; }
+
 </style>
 </head>
-<body data-transition="flip" style="--hud:#D9AB4E">
+<body data-transition="curl" style="--hud:#D9AB4E">
 <div id="viewport"><div id="stage">
 <section id="cover" class="slide dark center">
 <img class="bg-img kb" src="assets/bagrati.jpg" alt="ბაგრატის ტაძარი ქუთაისში">
@@ -537,101 +523,252 @@ section.split { padding: 0; flex-direction: row; }
 <aside>მადლობა მოსმენისთვის. სიამოვნებით გიპასუხებთ კითხვებზე. წყაროები: „მატიანე ქართლისა“, სუმბატ დავითის ძის „ცხოვრება და უწყება ბაგრატონიანთა“, საქართველოს ისტორიის სახელმძღვანელო.</aside>
 </section>
 
+<canvas id="curl" aria-hidden="true"></canvas>
 </div></div>
 <div id="tap" aria-hidden="true"></div>
 <div id="hud"><div id="bar"></div></div>
 <div id="count"></div>
 <div id="help"><kbd>→</kbd> შემდეგი · <kbd>←</kbd> წინა · <kbd>F</kbd> სრული ეკრანი · <kbd>N</kbd> ჩანაწერები</div>
 <div id="notes"></div>
+<script src="pages.js"></script>
 <script>
-// Slide engine. Keys: arrows / Space / PageUp / PageDown (clickers), Home, End, F fullscreen, N notes.
+// Slide engine v2. Keys: arrows / Space / PageUp / PageDown (clickers), Home, End, F full screen, N notes.
+// body[data-transition="curl"]: WebGL page curl between pre-rendered page images (window.PAGES).
+// body[data-transition="wipe"]: slanted bar wipe with magic move of [data-morph] elements.
 (() => {
+  const qs = new URLSearchParams(location.search);
   const stage = document.getElementById('stage');
   const slides = [...stage.querySelectorAll(':scope > .slide')];
-  const mode = document.body.dataset.transition || 'flip'; // 'flip' | 'morph'
-  const bar = document.getElementById('bar');
-  const count = document.getElementById('count');
-  const notes = document.getElementById('notes');
+  const mode = document.body.dataset.transition || 'wipe';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, busy = false;
+  let cur = 0, busy = false, scale = 1, queued = null;
 
-  // Scale the 1920x1080 stage to the window
+  // Snapshot mode: used at build time to print each page
+  if (qs.has('snap')) {
+    document.body.classList.add('snap');
+    const n = Math.max(0, Math.min(slides.length - 1, parseInt(qs.get('snap'), 10) || 0));
+    slides[n].classList.add('active');
+    stage.style.left = '0'; stage.style.top = '0'; stage.style.margin = '0';
+    return;
+  }
+
+  const bar = document.getElementById('bar'), count = document.getElementById('count'), notes = document.getElementById('notes');
+  const canvas = document.getElementById('curl');
+
   const fit = () => {
-    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-    stage.style.transform = `scale(${s})`;
+    scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${scale})`;
+    if (canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(1920 * scale * dpr); canvas.height = Math.round(1080 * scale * dpr);
+    }
   };
   addEventListener('resize', fit); fit();
-
-  slides.forEach((s, i) => { s.setAttribute('aria-roledescription', 'slide'); s.setAttribute('aria-label', `${i + 1} / ${slides.length}`); });
 
   const hud = () => {
     bar.style.width = `${((cur + 1) / slides.length) * 100}%`;
     count.textContent = `${cur + 1} / ${slides.length}`;
     const a = slides[cur].querySelector('aside');
-    notes.innerHTML = `<b>Notes · ${cur + 1}/${slides.length}</b>` + (a ? a.innerHTML : '—');
+    notes.innerHTML = `<b>${cur + 1} / ${slides.length}</b>` + (a ? a.innerHTML : '');
     history.replaceState(null, '', `#${cur + 1}`);
   };
+  const show = (i, landed) => {
+    slides.forEach((s, k) => { if (k !== i) s.classList.remove('active', 'landed'); });
+    slides[i].classList.toggle('landed', !!landed);
+    slides[i].classList.add('active');
+  };
 
-  const freeze = (s) => { const c = s.cloneNode(true); c.removeAttribute('id'); c.classList.remove('active'); c.classList.add('static', 'show'); c.setAttribute('aria-hidden', 'true'); return c; };
-  const half = (s, side, cls = '') => { const h = document.createElement('div'); h.className = `half ${side} ${cls}`; h.appendChild(freeze(s)); return h; };
-
-  function flip(from, to, dir) {
-    return new Promise((done) => {
-      const A = slides[from], B = slides[to];
-      const side = dir > 0 ? 'r' : 'l', other = dir > 0 ? 'l' : 'r';
-      B.classList.add('active');           // the new page underneath, playing its entrance
-      const cover = half(A, other, 'cover'); // old page's still half
-      const leaf = document.createElement('div'); leaf.className = `leaf ${side}`;
-      const front = document.createElement('div'); front.className = 'face front'; front.appendChild(freeze(A));
-      const back = document.createElement('div'); back.className = 'face back'; back.appendChild(freeze(B));
-      const fs = document.createElement('div'); fs.className = 'fx-shade'; front.appendChild(fs);
-      const bs = document.createElement('div'); bs.className = 'fx-shade'; back.appendChild(bs);
-      leaf.append(front, back);
-      const spine = document.createElement('div'); spine.className = 'spine';
-      const drop = document.createElement('div'); drop.className = `dropshade ${side}`;
-      A.classList.remove('active');
-      stage.append(cover, drop, leaf, spine);
-      const dur = 1150, ease = 'cubic-bezier(.55,.06,.25,1)';
-      const deg = dir > 0 ? -180 : 180;
-      leaf.animate([
-        { transform: 'rotateY(0deg) translateZ(0)' },
-        { transform: `rotateY(${deg / 2}deg) translateZ(40px) scaleY(1.015)`, offset: .5 },
-        { transform: `rotateY(${deg}deg) translateZ(0)` }], { duration: dur, easing: ease, fill: 'forwards' });
-      fs.animate([{ opacity: 0 }, { opacity: 1, offset: .5 }, { opacity: 1 }], { duration: dur, easing: ease, fill: 'forwards' });
-      bs.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: dur, easing: ease, fill: 'forwards' });
-      spine.animate([{ opacity: 0 }, { opacity: 1, offset: .4 }, { opacity: 0 }], { duration: dur, fill: 'forwards' });
-      drop.animate([{ opacity: 0 }, { opacity: .9, offset: .45 }, { opacity: 0 }], { duration: dur, easing: ease, fill: 'forwards' })
-        .finished.then(() => { cover.remove(); leaf.remove(); spine.remove(); drop.remove(); done(); });
-    });
+  /* ---------- WebGL page curl ---------- */
+  let gl = null, prog = null, uni = {}, texCache = new Map(), imgs = [];
+  function initGL() {
+    if (!canvas || !window.PAGES || window.PAGES.length !== slides.length) return false;
+    try { gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false, preserveDrawingBuffer: false }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    const vs = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
+    const fs = `precision highp float;
+varying vec2 vUv; uniform sampler2D uA; uniform sampler2D uB; uniform float uT; uniform float uDir;
+const float PI = 3.14159265; const float ASP = 1.7777778;
+vec4 tex(sampler2D s, vec2 q){ vec2 uv = vec2(q.x/ASP, q.y); if (uDir < 0.0) uv.x = 1.0 - uv.x; return texture2D(s, clamp(uv, 0.0, 1.0)); }
+bool inPage(vec2 q){ return q.x >= 0.5*ASP && q.x <= ASP && q.y >= 0.0 && q.y <= 1.0; }
+void main(){
+  vec2 uv = vUv; if (uDir < 0.0) uv.x = 1.0 - uv.x;
+  vec2 P = vec2(uv.x*ASP, uv.y);
+  float t = clamp(uT, 0.0, 1.0);
+  float e = t < 0.5 ? 4.0*t*t*t : 1.0 - pow(-2.0*t + 2.0, 3.0)/2.0;
+  float bump = sin(PI*t);
+  float R = 0.17*bump + 0.0004;
+  float phi = 0.32*bump;
+  vec2 n = vec2(cos(phi), -sin(phi));
+  vec2 F = vec2(mix(ASP + 0.38, 0.5*ASP, e), 0.5);
+  float d = dot(P - F, n);
+  vec3 col; bool done = false;
+  if (d < 0.0) {
+    float s = PI*R - d; vec2 Q = P + n*(s - d);
+    if (inPage(Q)) { col = tex(uB, vec2(ASP - Q.x, Q.y)).rgb * (0.94 + 0.06*smoothstep(0.0, 0.25, -d)); done = true; }
   }
-
-  async function morph(from, to) {
-    const A = slides[from], B = slides[to];
-    const swap = () => { A.classList.remove('active'); B.classList.add('active'); };
-    if (document.startViewTransition && !reduce) {
-      A.querySelectorAll('[data-morph]').forEach((el) => (el.style.viewTransitionName = el.dataset.morph));
-      const t = document.startViewTransition(() => {
-        A.querySelectorAll('[data-morph]').forEach((el) => (el.style.viewTransitionName = ''));
-        swap();
-        B.querySelectorAll('[data-morph]').forEach((el) => (el.style.viewTransitionName = el.dataset.morph));
-      });
-      try { await t.finished; } catch (e) { /* skipped */ }
-      B.querySelectorAll('[data-morph]').forEach((el) => (el.style.viewTransitionName = ''));
-    } else {
-      swap(); B.classList.add('xfade-in');
-      await new Promise((r) => setTimeout(r, 600)); B.classList.remove('xfade-in');
+  if (!done && d >= 0.0 && d <= R) {
+    float th = PI - asin(d/R); float s = R*th; vec2 Q = P + n*(s - d);
+    if (inPage(Q)) { col = tex(uB, vec2(ASP - Q.x, Q.y)).rgb * (0.60 + 0.40*(-cos(th))); done = true; }
+    else {
+      th = asin(d/R); s = R*th; Q = P + n*(s - d);
+      if (inPage(Q)) { col = tex(uA, Q).rgb * (0.50 + 0.50*cos(th)); col += vec3(0.10)*pow(sin(th), 6.0); done = true; }
     }
   }
+  if (!done && d < 0.0 && inPage(P)) { col = tex(uA, P).rgb * (1.0 - 0.28*bump*exp(d/0.07)); done = true; }
+  if (!done) {
+    if (P.x < 0.5*ASP) col = tex(uA, P).rgb;
+    else { float dist = max(d - R, 0.0); col = tex(uB, P).rgb * (1.0 - 0.6*bump*exp(-dist/0.045)); }
+  }
+  float sp = abs(P.x - 0.5*ASP);
+  col *= 1.0 - 0.22*bump*exp(-sp/0.018);
+  gl_FragColor = vec4(col, 1.0);
+}`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    } catch (e) { console.warn('curl disabled:', e); gl = null; return false; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['uA', 'uB', 'uT', 'uDir'].forEach((k) => (uni[k] = gl.getUniformLocation(prog, k)));
+    gl.uniform1i(uni.uA, 0); gl.uniform1i(uni.uB, 1);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    imgs = window.PAGES.map((src) => { const i = new Image(); i.src = src; return i; });
+    return true;
+  }
+  async function tex(i) {
+    if (texCache.has(i)) return texCache.get(i);
+    const img = imgs[i]; if (!img.complete) await img.decode().catch(() => {});
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    texCache.set(i, t); return t;
+  }
+  const draw = (t, dir) => {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform1f(uni.uT, t); gl.uniform1f(uni.uDir, dir);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+  async function curl(from, to, dir) {
+    const [ta, tb] = await Promise.all([tex(from), tex(to)]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ta);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tb);
+    draw(0, dir); canvas.classList.add('on');
+    await new Promise((r) => requestAnimationFrame(r));
+    slides[from].classList.remove('active', 'landed');
+    const dur = 1500, t0 = performance.now();
+    await new Promise((done) => {
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / dur);
+        draw(t, dir);
+        if (t < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+    show(to, true);
+    await new Promise((r) => requestAnimationFrame(r));
+    canvas.classList.remove('on');
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  }
 
+  /* ---------- Editorial wipe + magic move ---------- */
+  const ease = (t) => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2); // quart in-out
+  const sRect = (el) => { const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale }; };
+  const cloneAt = (el, r, layer) => {
+    const c = el.cloneNode(true); c.removeAttribute('id');
+    const cs = getComputedStyle(el);
+    ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontStretch', 'lineHeight', 'fontVariationSettings', 'letterSpacing', 'color', 'background', 'padding', 'textTransform', 'borderRadius', 'boxShadow', 'filter', 'textAlign', 'whiteSpace', 'objectFit', 'objectPosition'].forEach((p) => (c.style[p] = cs[p]));
+    Object.assign(c.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px', boxSizing: 'border-box', overflow: 'hidden' });
+    c.querySelectorAll('*').forEach((n) => (n.style.animation = 'none'));
+    layer.appendChild(c); return c;
+  };
+  async function wipe(from, to, dir) {
+    const A = slides[from], B = slides[to], dur = 1150, K = 150, W = 230;
+    const poly = (x) => (dir > 0
+      ? `polygon(${x}px 0, 2400px 0, 2400px 1080px, ${x - K}px 1080px)`
+      : `polygon(-480px 0, ${x}px 0, ${x - K}px 1080px, -480px 1080px)`);
+    const x0 = dir > 0 ? 1920 + K + W + 40 : -W - 40, x1 = dir > 0 ? -W - 40 : 1920 + K + W + 40;
+    B.style.clipPath = poly(x0); B.style.zIndex = 2; A.style.zIndex = 1;
+    B.classList.add('active');
+    // magic move pairs
+    const layer = document.createElement('div'); layer.className = 'morph-layer';
+    const pairs = [];
+    B.querySelectorAll('[data-morph]').forEach((eb) => {
+      const ea = A.querySelector(`[data-morph="${eb.dataset.morph}"]`);
+      if (!ea) return;
+      const ra = sRect(ea), rb = sRect(eb);
+      pairs.push({ ea, eb, ra, rb, ca: cloneAt(ea, ra, layer), cb: cloneAt(eb, rb, layer) });
+    });
+    stage.appendChild(layer);
+    pairs.forEach((p) => { p.ea.style.visibility = 'hidden'; p.eb.style.visibility = 'hidden'; });
+    const red = document.createElement('div'); red.className = 'wipe-bar'; red.style.background = 'var(--wipe, #E2231A)';
+    const ink = document.createElement('div'); ink.className = 'wipe-bar'; ink.style.background = 'var(--wipe2, #111)'; ink.style.width = '34px';
+    const ang = Math.atan(K / 1080) * 180 / Math.PI;
+    stage.append(red, ink);
+    const t0 = performance.now();
+    await new Promise((done) => {
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / dur), e = ease(t);
+        const x = x0 + (x1 - x0) * e;
+        B.style.clipPath = poly(x);
+        // bars ride the edge: red just ahead of the reveal, a thin ink line behind it
+        const mid = x - K / 2;
+        if (dir > 0) {
+          red.style.transform = `translateX(${mid - W}px) skewX(${ang}deg)`;
+          ink.style.transform = `translateX(${mid - W - 34 - 10 * Math.sin(Math.PI * t) * 3}px) skewX(${ang}deg)`;
+        } else {
+          red.style.transform = `translateX(${mid + K}px) skewX(${-ang}deg)`;
+          ink.style.transform = `translateX(${mid + K + W + 10 * Math.sin(Math.PI * t) * 3}px) skewX(${-ang}deg)`;
+        }
+        A.style.transform = `scale(${1 - 0.05 * e}) translateX(${-dir * 90 * e}px)`;
+        A.style.filter = `brightness(${1 - 0.45 * e})`;
+        pairs.forEach((p) => {
+          const { ra, rb } = p;
+          const g = { left: ra.x + (rb.x - ra.x) * e, top: ra.y + (rb.y - ra.y) * e, width: ra.w + (rb.w - ra.w) * e, height: ra.h + (rb.h - ra.h) * e };
+          for (const c of [p.ca, p.cb]) { c.style.left = g.left + 'px'; c.style.top = g.top + 'px'; c.style.width = g.width + 'px'; c.style.height = g.height + 'px'; }
+          p.ca.style.opacity = 1 - Math.min(1, Math.max(0, (t - 0.12) / 0.3));
+          p.cb.style.opacity = Math.min(1, Math.max(0, (t - 0.38) / 0.3));
+        });
+        if (t < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+    pairs.forEach((p) => { p.ea.style.visibility = ''; p.eb.style.visibility = ''; });
+    layer.remove(); red.remove(); ink.remove();
+    A.classList.remove('active'); A.style.transform = ''; A.style.filter = ''; A.style.zIndex = '';
+    B.style.clipPath = ''; B.style.zIndex = '';
+  }
+
+  async function fade(from, to) {
+    const B = slides[to];
+    B.style.opacity = 0; B.style.zIndex = 2; B.classList.add('active');
+    await B.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease' }).finished;
+    B.style.opacity = ''; B.style.zIndex = ''; slides[from].classList.remove('active', 'landed');
+  }
+
+  const curlOK = mode === 'curl' && initGL();
   async function go(n) {
     n = Math.max(0, Math.min(slides.length - 1, n));
-    if (n === cur || busy) return;
+    if (n === cur) return;
+    if (busy) { queued = n; return; }
     busy = true;
     const from = cur; cur = n; hud();
-    if (reduce) { slides[from].classList.remove('active'); slides[n].classList.add('active'); }
-    else if (mode === 'flip') await flip(from, n, n > from ? 1 : -1);
-    else await morph(from, n);
+    try {
+      if (reduce) show(n, mode === 'curl');
+      else if (curlOK) await curl(from, n, n > from ? 1 : -1);
+      else if (mode === 'wipe') await wipe(from, n, n > from ? 1 : -1);
+      else await fade(from, n);
+    } catch (e) { console.error(e); show(n, mode === 'curl'); }
+    // safety: exactly one visible slide, nothing left over
+    stage.querySelectorAll('.morph-layer, .wipe-bar').forEach((el) => el.remove());
+    if (canvas) canvas.classList.remove('on');
+    slides.forEach((s, k) => { if (k !== cur) { s.classList.remove('active', 'landed'); s.style.clipPath = ''; s.style.transform = ''; s.style.filter = ''; s.style.zIndex = ''; } });
     busy = false;
+    if (queued !== null) { const q = queued; queued = null; go(q); }
   }
 
   const next = () => go(cur + 1), prev = () => go(cur - 1);
@@ -651,16 +788,15 @@ section.split { padding: 0; flex-direction: row; }
   let sx = null;
   tap.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
   tap.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) (dx < 0 ? next : prev)(); sx = null; });
-
   const help = document.getElementById('help');
-  let helpT = setTimeout(() => help.classList.add('gone'), 6000);
+  const helpT = setTimeout(() => help.classList.add('gone'), 6000);
   function hideHelp() { clearTimeout(helpT); help.classList.add('gone'); }
   let idle; addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2500); });
 
-  const start = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-  cur = start; slides[cur].classList.add('active'); hud();
-  // warm up images of every slide so turns never wait on loading
-  slides.forEach((s) => s.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; i.decoding = 'sync'; }));
+  cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  show(cur, false); hud();
+  // expose for testing
+  window.__deck = { go, get cur() { return cur; }, get busy() { return busy; }, curl: curlOK };
 })();
 
 </script>
