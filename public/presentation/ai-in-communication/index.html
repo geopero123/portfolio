@@ -86,27 +86,33 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
 .hd em { font-style: normal; color: var(--red); }
 
 /* ---------- 1 cover ---------- */
-.s-cover { background: #0B0B0B; color: #fff; justify-content: center; }
-.cover-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: 28% 50%;
-  filter: grayscale(1) contrast(1.2) brightness(3.2); }
-.slide.active .cover-img.kb { animation: kbz 9s var(--ease-out) both; }
-.cover-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,11,.92) 0%, rgba(11,11,11,.55) 50%, rgba(11,11,11,.15) 100%); }
+.s-cover { background: #0B0B0B; color: #fff; justify-content: center; padding-bottom: 180px; }
+.cover-img { position: absolute; left: 760px; top: 0; width: 1160px; height: 994px; object-fit: cover; clip-path: polygon(150px 0, 100% 0, 100% 100%, 0 100%); }
+@keyframes imgIn { from { clip-path: polygon(1310px 0, 100% 0, 100% 100%, 1160px 100%); } }
+.slide.active .cover-img { animation: imgIn 1400ms var(--ease-io) 100ms both; }
 .s-cover > * { position: relative; }
-.s-cover > .cover-img, .s-cover > .cover-shade, .s-cover > .folio { position: absolute; }
+.s-cover > .cover-img, .s-cover > .folio { position: absolute; }
+.s-cover .kb-bar { background: var(--paper); color: var(--ink); }
 .cover-bars .big { font-size: 172px; }
 .cover-bars .b1 { --d: 150ms; }
 .cover-bars .b2 { --d: 330ms; margin-top: 14px; }
 .stretch { font-variation-settings: "wdth" 72; }
 .slide.active .kb-bar > .stretch { animation: lnUp 900ms var(--ease-out) both, squeeze 1900ms var(--ease-out) both; animation-delay: 590ms, 590ms; }
-.cover-tag { font-size: 46px; line-height: 1.2; font-weight: 500; font-variation-settings: "wdth" 92; margin-top: 46px; max-width: 1100px; }
-.cover-foot { position: absolute !important; left: 112px; right: 112px; bottom: 88px; display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-tag { font-size: 44px; line-height: 1.2; font-weight: 500; font-variation-settings: "wdth" 92; margin-top: 44px; max-width: 610px; }
+.cover-foot { position: absolute !important; left: 112px; right: 112px; bottom: 130px; display: flex; justify-content: space-between; align-items: flex-end; }
 .cover-foot p { margin: 0; }
 .cover-foot .up { font-size: 34px; font-variation-settings: "wdth" 100; }
+.s-cover .tagbar { background: var(--paper); color: var(--ink); }
+.ticker { position: absolute !important; left: 0; right: 0; bottom: 0; height: 86px; background: var(--paper); color: var(--ink); overflow: hidden; display: flex; align-items: center; }
+.ticker-in { display: flex; white-space: nowrap; animation: tick 28s linear infinite; }
+.ticker span { font-style: italic; font-weight: 800; font-variation-settings: "wdth" 75; text-transform: uppercase; font-size: 46px; line-height: 1; padding: 6px 0 0 0; }
+.ticker span::after { content: "/"; color: var(--red); padding: 0 34px; }
+@keyframes tick { to { transform: translateX(-50%); } }
 
 /* ---------- 2 what is it ---------- */
 .what-main { width: 1060px; height: 100%; display: flex; flex-direction: column; }
 .what-photo { position: absolute; right: 0; top: 0; width: 690px; height: 1080px; margin: 0; overflow: hidden; }
-.what-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; filter: grayscale(1) contrast(1.15); }
+.what-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
 .s-what .folio { color: #fff; mix-blend-mode: difference; }
 .body { font-size: 29px; line-height: 1.45; margin-top: 34px; color: #222; max-width: 1000px; }
 .kinds { list-style: none; padding: 0; margin-top: 34px; border-bottom: 2px solid var(--ink); }
@@ -118,24 +124,31 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
 
 /* ---------- 3 example ---------- */
 .ex-photo { position: absolute; left: 0; top: 0; width: 760px; height: 1080px; margin: 0; overflow: hidden; }
-.ex-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; filter: grayscale(1) contrast(1.15); }
+.ex-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
 .ex-photo figcaption { position: absolute; left: 40px; bottom: 40px; background: var(--ink); color: #fff; font-size: 20px; padding: 9px 13px 8px; letter-spacing: .02em; }
 .ex-main { position: absolute; left: 856px; right: 112px; top: 96px; bottom: 96px; display: flex; flex-direction: column; }
 .where { margin-top: 30px; font-size: 24px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
-.money { font-weight: 800; font-variation-settings: "wdth" 62; font-size: 196px; line-height: .9; color: var(--red); margin-top: 14px; font-feature-settings: "tnum"; letter-spacing: -.01em; }
+.story { list-style: none; padding: 0; margin-top: 26px; counter-reset: st; }
+.story li { counter-increment: st; position: relative; padding: 18px 0 16px 64px; border-top: 2px solid var(--ink); font-size: 30px; line-height: 1.36; }
+.story li::before { position: absolute; left: 0; top: 18px; content: counter(st, decimal-leading-zero); font-weight: 800; font-variation-settings: "wdth" 70; color: var(--red); }
+.punch { margin-top: auto; }
+.money { font-weight: 800; font-variation-settings: "wdth" 62; font-size: 190px; line-height: .86; color: var(--red); font-feature-settings: "tnum"; letter-spacing: -.01em; }
 .money b { font-weight: 800; }
-.money-sub { font-size: 34px; font-weight: 600; margin-top: 4px; }
-.story { list-style: none; padding: 0; margin-top: 34px; counter-reset: st; }
-.story li { counter-increment: st; position: relative; padding-left: 58px !important; border-top: 2px solid var(--ink); padding: 14px 0 12px; font-size: 26px; line-height: 1.38; }
-.story li::before { position: absolute; left: 0; top: 14px; content: counter(st, decimal-leading-zero); font-weight: 800; font-variation-settings: "wdth" 70; color: var(--red); }
-.ex-main .kb-bar { margin-top: auto; font-size: 60px; }
+.money-sub { font-size: 32px; font-weight: 600; margin-top: 18px; }
+.punch .kb-bar { margin-top: 22px; font-size: 56px; }
+.stamps { position: absolute; left: 0; top: 0; width: 760px; height: 1080px; z-index: 2; pointer-events: none; }
+.stamps span { position: absolute; background: var(--red); color: #fff; font-style: italic; font-weight: 800; font-variation-settings: "wdth" 72; text-transform: uppercase;
+  font-size: 58px; line-height: 1; padding: 10px 18px 6px 14px; transform: rotate(var(--r)); box-shadow: 0 10px 0 rgba(0,0,0,.25); opacity: 0; }
+.stamps .real { background: var(--paper); color: var(--ink); font-size: 46px; outline: 5px solid var(--ink); }
+@keyframes slam { 0% { opacity: 0; transform: rotate(var(--r)) scale(3.2); } 60% { opacity: 1; transform: rotate(var(--r)) scale(.92); } 100% { opacity: 1; transform: rotate(var(--r)) scale(1); } }
+.stamps.on span { animation: slam 380ms cubic-bezier(.3, 0, .2, 1) both; animation-delay: calc(var(--i) * 120ms + 150ms); }
 
 /* ---------- 4 solutions ---------- */
 .s-tips .hd { font-size: 150px; }
 .tips { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; flex: 1; }
 .tip { border-left: 2px solid var(--ink); padding: 0 44px; display: flex; flex-direction: column; }
 .tip:first-child { border-left: 0; padding-left: 0; }
-.tip .t-num { font-weight: 800; font-variation-settings: "wdth" 62; font-size: 250px; line-height: .8; color: var(--red); }
+.tip .t-num { margin: 0; font-weight: 800; font-variation-settings: "wdth" 62; font-size: 250px; line-height: .8; color: var(--red); }
 .tip h3 { font-weight: 800; font-variation-settings: "wdth" 72; text-transform: uppercase; font-size: 46px; line-height: .98; margin-top: 30px; }
 .tip p:not(.t-num) { font-size: 28px; line-height: 1.42; margin-top: 18px; color: #222; }
 
@@ -160,17 +173,30 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
 .s-m { font-size: 23px; color: var(--grey); margin-top: 12px; }
 .photos { margin-top: auto; font-size: 22px; color: var(--grey); }
 .end-panel { flex: none; width: 760px; box-sizing: border-box; position: relative; background: var(--red); color: #fff; padding: 96px; display: flex; flex-direction: column; justify-content: flex-end; }
-.end-panel .folio { right: 96px; }
-.ty { font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase; font-size: 250px; line-height: .84; }
+.ty { font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase; font-size: 205px; line-height: .86; }
 .qq { font-size: 46px; font-weight: 500; margin-top: 30px; }
+
+/* ---------- click-by-click steps ---------- */
+.step { opacity: 0; transform: translateY(46px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); }
+.step.on { opacity: 1; transform: none; }
+.step.plain { transform: none; transition: opacity 200ms linear; }
+.s-tips[data-at="2"] .tip.on:not(.now) { opacity: .32; }
+.slide.active .step:not(.on) .kb-bar, .slide.active .step:not(.on) .kb-bar > span { animation: none; }
+.slide.active .step.on .kb-bar { animation: barIn 850ms var(--ease-io) both; animation-delay: var(--d, 100ms); }
+.slide.active .step.on .kb-bar > span { animation: lnUp 900ms var(--ease-out) both; animation-delay: calc(var(--d, 100ms) + 260ms); }
+.motto .m1 { --d: 60ms; } .motto .m2 { --d: 220ms; }
+.punch .kb-bar { --d: 500ms; }
+.s-end > .folio { right: 96px; }
+/* print grain */
+.slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 </style>
 </head>
 <body data-transition="wipe" style="--hud:#E1251B">
 <div id="viewport"><div id="stage">
 <section class="slide s-cover" id="cover">
-  <img class="cover-img kb" src="assets/dark-phone.jpg" alt="A person in a dark room lit only by a phone screen">
-  <div class="cover-shade"></div>
+  <img class="cover-img" src="assets/cover-ht.jpg" alt="Red halftone print of faces on a group video call">
   <p class="folio light" data-morph="folio">01 / 06</p>
   <div class="cover-bars">
     <p class="kb-bar big b1"><span>AI in</span></p>
@@ -181,6 +207,7 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
     <p class="up" style="--d:1100ms"><b>Giorgi Giorgashvili</b></p>
     <p class="tagbar small" data-morph="tag"><span>Media Lab · Digital communication</span></p>
   </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span></div></div>
   <aside>Hello everyone! My name is Giorgi Giorgashvili, and my topic is AI in communication. Today you can get a call from your mum, or join a video call with your boss — and it might not be them at all. Let me explain how that is possible, show you a real case, and give you three tips to stay safe.</aside>
 </section>
 
@@ -197,26 +224,37 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
     </ol>
     <p class="why up" style="--d:1050ms"><i>Why it matters</i>We use AI every day, often without noticing. It can help us — or trick us, because fakes now look and sound real.</p>
   </div>
-  <figure class="what-photo" data-morph="photo"><img src="assets/laptop-conf.jpg" alt="A laptop on a desk showing a video call with several people"></figure>
+  <figure class="what-photo" data-morph="photo"><img src="assets/laptop-conf-ht.jpg" alt="A laptop on a desk showing a video call with several people, printed as halftone dots"></figure>
   <aside>So, what is it? AI in communication means using artificial intelligence to create or change messages. Chatbots can answer and write like a real person. Voice cloning can copy someone's voice from a short clip. And a deepfake video can put a real person's face on someone else. Why is this important? Because we use AI every day, often without noticing. It can help us — but it can also trick us, because the fakes now look and sound real.</aside>
 </section>
 
 <section class="slide s-ex" id="example">
-  <figure class="ex-photo" data-morph="photo"><img src="assets/macbook-call.jpg" alt="A laptop showing a group video call, next to a coffee mug"><figcaption>Illustration — not the real call</figcaption></figure>
+  <figure class="ex-photo" data-morph="photo"><img src="assets/macbook-call-ht.jpg" alt="A laptop showing a group video call, printed as halftone dots"><figcaption>Illustration — not the real call</figcaption></figure>
+  <div class="stamps step plain" data-step="2" aria-hidden="true">
+    <span style="left:286px;top:150px;--r:-9deg;--i:0">Fake</span>
+    <span style="left:520px;top:205px;--r:6deg;--i:1">Fake</span>
+    <span style="left:330px;top:300px;--r:4deg;--i:2">Fake</span>
+    <span style="left:560px;top:365px;--r:-7deg;--i:3">Fake</span>
+    <span style="left:280px;top:440px;--r:-4deg;--i:4">Fake</span>
+    <span style="left:500px;top:520px;--r:8deg;--i:5">Fake</span>
+    <span class="real" style="left:120px;top:640px;--r:-3deg;--i:8">Real: only the victim</span>
+  </div>
   <p class="folio" data-morph="folio">03 / 06</p>
   <div class="ex-main">
     <p class="tagbar" data-morph="tag"><span>Real-life example</span></p>
     <p class="where up" style="--d:380ms">Arup · Hong Kong · January 2024</p>
-    <p class="money"><span class="ln"><span style="--d:420ms">$<b data-count="25600000">25,600,000</b></span></span></p>
-    <p class="money-sub up" style="--d:560ms">sent to scammers after one video call.</p>
     <ol class="story">
-      <li class="up" style="--d:700ms"><b>An email from the “boss”</b> asks a finance worker to make a secret payment.</li>
-      <li class="up" style="--d:790ms"><b>A video call</b> with the boss and colleagues. They look and sound real.</li>
-      <li class="up" style="--d:880ms"><b>15 transfers later</b> he checks with head office. Everyone else on the call was a deepfake.</li>
+      <li class="up" style="--d:480ms"><b>An email from the “boss”</b> asks a finance worker to make a secret payment.</li>
+      <li class="step" data-step="1"><b>A video call</b> with the boss and colleagues. They look and sound real.</li>
+      <li class="step" data-step="2"><b>15 transfers later</b> he checks with head office. Everyone else on the call was a deepfake.</li>
     </ol>
-    <p class="kb-bar ink up" style="--d:1050ms"><span>Seeing is no longer believing.</span></p>
+    <div class="punch step" data-step="3">
+      <p class="money">$<b data-count="25600000">25,600,000</b></p>
+      <p class="money-sub">sent to scammers after one video call.</p>
+      <p class="kb-bar ink"><span>Seeing is no longer believing.</span></p>
+    </div>
   </div>
-  <aside>Here is a real example. In January 2024, a finance worker at Arup, a big British engineering company, got an email from the company's chief financial officer about a secret payment. He was suspicious, so he joined a video call. On the call he saw the boss and other colleagues — they looked and sounded real. So he made 15 transfers: about 25 million US dollars. Later he checked with head office, and found out the truth: everyone on that call, except him, was a deepfake. Why does it matter? If even a live video call can be fake, "seeing is believing" is not true anymore.</aside>
+  <aside>Here is a real example. In January 2024, a finance worker at Arup, a big British engineering company, got an email from the company's chief financial officer about a secret payment. [click] He was suspicious, so he joined a video call. On the call he saw the boss and other colleagues — they looked and sounded real. [click] So he made 15 transfers. Later he checked with head office, and found out the truth: everyone on that call, except him, was a deepfake. [click] The company lost about 25 million US dollars. Why does it matter? If even a live video call can be fake, "seeing is believing" is not true anymore.</aside>
 </section>
 
 <section class="slide s-tips" id="solutions">
@@ -224,11 +262,11 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
   <p class="tagbar" data-morph="tag"><span>Solutions</span></p>
   <h2 class="hd"><span class="ln"><span style="--d:350ms">3 ways to stay safe.</span></span></h2>
   <div class="tips">
-    <div class="tip"><p class="t-num"><span class="ln"><span style="--d:480ms">1</span></span></p><h3 class="up" style="--d:600ms">Check on another channel</h3><p class="up" style="--d:680ms">Got a strange or urgent request? Call the person back on a number you already know — not the one in the message.</p></div>
-    <div class="tip"><p class="t-num"><span class="ln"><span style="--d:580ms">2</span></span></p><h3 class="up" style="--d:700ms">Agree on a code word</h3><p class="up" style="--d:780ms">Choose a secret word or phrase with your family. A clone can copy a voice, but not a secret. The FBI recommends this.</p></div>
-    <div class="tip"><p class="t-num"><span class="ln"><span style="--d:680ms">3</span></span></p><h3 class="up" style="--d:800ms">Pause before you act or share</h3><p class="up" style="--d:880ms">Hurry and secrecy are red flags. Before you send money or forward a shocking video, check trusted sources.</p></div>
+    <div class="tip step" data-step="1"><p class="t-num">1</p><h3>Check on another channel</h3><p>Got a strange or urgent request? Call the person back on a number you already know — not the one in the message.</p></div>
+    <div class="tip step" data-step="2"><p class="t-num">2</p><h3>Agree on a code word</h3><p>Choose a secret word or phrase with your family. A clone can copy a voice, but not a secret. The FBI recommends this.</p></div>
+    <div class="tip step" data-step="3"><p class="t-num">3</p><h3>Pause before you act or share</h3><p>Hurry and secrecy are red flags. Before you send money or forward a shocking video, check trusted sources.</p></div>
   </div>
-  <aside>So how can we protect ourselves? Here are three practical tips. One: check on another channel. If you get a strange or urgent request, call the person back on a number you already know. Two: agree on a code word with your family — a secret word that only you know. A clone can copy a voice, but it can't copy a secret. Even the FBI recommends this. Three: pause before you act or share. Scammers want you to hurry and keep secrets, so that is a red flag. Before you send money or forward a shocking video, check trusted sources.</aside>
+  <aside>So how can we protect ourselves? Here are three practical tips. [click] One: check on another channel. If you get a strange or urgent request, call the person back on a number you already know. [click] Two: agree on a code word with your family — a secret word that only you know. A clone can copy a voice, but it can't copy a secret. Even the FBI recommends this. [click] Three: pause before you act or share. Scammers want you to hurry and keep secrets, so that is a red flag. Before you send money or forward a shocking video, check trusted sources.</aside>
 </section>
 
 <section class="slide s-refl" id="reflection">
@@ -238,11 +276,11 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
     <div class="q"><p class="q-k up" style="--d:380ms">What did I learn?</p><p class="q-a up" style="--d:480ms">AI can copy a face or a voice from a few short clips found online. A call, a voice message or a video is not proof anymore.</p></div>
     <div class="q"><p class="q-k up" style="--d:560ms">Why does it matter for students?</p><p class="q-a up" style="--d:660ms">We share videos and voice messages every day and use AI for school and chats. That makes us easy targets — and we must use AI honestly ourselves.</p></div>
   </div>
-  <div class="motto">
+  <div class="motto step plain" data-step="1">
     <p class="kb-bar huge m1"><span>Check before</span></p>
-    <p class="kb-bar huge m2"><span>you trust.</span></p>
+    <p class="kb-bar huge m2" data-morph="red"><span>you trust.</span></p>
   </div>
-  <aside>Finally, my reflection. While preparing this presentation, I learned that AI can copy a face or a voice from just a few short clips found online. So a call, a voice message or a video is not proof anymore — I have to check before I trust. Why is this important for students today? Because we share videos and voice messages every day, and we use AI for school and chats. That makes us easy targets — and it means we must use AI honestly ourselves.</aside>
+  <aside>Finally, my reflection. While preparing this presentation, I learned that AI can copy a face or a voice from just a few short clips found online. So a call, a voice message or a video is not proof anymore. Why is this important for students today? Because we share videos and voice messages every day, and we use AI for school and chats. That makes us easy targets — and it means we must use AI honestly ourselves. [click] So my rule is: check before you trust.</aside>
 </section>
 
 <section class="slide s-end" id="sources">
@@ -252,13 +290,13 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
       <li class="up" style="--d:380ms"><p class="s-k">CNN Business · 17 May 2024</p><p class="s-t">“British engineering giant Arup revealed as $25 million deepfake scam victim”</p><p class="s-m">Kathleen Magramo · cnn.com</p></li>
       <li class="up" style="--d:500ms"><p class="s-k">FBI Internet Crime Complaint Center · 3 Dec 2024</p><p class="s-t">“Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud”</p><p class="s-m">PSA I-120324-PSA · ic3.gov/PSA/2024/PSA241203</p></li>
     </ol>
-    <p class="photos up" style="--d:620ms">Photos: Unsplash — Zeyad Taha, Rodrigo Rodrigues, Chris Montgomery</p>
+    <p class="photos up" style="--d:620ms">Photos: Unsplash — Rodrigo Rodrigues, Chris Montgomery</p>
   </div>
-  <div class="end-panel">
-    <p class="folio light" data-morph="folio">06 / 06</p>
+  <div class="end-panel" data-morph="red">
     <p class="ty"><span class="ln"><span style="--d:450ms">Thank</span></span><span class="ln"><span style="--d:540ms">you.</span></span></p>
     <p class="qq up" style="--d:760ms">Any questions?</p>
   </div>
+  <p class="folio light" data-morph="folio">06 / 06</p>
   <aside>My two sources were CNN Business, which reported the Arup case, and the FBI's warning about criminals using generative AI. Thank you for listening! Do you have any questions?</aside>
 </section>
 
@@ -316,6 +354,12 @@ body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #
     const a = slides[cur].querySelector('aside');
     notes.innerHTML = `<b>${cur + 1} / ${slides.length}</b>` + (a ? a.innerHTML : '');
     history.replaceState(null, '', `#${cur + 1}`);
+  };
+  const maxStep = (i) => Math.max(0, ...[...slides[i].querySelectorAll('.step')].map((e) => +e.dataset.step || 1));
+  const steps = slides.map(() => 0);
+  const applyStep = (i) => {
+    slides[i].dataset.at = steps[i];
+    slides[i].querySelectorAll('.step').forEach((e) => { const k = +e.dataset.step || 1; e.classList.toggle('on', k <= steps[i]); e.classList.toggle('now', k === steps[i]); });
   };
   const show = (i, landed) => {
     slides.forEach((s, k) => { if (k !== i) s.classList.remove('active', 'landed'); });
@@ -465,8 +509,8 @@ void main(){
           const { ra, rb } = p;
           const g = { left: ra.x + (rb.x - ra.x) * e, top: ra.y + (rb.y - ra.y) * e, width: ra.w + (rb.w - ra.w) * e, height: ra.h + (rb.h - ra.h) * e };
           for (const c of [p.ca, p.cb]) { c.style.left = g.left + 'px'; c.style.top = g.top + 'px'; c.style.width = g.width + 'px'; c.style.height = g.height + 'px'; }
-          p.ca.style.opacity = 1 - Math.min(1, Math.max(0, (t - 0.12) / 0.3));
-          p.cb.style.opacity = Math.min(1, Math.max(0, (t - 0.38) / 0.3));
+          p.ca.style.opacity = 1 - Math.min(1, Math.max(0, (t - 0.46) / 0.14));
+          p.cb.style.opacity = Math.min(1, Math.max(0, (t - 0.2) / 0.26));
         });
     });
     pairs.forEach((p) => { p.ea.style.visibility = ''; p.eb.style.visibility = ''; });
@@ -488,7 +532,7 @@ void main(){
     if (n === cur) return;
     if (busy) { queued = n; return; }
     busy = true;
-    const from = cur; cur = n; hud();
+    const from = cur; cur = n; steps[n] = n > from ? 0 : maxStep(n); applyStep(n); hud();
     try {
       if (reduce) show(n, mode === 'curl');
       else if (curlOK) await curl(from, n, n > from ? 1 : -1);
@@ -503,7 +547,8 @@ void main(){
     if (queued !== null) { const q = queued; queued = null; go(q); }
   }
 
-  const next = () => go(cur + 1), prev = () => go(cur - 1);
+  const next = () => { if (!busy && steps[cur] < maxStep(cur)) { steps[cur]++; applyStep(cur); } else go(cur + 1); };
+  const prev = () => { if (!busy && steps[cur] > 0) { steps[cur]--; applyStep(cur); } else go(cur - 1); };
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
@@ -526,9 +571,9 @@ void main(){
   let idle; addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2500); });
 
   cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-  show(cur, false); hud();
+  applyStep(cur); show(cur, false); hud();
   // expose for testing
-  window.__deck = { go, get cur() { return cur; }, get busy() { return busy; }, curl: curlOK };
+  window.__deck = { go, next, prev, get step() { return steps[cur]; }, get cur() { return cur; }, get busy() { return busy; }, curl: curlOK };
 })();
 
 
@@ -540,11 +585,10 @@ void main(){
       el.textContent = fmt(Math.round(to * e)); if (t < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step); };
   if (new URLSearchParams(location.search).has('snap')) return;
-  document.querySelectorAll('.slide').forEach((s) => {
-    let was = s.classList.contains('active');
-    if (was) s.querySelectorAll('[data-count]').forEach(run);
-    new MutationObserver(() => { const now = s.classList.contains('active'); if (now && !was) s.querySelectorAll('[data-count]').forEach(run); was = now; })
-      .observe(s, { attributes: true, attributeFilter: ['class'] });
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const host = el.closest('.step') || el.closest('.slide'); const cls = host.classList.contains('step') ? 'on' : 'active';
+    let was = host.classList.contains(cls); if (was) run(el);
+    new MutationObserver(() => { const now = host.classList.contains(cls); if (now && !was) run(el); was = now; }).observe(host, { attributes: true, attributeFilter: ['class'] });
   });
 })();
 

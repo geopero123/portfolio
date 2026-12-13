@@ -7,10 +7,6 @@
 <title>ბაგრატ III — გაერთიანებული საქართველოს პირველი მეფე</title>
 <link rel="icon" href="assets/fresco.jpg">
 <style>
-@font-face{font-family:'Noto Sans Georgian';src:url('fonts/NotoSansGeorgian.ttf') format('truetype');font-weight:400;font-display:block}
-@font-face{font-family:'Noto Sans Georgian SemiBold';src:url('fonts/NotoSansGeorgian-SemiBold.ttf') format('truetype');font-weight:400;font-display:block}
-@font-face{font-family:'Noto Serif Georgian XBd';src:url('fonts/NotoSerifGeorgian-XBd.ttf') format('truetype');font-weight:400;font-display:block}
-@font-face{font-family:'Noto Serif Georgian SmBd';src:url('fonts/NotoSerifGeorgian-SmBd.ttf') format('truetype');font-weight:400;font-display:block}
 /* Slide engine v2: 1920x1080 stage, WebGL page curl (book) and wipe + magic move (editorial) */
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 body { -webkit-font-smoothing: antialiased; }
@@ -53,476 +49,187 @@ body.show-notes #notes { display: block; }
 body.snap #hud, body.snap #count, body.snap #help, body.snap #notes, body.snap #tap { display: none !important; }
 @media print { #hud, #count, #help, #notes { display: none; } }
 
-:root {
-  --ink: #16110C;
-  --ink2: #241C15;
-  --paper: #F5EEE2;
-  --paper2: #EBE1CF;
-  --card: #FBF7F0;
-  --gold: #D9AB4E;
-  --gold-dk: #85570F;
-  --gold-lt: #F0D9A0;
-  --red: #8E2A2A;
-  --muted: #5B4F42;
-  --muted-lt: #D8CCB6;
-  --line: #CDBFA6;
-}
+@font-face { font-family: "GSerif"; src: url("fonts/noto-serif-georgian-georgian-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: block; unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
+@font-face { font-family: "GSerif"; src: url("fonts/noto-serif-georgian-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: block; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2122; }
+@font-face { font-family: "GSans"; src: url("fonts/noto-sans-georgian-georgian-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: block; unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
+@font-face { font-family: "GSans"; src: url("fonts/noto-sans-georgian-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: block; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2122; }
 
-/* Fonts: each file is one weight, so every rule keeps font-weight 400 */
-section {
-  padding: 128px;
-  background: linear-gradient(180deg, #F8F2E8 0%, #EEE4D2 100%);
-  color: var(--ink);
-  font-family: 'Noto Sans Georgian', Arial, sans-serif;
-  font-weight: 400;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-section.alt { background: linear-gradient(180deg, #EFE6D5 0%, #E3D6BF 100%); }
-section.dark { background: linear-gradient(180deg, #1D1610 0%, #120D09 100%); color: var(--paper); }
-section.center { justify-content: center; }
-section.bottom { justify-content: flex-end; }
+:root { --ink: #0F1011; --bone: #EBE5D8; --verd: #3DB39C; --verd-dk: #0C6052; --verd-bg: #0B4A40; --line: rgba(15,16,17,.85); }
+.slide { flex-direction: row; background: var(--ink); color: var(--ink); font-family: "GSans", sans-serif; font-weight: 400; font-stretch: 100%; }
+/* the gutter of the book */
+.slide::after { content: ""; position: absolute; left: 860px; top: 0; width: 200px; height: 1080px; pointer-events: none; z-index: 8;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.10) 38%, rgba(0,0,0,.30) 49.4%, rgba(0,0,0,.42) 50%, rgba(0,0,0,.26) 50.6%, rgba(0,0,0,.08) 62%, transparent); }
 
-/* Split: photo on one side, text on the other */
-section.split { padding: 0; flex-direction: row; }
-.split-img { width: 820px; height: 1080px; object-fit: cover; flex: none; }
-.split-body { flex: 1; padding: 128px 128px 128px 96px; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
+.pg { position: relative; width: 960px; height: 1080px; flex: none; box-sizing: border-box; padding: 96px 92px 120px; display: flex; flex-direction: column; overflow: hidden; }
+.pg.mid { justify-content: center; } .pg.end { justify-content: flex-end; }
+.pg.ink { background: var(--ink); color: var(--bone); }
+.pg.bone { background: var(--bone); }
+.pg.verd { background: var(--verd-bg); color: var(--bone); }
+.pg.bone::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .26 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.pg > * { position: relative; }
+.pg.photo { padding: 0; background: #000; }
+.pg.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pg.col { flex-direction: column; }
+.wide { position: relative; width: 1920px; height: 1080px; box-sizing: border-box; padding: 96px 92px 120px; display: flex; flex-direction: column; }
+.wide.bone { background: var(--bone); } .wide.clear { color: var(--bone); } .wide.end { justify-content: flex-end; }
+.fullimg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,11,.96) 0%, rgba(10,10,11,.86) 40%, rgba(10,10,11,.35) 75%, rgba(10,10,11,.15) 100%); }
+.shade.up { background: linear-gradient(0deg, rgba(10,10,11,.97) 0%, rgba(10,10,11,.72) 45%, rgba(10,10,11,.25) 100%); }
 
-/* Full-bleed photo backdrops */
-.bg-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
-.shade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(90deg, rgba(18,13,9,0.97) 0%, rgba(18,13,9,0.88) 45%, rgba(18,13,9,0.55) 100%); }
-.shade-up { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(0deg, rgba(18,13,9,0.97) 0%, rgba(18,13,9,0.7) 50%, rgba(18,13,9,0.35) 100%); }
+/* type */
+.eye { font-weight: 650; font-size: 22px; line-height: 1.3; letter-spacing: .16em; color: var(--verd-dk); margin-bottom: 22px; }
+.ink .eye, .verd .eye, .clear .eye, .tile .eye, .over .eye { color: var(--verd); }
+.h { font-family: "GSerif", serif; font-weight: 800; font-stretch: 75%; font-size: 88px; line-height: 1.02; letter-spacing: -.005em; }
+.h.sm { font-size: 60px; }
+.h3 { font-family: "GSerif", serif; font-weight: 700; font-stretch: 85%; font-size: 38px; line-height: 1.15; }
+.h3.big { font-size: 50px; }
+.t { font-size: 26px; line-height: 1.45; margin-top: 8px; opacity: .86; }
+.mega { font-family: "GSerif", serif; font-weight: 900; font-stretch: 66%; font-size: 200px; line-height: .9; letter-spacing: -.01em; color: var(--bone); }
+.mega span { color: var(--verd); }
+.mega.sm { font-size: 168px; line-height: .96; }
+.sub { font-family: "GSerif", serif; font-weight: 600; font-stretch: 88%; font-size: 40px; line-height: 1.25; margin-top: 36px; color: var(--bone); }
+.meta { font-size: 26px; letter-spacing: .12em; margin-top: 22px; color: var(--verd); font-weight: 600; }
+.ghost { position: absolute !important; left: 70px; bottom: -70px; font-family: "GSerif", serif; font-weight: 900; font-stretch: 62.5%; font-size: 760px; line-height: .8; color: rgba(235,229,216,.10); }
+.ghost.sm { font-size: 620px; bottom: -20px; }
+.fol { position: absolute; bottom: 52px; margin: 0; z-index: 9; font-weight: 650; font-size: 20px; letter-spacing: .16em; color: rgba(15,16,17,.62); }
+.fol.l { left: 92px; } .fol.r { right: 92px; font-family: "GSerif", serif; font-size: 26px; letter-spacing: .04em; }
+.fol.d { color: rgba(235,229,216,.6); }
 
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-@keyframes fadein { from { opacity: 0; } }
-@keyframes kb { from { transform: scale(1.08); } }
-.rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
-.fade { animation: fadein 900ms ease-out both; }
-.kb { animation: kb 7000ms cubic-bezier(.2,.6,.2,1) both; }
+/* plates (framed images) */
+.plate { margin: 0; }
+.plate img { width: 100%; height: auto; border: 12px solid #F6F2E8; box-sizing: border-box; box-shadow: 0 30px 60px rgba(0,0,0,.38); }
+.plate figcaption { font-size: 24px; line-height: 1.4; margin-top: 18px; opacity: .8; }
+.plate.onphoto { position: absolute; }
+.plate.onphoto figcaption { display: inline-block; background: var(--ink); color: var(--bone); opacity: 1; padding: 8px 12px; margin-top: 12px; }
+.label { position: absolute !important; left: 56px; bottom: 56px; right: 120px; width: fit-content; background: var(--ink); color: var(--bone); font-size: 24px; line-height: 1.4; padding: 12px 16px; margin: 0; }
 
-/* Type: Serif XBd for display, Serif SmBd for headings, Sans SemiBold for labels, Sans for text */
-.eyebrow { font-family: 'Noto Sans Georgian SemiBold', Arial, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 2px; color: var(--gold-dk); margin: 0 0 20px; }
-.dark .eyebrow { color: var(--gold); }
+/* 2 facts */
+.frow { display: grid; grid-template-columns: 300px 1fr; align-items: baseline; border-top: 2px solid rgba(235,229,216,.35); padding: 22px 0 20px; }
+.frow:last-child { border-bottom: 2px solid rgba(235,229,216,.35); }
+.fk { font-weight: 650; font-size: 20px; letter-spacing: .14em; color: var(--verd); }
+.fv { font-family: "GSerif", serif; font-weight: 600; font-stretch: 88%; font-size: 34px; line-height: 1.2; }
+/* 3 heirs */
+.hrow { display: grid; grid-template-columns: 270px 1fr; gap: 36px; align-items: center; border-top: 2px solid var(--line); padding: 30px 0; }
+.hrow:last-child { border-bottom: 2px solid var(--line); }
+.hrow img { width: 270px; height: 210px; background: var(--ink); }
+.hrow .eye { margin-bottom: 8px; font-size: 20px; }
+.hrow .t { font-size: 25px; }
+/* 4 map */
+.plist { margin-top: auto; }
+.prow { border-top: 2px solid var(--line); padding: 16px 0 14px; display: grid; grid-template-columns: 330px 1fr; align-items: baseline; gap: 20px; }
+.prow .h3 { font-size: 32px; } .prow .t { margin: 0; font-size: 25px; }
+.mapimg { width: 820px; height: auto; border: 12px solid #F6F2E8; box-sizing: border-box; box-shadow: 0 30px 60px rgba(0,0,0,.5); align-self: center; }
+/* 5 architects */
+.alist { margin-top: auto; }
+.arow { border-top: 2px solid rgba(235,229,216,.35); padding: 30px 0 34px; }
+.arow .eye { margin-bottom: 10px; }
+.arow .t { font-size: 27px; }
+/* 6 timeline */
+.tline { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: auto; border-top: 4px solid var(--ink); }
+.tcol { padding: 34px 28px 36px 0; position: relative; min-height: 420px; box-sizing: border-box; }
+.tcol::before { content: ""; position: absolute; left: 0; top: -14px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); }
+.tcol .ty { font-family: "GSerif", serif; font-weight: 900; font-stretch: 66%; font-size: 124px; line-height: .9; margin-bottom: 22px; }
+.tcol .t { font-size: 25px; margin: 0; opacity: 1; }
+.tcol.key { background: var(--verd-bg); color: var(--bone); padding-left: 28px; margin-left: -28px; }
+.tcol.key::before { background: var(--verd); left: 28px; }
+.tcol.key .ty { color: var(--verd); }
+/* 7 unify */
+.year { font-family: "GSerif", serif; font-weight: 900; font-stretch: 64%; font-size: 520px; line-height: .8; color: var(--bone); margin: 0 0 30px -14px; letter-spacing: -.02em; }
+.quote { font-family: "GSerif", serif; font-weight: 700; font-stretch: 85%; font-size: 70px; line-height: 1.1; color: var(--verd); }
+.lead { font-size: 30px; line-height: 1.5; margin-top: 24px; max-width: 980px; }
+/* 8 power */
+.wlist { margin-top: auto; }
+.wrow { display: grid; grid-template-columns: 170px 1fr; gap: 20px; border-top: 2px solid var(--line); padding: 16px 0 14px; }
+.wy { font-family: "GSerif", serif; font-weight: 800; font-stretch: 75%; font-size: 30px; color: var(--verd-dk); padding-top: 3px; }
+.wrow .h3 { font-size: 32px; } .wrow .t { font-size: 24px; margin-top: 4px; }
+/* 9 culture */
+.tile { position: relative; flex: 1; overflow: hidden; color: var(--bone); }
+.tile.tall { position: absolute; inset: 0; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tshade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,11,.94) 0%, rgba(10,10,11,.6) 42%, rgba(10,10,11,.05) 75%); }
+.tile.tall .tshade { background: linear-gradient(0deg, rgba(10,10,11,.94) 0%, rgba(10,10,11,.5) 30%, rgba(10,10,11,.1) 52%, rgba(10,10,11,.55) 78%, rgba(10,10,11,.9) 100%); }
+.tx { position: absolute; left: 64px; right: 64px; bottom: 52px; }
+.tile.tall .tx { left: 92px; right: 92px; bottom: 84px; }
+.tx .eye { margin-bottom: 8px; }
+.tx .t { opacity: .92; }
+.over { position: absolute !important; left: 92px; right: 92px; top: 96px; color: var(--bone); }
+.pg.col .tile + .tile { border-top: 6px solid var(--ink); }
+/* 10 legacy */
+.llist { margin-top: auto; }
+.lrow { display: grid; grid-template-columns: 130px 1fr; align-items: center; border-top: 2px solid rgba(235,229,216,.35); padding: 24px 0; }
+.lrow .ln { font-family: "GSerif", serif; font-weight: 900; font-stretch: 66%; font-size: 86px; line-height: 1; color: var(--verd); }
+.lrow .lt { font-size: 28px; line-height: 1.42; }
+/* 11 biblio, 12 credits */
+.brow { display: grid; grid-template-columns: 52px 1fr; border-top: 2px solid var(--line); padding: 13px 0 12px; }
+.brow:last-child, .crow:last-child { border-bottom: 2px solid var(--line); }
+.bn { font-family: "GSerif", serif; font-weight: 800; font-size: 26px; color: var(--verd-dk); }
+.bt { font-size: 24px; line-height: 1.38; }
+.crow { font-size: 24px; line-height: 1.35; border-top: 2px solid var(--line); padding: 12px 0 11px; margin: 0; }
 
-.display { font-family: 'Noto Serif Georgian XBd', Georgia, serif; font-weight: 400; font-size: 128px; line-height: 1.1; margin: 0; color: var(--paper); }
-.title { font-family: 'Noto Serif Georgian SmBd', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.15; margin: 0; color: var(--ink); }
-.dark .title { color: var(--paper); }
-.rule { width: 120px; height: 6px; background: var(--gold); margin: 28px 0 0; flex: none; }
-
-.lead { font-size: 30px; line-height: 1.5; color: var(--muted); margin: 24px 0 0; max-width: 1400px; }
-.dark .lead { color: var(--muted-lt); }
-
-.sub { font-family: 'Noto Serif Georgian SmBd', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.3; color: var(--gold); margin: 24px 0 0; }
-.meta { font-size: 24px; color: var(--muted-lt); letter-spacing: 1px; margin: 40px 0 0; }
-.cap { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 14px 0 0; }
-.dark .cap { color: var(--muted-lt); }
-.cap-pin { position: absolute; font-size: 24px; color: var(--paper); background: rgba(18,13,9,0.78); padding: 10px 18px; border-radius: 6px; margin: 0; }
-
-/* Medallion portrait */
-.medal { position: absolute; border-radius: 256px; object-fit: cover; border: 8px solid var(--gold); box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
-.medal-cap { position: absolute; font-family: 'Noto Sans Georgian SemiBold', Arial, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 1px; color: var(--gold); text-align: center; margin: 0; }
-
-/* Cards */
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
-.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 44px; }
-.card { background: var(--card); border-top: 6px solid var(--gold); padding: 36px 36px 40px; box-sizing: border-box; display: flex; flex-direction: column; }
-.dark .card { background: #2A2119; }
-.pcard { background: var(--card); box-sizing: border-box; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; border-bottom: 6px solid var(--gold); box-shadow: 0 18px 44px rgba(40,25,10,0.20); }
-.dark .pcard { background: #2A2119; box-shadow: 0 18px 44px rgba(0,0,0,0.45); }
-.pcard-img { width: 100%; height: 320px; object-fit: cover; }
-.pcard-body { padding: 26px 32px 30px; display: flex; flex-direction: column; }
-
-.card-kicker { font-family: 'Noto Sans Georgian SemiBold', Arial, sans-serif; font-weight: 400; font-size: 24px; color: var(--gold-dk); margin: 0 0 8px; }
-.dark .card-kicker { color: var(--gold); }
-.card-title { font-family: 'Noto Serif Georgian SmBd', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
-.dark .card-title { color: var(--paper); }
-.card-small { font-size: 24px; line-height: 1.45; color: var(--muted); margin: 0; }
-.dark .card-small { color: var(--muted-lt); }
-
-/* Facts table */
-.facts { width: 100%; margin-top: 40px; font-size: 28px; color: var(--ink); }
-.fk { width: 34%; color: var(--gold-dk); }
-.fv { width: 66%; color: var(--ink); }
-
-/* Framed photos */
-.photo { border-radius: 14px; object-fit: cover; border: 6px solid var(--card); box-shadow: 0 20px 50px rgba(40,25,10,0.28); box-sizing: border-box; }
-
-/* Map slide */
-.poly { display: flex; flex-direction: column; }
-.poly-row { display: flex; flex-direction: column; border-top: 2px solid var(--line); padding: 14px 0; }
-.poly-name { font-family: 'Noto Serif Georgian SmBd', Georgia, serif; font-weight: 400; font-size: 30px; color: var(--ink); margin: 0; }
-.poly-text { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 4px 0 0; }
-
-/* Timeline */
-.timeline { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; margin-top: 56px; }
-.tl-item { display: flex; flex-direction: column; }
-.tl-thumb { width: 200px; height: 200px; border-radius: 100px; object-fit: cover; border: 6px solid var(--gold); box-shadow: 0 12px 28px rgba(40,25,10,0.28); margin: 0 0 28px; box-sizing: border-box; }
-.tl-mark { display: flex; align-items: center; height: 28px; }
-.tl-dot { width: 28px; height: 28px; border-radius: 14px; background: var(--gold); flex: none; }
-.tl-dot.key { background: var(--red); }
-.tl-bar { flex: 1; height: 4px; background: var(--line); }
-.tl-year { font-family: 'Noto Serif Georgian SmBd', Georgia, serif; font-weight: 400; font-size: 40px; color: var(--gold-dk); margin: 24px 0 10px; }
-.tl-year.key { color: var(--red); }
-.tl-text { font-size: 24px; line-height: 1.45; color: var(--muted); margin: 0; padding-right: 28px; }
-
-/* 1008 statement */
-.bignum { font-family: 'Noto Serif Georgian XBd', Georgia, serif; font-weight: 400; font-size: 260px; line-height: 1; color: var(--gold); margin: 0; }
-.quote { font-family: 'Noto Serif Georgian SmBd', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.15; color: var(--paper); margin: 24px 0 0; max-width: 1320px; }
-
-/* Power slide list */
-.plist { display: flex; flex-direction: column; }
-.prow { display: grid; grid-template-columns: 170px 1fr; gap: 24px; border-top: 2px solid var(--line); padding: 20px 0; }
-.prow-year { font-family: 'Noto Serif Georgian SmBd', Georgia, serif; font-weight: 400; font-size: 30px; color: var(--red); margin: 0; }
-.prow-title { font-family: 'Noto Serif Georgian SmBd', Georgia, serif; font-weight: 400; font-size: 30px; color: var(--ink); margin: 0 0 4px; }
-.prow-text { font-size: 24px; line-height: 1.45; color: var(--muted); margin: 0; }
-
-/* Legacy */
-.leg { display: flex; flex-direction: column; }
-.leg-row { display: grid; grid-template-columns: 120px 1fr; align-items: center; border-top: 2px solid var(--line); padding: 26px 0; }
-.leg-num { font-family: 'Noto Serif Georgian XBd', Georgia, serif; font-weight: 400; font-size: 72px; color: var(--gold-dk); margin: 0; }
-.leg-text { font-size: 30px; line-height: 1.45; color: var(--ink); margin: 0; }
-
-/* Credits */
-.credits { font-size: 24px; line-height: 1.6; color: var(--muted-lt); margin: 32px 0 0; }
-
-.textcol { max-width: 1000px; }
-
-/* Bibliography */
-.bib-list { display: flex; flex-direction: column; margin-top: 28px; }
-.bib { display: grid; grid-template-columns: 48px 1fr; border-top: 2px solid var(--line); padding: 10px 0; }
-.bib-n { font-family: 'Noto Serif Georgian SmBd', Georgia, serif; font-weight: 400; font-size: 24px; color: var(--gold-dk); margin: 0; }
-.bib-t { font-size: 24px; line-height: 1.35; color: var(--ink); margin: 0; }
-
-/* Book feel: paper grain, a gold hairline frame and a page number on every page */
-.slide { position: absolute; }
-.slide:not(.dark)::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .55; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.slide:not(.dark)::after { content: ""; position: absolute; inset: 40px; border: 1.5px solid rgba(133,87,15,.28); pointer-events: none; z-index: 0;
-  box-shadow: inset 0 0 0 6px rgba(245,238,226,.0), inset 0 0 0 7.5px rgba(133,87,15,.14); }
-.slide:not(.dark) { box-shadow: inset 0 0 180px rgba(120,84,30,.22); }
-.slide > * { position: relative; z-index: 1; }
-.slide > .bg-img, .slide > .shade, .slide > .shade-up, .slide > .medal, .slide > .medal-cap, .slide > .cap-pin { position: absolute; }
-.slide > .bg-img, .slide > .shade, .slide > .shade-up { z-index: 0; }
-.folio { position: absolute !important; right: 72px; bottom: 54px; margin: 0; font-family: 'Noto Serif Georgian SmBd', Georgia, serif;
-  font-size: 22px; letter-spacing: 1px; color: var(--gold-dk); z-index: 2; }
-.folio span { color: var(--gold); padding: 0 6px; }
-.folio.on-dark { color: var(--gold); }
-.split .folio { right: 72px; }
-.facts { border-collapse: collapse; }
-.facts td { padding: 15px 0; border-top: 2px solid var(--line); vertical-align: top; }
-.facts tr:last-child td { border-bottom: 2px solid var(--line); }
-.dark .credits { max-width: 1500px; }
-
-/* Builds play only on first open; a page that arrives by turning is already printed */
-.slide.landed .rise, .slide.landed .fade { animation: none; }
-/* After a page lands: slow camera drift on photos (starts from the printed state, so nothing jumps) */
-@keyframes drift { to { transform: scale(1.06); } }
-.slide.landed .kb, .slide.landed .split-img, .slide.landed .bg-img { animation: drift 22s cubic-bezier(.3,0,.3,1) forwards; transform-origin: 60% 40%; }
-/* Gold leaf catching the light once */
-@keyframes glint { from { background-position: -160% 0; } to { background-position: 260% 0; } }
-.rule { background: linear-gradient(100deg, var(--gold) 0%, var(--gold) 40%, #FFF3C8 50%, var(--gold) 60%, var(--gold) 100%) var(--gold); background-size: 220% 100%; background-position: -160% 0; }
-.slide.active .rule { animation: glint 1.6s ease-in-out .5s both; }
-.slide.active .bignum { background: linear-gradient(100deg, var(--gold) 40%, #FFF1C2 50%, var(--gold) 60%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: glint 2.2s ease-in-out .3s both; }
-body.snap .bignum { color: var(--gold) !important; background: none !important; }
-/* Key year marker breathes twice */
-@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(142,42,42,.55); } 100% { box-shadow: 0 0 0 22px rgba(142,42,42,0); } }
-.slide.active .tl-dot.key { animation: ring 1.4s ease-out .4s 3; }
-.credits { column-count: 2; column-gap: 96px; font-size: 26px; line-height: 1.75; max-width: none !important; margin-top: 44px; }
+/* motion: builds on first open only; pages that arrive by turning are already printed */
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+.slide.active:not(.landed) .rise { animation: rise 900ms cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 130ms + 200ms); }
+@keyframes drift { to { transform: scale(1.07); } }
+.slide.landed .kb, .slide.active:not(.landed) .kb { animation: drift 24s cubic-bezier(.3,0,.3,1) forwards; }
 
 </style>
 </head>
-<body data-transition="curl" style="--hud:#D9AB4E">
+<body data-transition="curl" style="--hud:#3DB39C">
 <div id="viewport"><div id="stage">
-<section id="cover" class="slide dark center">
-<img class="bg-img kb" src="assets/bagrati.jpg" alt="ბაგრატის ტაძარი ქუთაისში">
-<div class="shade"></div>
-<img class="medal fade" src="assets/fresco.jpg" alt="ბაგრატ III-ის ფრესკა ბედიის ტაძრიდან" style="left:1260px; top:236px; width:500px; height:500px">
-<p class="medal-cap fade" style="left:1260px; top:768px; width:500px">ფრესკა ბედიის ტაძრიდან</p>
-<div class="textcol">
-<p class="eyebrow rise" style="--i:0">საქართველოს ისტორია · X–XI საუკუნეები</p>
-<h1 class="display rise" style="--i:1">ბაგრატ III</h1>
-<div class="rule rise" style="--i:1"></div>
-<p class="sub rise" style="--i:2">გაერთიანებული საქართველოს პირველი მეფე</p>
-<p class="meta rise" style="--i:3">დაახ. 960 — 1014</p>
-</div>
-<aside>მისალმება. დღეს მოგიყვებით ბაგრატ III-ზე — მეფეზე, რომლის დროსაც დასავლეთი და აღმოსავლეთი საქართველო პირველად გაერთიანდა ერთი მეფის ხელისუფლების ქვეშ. მარჯვნივ მისი ფრესკაა ბედიის ტაძრიდან, ფონზე კი ბაგრატის ტაძარი ქუთაისში — ის სწორედ ამ მეფის დროს აშენდა.</aside>
-</section>
-
+<section id="cover" class="slide">
+<div class="pg ink end"><p class="eye rise" style="--i:0">ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝᲡ ᲘᲡᲢᲝᲠᲘᲐ · X–XI ᲡᲐᲣᲙᲣᲜᲔᲔᲑᲘ</p>
+<h1 class="mega rise" style="--i:1">ᲑᲐᲒᲠᲐᲢ<br><span>III</span></h1>
+<p class="sub rise" style="--i:2">გაერთიანებული საქართველოს პირველი მეფე</p><p class="meta rise" style="--i:3">დაახ. 960 — 1014</p></div>
+<div class="pg photo"><img class="kb" src="assets/bagrati.jpg" alt="ბაგრატის ტაძარი ქუთაისში" style="object-position:64% 50%">
+<figure class="plate onphoto" style="left:72px;bottom:72px;width:300px"><img src="assets/fresco.jpg" alt="ბაგრატ III-ის ფრესკა ბედიის ტაძრიდან"><figcaption>ფრესკა ბედიის ტაძრიდან</figcaption></figure></div>
+<aside>მისალმება. დღეს მოგიყვებით ბაგრატ III-ზე — მეფეზე, რომლის დროსაც დასავლეთი და აღმოსავლეთი საქართველო პირველად გაერთიანდა ერთი მეფის ხელისუფლების ქვეშ. მარჯვნივ მისი ფრესკაა ბედიის ტაძრიდან, ფონზე კი ბაგრატის ტაძარი ქუთაისში — ის სწორედ ამ მეფის დროს აშენდა.</aside></section>
 <section id="facts" class="slide">
-<p class="eyebrow">მოკლე ცნობა</p>
-<h2 class="title">ვინ იყო ბაგრატ III?</h2>
-<div class="rule"></div>
-<div style="display:grid; grid-template-columns:560px 1fr; gap:64px; margin-top:40px; align-items:start">
-<div class="rise" style="--i:1; display:flex; flex-direction:column">
-<img class="photo" src="assets/fresco.jpg" alt="ბაგრატ III-ის ფრესკა ბედიის ტაძრიდან: მეფე გვირგვინით, ხელში ტაძრის მოდელი" style="width:560px; height:508px">
-<p class="cap">ბაგრატ III — ფრესკა ბედიის ტაძრიდან. ხელში ტაძრის მოდელი უჭირავს.</p>
-</div>
-<table class="facts rise" style="--i:2; margin-top:0">
-<tr><td class="fk">დაიბადა</td><td class="fv">დაახლოებით 960 წელს</td></tr>
-<tr><td class="fk">დინასტია</td><td class="fv">ბაგრატიონები</td></tr>
-<tr><td class="fk">მამა</td><td class="fv">გურგენი — ქართველთა მეფე</td></tr>
-<tr><td class="fk">დედა</td><td class="fv">გურანდუხტი — აფხაზთა მეფის ასული</td></tr>
-<tr><td class="fk">აფხაზთა მეფე</td><td class="fv">978 წლიდან</td></tr>
-<tr><td class="fk">ქართველთა მეფე</td><td class="fv">1008 წლიდან</td></tr>
-<tr><td class="fk">გარდაიცვალა</td><td class="fv">1014 წლის 7 მაისს, ფანასკერტში</td></tr>
-<tr><td class="fk">დაკრძალულია</td><td class="fv">ბედიის ტაძარში</td></tr>
-</table>
-</div>
-<p class="folio">ბაგრატ III <span>·</span> 2</p>
-<aside>ეს არის ბაგრატ III-ის ფრესკა ბედიის ტაძრიდან — ერთ-ერთი იშვიათი გამოსახულება, რომელიც მისი ეპოქიდან შემორჩა. ხელში ტაძრის მოდელი უჭირავს, რაც ნიშნავს, რომ ის ამ ტაძრის მაშენებელია. ბაგრატი ბაგრატიონთა დინასტიიდან იყო: 978 წლიდან აფხაზთა მეფე, 1008 წლიდან კი ქართველთა მეფეც.</aside>
-</section>
-
-<section id="heirs" class="slide alt">
-<p class="eyebrow">უფლება ტახტზე</p>
-<h2 class="title">სამი ტახტის მემკვიდრე</h2>
-<div class="rule"></div>
-<div class="row3">
-<div class="pcard rise" style="--i:1">
-<img class="pcard-img" src="assets/bedia.jpg" alt="ბედიის ტაძარი აფხაზეთში">
-<div class="pcard-body">
-<p class="card-kicker">დედის მხრიდან</p>
-<h3 class="card-title">აფხაზთა სამეფო</h3>
-<p class="card-small">დედა, გურანდუხტი, აფხაზთა მეფის ასული იყო. მის ძმას, თეოდოსი III ბრმას, მემკვიდრე არ ჰყავდა.</p>
-</div>
-</div>
-<div class="pcard rise" style="--i:2">
-<img class="pcard-img" src="assets/coin-bagrat.jpg" alt="ბაგრატ III-ის ვერცხლის მონეტა" style="object-fit:contain; background:#241C15">
-<div class="pcard-body">
-<p class="card-kicker">მამის მხრიდან</p>
-<h3 class="card-title">ქართველთა სამეფო</h3>
-<p class="card-small">მამა, გურგენი, ბაგრატიონთა ქართლის შტოს წარმომადგენელი და ქართველთა მეფე იყო.</p>
-</div>
-</div>
-<div class="pcard rise" style="--i:3">
-<img class="pcard-img" src="assets/eagle-relief.jpg" alt="არწივის ქვის რელიეფი ტაძრის ფასადზე">
-<div class="pcard-body">
-<p class="card-kicker">შვილობით</p>
-<h3 class="card-title">ტაო</h3>
-<p class="card-small">ტაოს ძლიერმა მმართველმა, დავით III კურაპალატმა, ბაგრატი იშვილა და მემკვიდრედ გამოაცხადა.</p>
-</div>
-</div>
-</div>
-<p class="folio">ბაგრატ III <span>·</span> 3</p>
-<aside>ეს ყველაზე მნიშვნელოვანი სლაიდია იმის გასაგებად, რატომ მაინცდამაინც ბაგრატი. დედის მხრიდან ის აფხაზთა მეფეების მემკვიდრე იყო (სურათზე ბედიის ტაძარია), მამის მხრიდან — ქართლის ბაგრატიონებისა (შუაში ბაგრატ III-ის ვერცხლის მონეტაა), ხოლო დავით კურაპალატმა იშვილა და ტაოს მემკვიდრედ აქცია (მარჯვნივ ტაძრის ფასადის ქვის რელიეფია). ასე ერთ ადამიანში შეიკრა რამდენიმე სამეფოს კანონიერი უფლება — ეს გახდა გაერთიანების საფუძველი.</aside>
-</section>
-
+<div class="pg bone"><p class="eye">ᲛᲝᲙᲚᲔ ᲪᲜᲝᲑᲐ</p><h2 class="h">ᲕᲘᲜ ᲘᲧᲝ<br>ᲑᲐᲒᲠᲐᲢ III?</h2>
+<figure class="plate" style="margin-top:auto;width:520px"><img src="assets/fresco.jpg" alt="ბაგრატ III-ის ფრესკა ბედიის ტაძრიდან: მეფე გვირგვინით, ხელში ტაძრის მოდელი"><figcaption>ბაგრატ III — ფრესკა ბედიის ტაძრიდან. ხელში ტაძრის მოდელი უჭირავს.</figcaption></figure></div>
+<div class="pg ink mid"><div class="facts"><div class="frow"><p class="fk">ᲓᲐᲘᲑᲐᲓᲐ</p><p class="fv">დაახლოებით 960 წელს</p></div><div class="frow"><p class="fk">ᲓᲘᲜᲐᲡᲢᲘᲐ</p><p class="fv">ბაგრატიონები</p></div><div class="frow"><p class="fk">ᲛᲐᲛᲐ</p><p class="fv">გურგენი — ქართველთა მეფე</p></div><div class="frow"><p class="fk">ᲓᲔᲓᲐ</p><p class="fv">გურანდუხტი — აფხაზთა მეფის ასული</p></div><div class="frow"><p class="fk">ᲐᲤᲮᲐᲖᲗᲐ ᲛᲔᲤᲔ</p><p class="fv">978 წლიდან</p></div><div class="frow"><p class="fk">ᲥᲐᲠᲗᲕᲔᲚᲗᲐ ᲛᲔᲤᲔ</p><p class="fv">1008 წლიდან</p></div><div class="frow"><p class="fk">ᲒᲐᲠᲓᲐᲘᲪᲕᲐᲚᲐ</p><p class="fv">1014 წლის 7 მაისს, ფანასკერტში</p></div><div class="frow"><p class="fk">ᲓᲐᲙᲠᲫᲐᲚᲣᲚᲘᲐ</p><p class="fv">ბედიის ტაძარში</p></div></div></div>
+<p class="fol l">ᲑᲐᲒᲠᲐᲢ III</p><p class="fol r d">02</p><aside>ეს არის ბაგრატ III-ის ფრესკა ბედიის ტაძრიდან — ერთ-ერთი იშვიათი გამოსახულება, რომელიც მისი ეპოქიდან შემორჩა. ხელში ტაძრის მოდელი უჭირავს, რაც ნიშნავს, რომ ის ამ ტაძრის მაშენებელია. ბაგრატი ბაგრატიონთა დინასტიიდან იყო: 978 წლიდან აფხაზთა მეფე, 1008 წლიდან კი ქართველთა მეფეც.</aside></section>
+<section id="heirs" class="slide">
+<div class="pg verd"><p class="eye">ᲣᲤᲚᲔᲑᲐ ᲢᲐᲮᲢᲖᲔ</p><h2 class="h">ᲡᲐᲛᲘ ᲢᲐᲮᲢᲘᲡ<br>ᲛᲔᲛᲙᲕᲘᲓᲠᲔ</h2><p class="ghost">3</p></div>
+<div class="pg bone mid"><div class="hrow"><img src="assets/bedia.jpg" alt="ბედიის ტაძარი აფხაზეთში" style="object-fit:cover"><div><p class="eye">ᲓᲔᲓᲘᲡ ᲛᲮᲠᲘᲓᲐᲜ</p><h3 class="h3">აფხაზთა სამეფო</h3><p class="t">დედა, გურანდუხტი, აფხაზთა მეფის ასული იყო. მის ძმას, თეოდოსი III ბრმას, მემკვიდრე არ ჰყავდა.</p></div></div><div class="hrow"><img src="assets/coin-bagrat.jpg" alt="ბაგრატ III-ის ვერცხლის მონეტა" style="object-fit:contain"><div><p class="eye">ᲛᲐᲛᲘᲡ ᲛᲮᲠᲘᲓᲐᲜ</p><h3 class="h3">ქართველთა სამეფო</h3><p class="t">მამა, გურგენი, ბაგრატიონთა ქართლის შტოს წარმომადგენელი და ქართველთა მეფე იყო.</p></div></div><div class="hrow"><img src="assets/eagle-relief.jpg" alt="არწივის ქვის რელიეფი ტაძრის ფასადზე" style="object-fit:cover"><div><p class="eye">ᲨᲕᲘᲚᲝᲑᲘᲗ</p><h3 class="h3">ტაო</h3><p class="t">ტაოს ძლიერმა მმართველმა, დავით III კურაპალატმა, ბაგრატი იშვილა და მემკვიდრედ გამოაცხადა.</p></div></div></div>
+<p class="fol l d">ᲑᲐᲒᲠᲐᲢ III</p><p class="fol r">03</p><aside>ეს ყველაზე მნიშვნელოვანი სლაიდია იმის გასაგებად, რატომ მაინცდამაინც ბაგრატი. დედის მხრიდან ის აფხაზთა მეფეების მემკვიდრე იყო (სურათზე ბედიის ტაძარია), მამის მხრიდან — ქართლის ბაგრატიონებისა (შუაში ბაგრატ III-ის ვერცხლის მონეტაა), ხოლო დავით კურაპალატმა იშვილა და ტაოს მემკვიდრედ აქცია (ქვემოთ ტაძრის ფასადის ქვის რელიეფია). ასე ერთ ადამიანში შეიკრა რამდენიმე სამეფოს კანონიერი უფლება — ეს გახდა გაერთიანების საფუძველი.</aside></section>
 <section id="map" class="slide">
-<p class="eyebrow">ისტორიული ფონი</p>
-<h2 class="title">X საუკუნის საქართველო</h2>
-<div class="rule"></div>
-<div style="display:grid; grid-template-columns:1fr 772px; gap:56px; margin-top:32px; align-items:start">
-<div class="poly rise" style="--i:1">
-<div class="poly-row"><p class="poly-name">აფხაზთა სამეფო</p><p class="poly-text">დასავლეთი, დედაქალაქი — ქუთაისი</p></div>
-<div class="poly-row"><p class="poly-name">ქართლი</p><p class="poly-text">ცენტრი, მეზობლებს შორის სადავო</p></div>
-<div class="poly-row"><p class="poly-name">ტაო-კლარჯეთი</p><p class="poly-text">ბაგრატიონთა სამფლობელოები</p></div>
-<div class="poly-row"><p class="poly-name">კახეთი და ჰერეთი</p><p class="poly-text">აღმოსავლეთის სამთავრო და სამეფო</p></div>
-<div class="poly-row"><p class="poly-name">თბილისის საამირო</p><p class="poly-text">არაბი ამირას ხელში — 1122 წლამდე</p></div>
-</div>
-<img class="photo rise" style="--i:2; width:772px; height:600px; object-fit:contain; background:#E3F1F5" src="assets/map-1000.jpg" alt="კავკასიის რუკა 1000 წლისთვის; ვარდისფერი ხაზით შემოსაზღვრულია ბაგრატ III-ის სამეფო">
-</div>
-<p class="folio">ბაგრატ III <span>·</span> 4</p>
-<aside>რუკაზე კავკასიაა დაახლოებით 1000 წლისთვის. ვარდისფერი ხაზით შემოსაზღვრულია ბაგრატ III-ის სამფლობელო: დასავლეთით ეგრის-აფხაზეთი ქუთაისით, ცენტრში ქართლი, სამხრეთ-დასავლეთით ტაო-კლარჯეთი. შეხედეთ თბილისს — ის ცალკე, საამიროდ არის მონიშნული, ანუ ჯერ კიდევ არაბ ამირას ეჭირა. აღმოსავლეთით კახეთ-ჰერეთია, რომელიც ბაგრატმა 1010 წელს შემოიერთა.</aside>
-</section>
-
-<section id="architects" class="slide dark split">
-<img class="split-img fade" src="assets/oshki-relief.jpg" alt="ქვის რელიეფი ოშკის მონასტერში, ტაოში">
-<p class="cap-pin" style="left:128px; top:888px; width:560px; box-sizing:border-box">რელიეფი ოშკის მონასტერში — დავით კურაპალატის აშენებული ტაძარი</p>
-<div class="split-body">
-<p class="eyebrow">ვინ მოამზადა გაერთიანება</p>
-<h2 class="title">გაერთიანების არქიტექტორები</h2>
-<div class="rule"></div>
-<div class="card rise" style="--i:1; margin-top:40px">
-<p class="card-kicker">ტაოს მმართველი</p>
-<h3 class="card-title">დავით III კურაპალატი</h3>
-<p class="card-small">თავისი დროის უძლიერესი ქართველი მმართველი. ბაგრატი იშვილა, აღზარდა და მის გამეფებას მხარი დაუჭირა.</p>
-</div>
-<div class="card rise" style="--i:2; margin-top:24px">
-<p class="card-kicker">ქართლის ერისთავი</p>
-<h3 class="card-title">იოანე მარუშისძე</h3>
-<p class="card-small">975 წელს დავით კურაპალატს ქართლის დაკავება შესთავაზა. ამით ბაგრატს ქართლში დამკვიდრების გზა გაეხსნა.</p>
-</div>
-</div>
-<p class="folio on-dark">ბაგრატ III <span>·</span> 5</p>
-<aside>მარცხნივ ოშკის მონასტერია ტაოში — ის დავით III კურაპალატმა ააშენა და დღესაც დგას თანამედროვე თურქეთის ტერიტორიაზე. გაერთიანება მარტო ბაგრატის დამსახურება არ ყოფილა: დავით კურაპალატმა ის იშვილა და მემკვიდრედ გამოაცხადა, იოანე მარუშისძემ კი 975 წელს დავითს ქართლის აღება შესთავაზა — ამის შემდეგ ქართლი ბაგრატს გადაეცა, მამამისის, გურგენის, მეურვეობით.</aside>
-</section>
-
-<section id="timeline" class="slide">
-<p class="eyebrow">ქრონოლოგია</p>
-<h2 class="title">გზა ერთიანი სამეფოსკენ</h2>
-<div class="rule"></div>
-<div class="timeline">
-<div class="tl-item rise" style="--i:0">
-<img class="tl-thumb" src="assets/stamp.jpg" alt="ბაგრატ III საქართველოს 2013 წლის საფოსტო მარკაზე">
-<div class="tl-mark"><div class="tl-dot"></div><div class="tl-bar"></div></div>
-<p class="tl-year">975</p>
-<p class="tl-text">ბაგრატი ქართლის მმართველი ხდება, მამის მეურვეობით</p>
-</div>
-<div class="tl-item rise" style="--i:1">
-<img class="tl-thumb" src="assets/bedia.jpg" alt="ბედიის ტაძარი">
-<div class="tl-mark"><div class="tl-dot"></div><div class="tl-bar"></div></div>
-<p class="tl-year">978</p>
-<p class="tl-text">ქუთაისში აფხაზთა მეფედ ეკურთხა</p>
-</div>
-<div class="tl-item rise" style="--i:2">
-<img class="tl-thumb" src="assets/coin-david.jpg" alt="დავით III კურაპალატის მონეტა">
-<div class="tl-mark"><div class="tl-dot"></div><div class="tl-bar"></div></div>
-<p class="tl-year">1001</p>
-<p class="tl-text">დავით კურაპალატი კვდება; ტაოს დიდ ნაწილს ბიზანტია იერთებს</p>
-</div>
-<div class="tl-item rise" style="--i:3">
-<img class="tl-thumb" src="assets/fresco.jpg" alt="ბაგრატ III-ის ფრესკა">
-<div class="tl-mark"><div class="tl-dot key"></div><div class="tl-bar"></div></div>
-<p class="tl-year key">1008</p>
-<p class="tl-text">მამის სიკვდილის შემდეგ ქართველთა მეფეც ხდება — გაერთიანება</p>
-</div>
-<div class="tl-item rise" style="--i:4">
-<img class="tl-thumb" src="assets/coin-bagrat.jpg" alt="ბაგრატ III-ის მონეტა">
-<div class="tl-mark"><div class="tl-dot"></div><div class="tl-bar"></div></div>
-<p class="tl-year">1010</p>
-<p class="tl-text">კახეთისა და ჰერეთის შემოერთება</p>
-</div>
-<div class="tl-item rise" style="--i:5">
-<img class="tl-thumb" src="assets/eagle-relief.jpg" alt="არწივის ქვის რელიეფი ტაძრის ფასადზე">
-<div class="tl-mark"><div class="tl-dot"></div></div>
-<p class="tl-year">1014</p>
-<p class="tl-text">გარდაიცვალა ფანასკერტის ციხეში, ტაოში</p>
-</div>
-</div>
-<p class="folio">ბაგრატ III <span>·</span> 6</p>
-<aside>მოკლედ მთელი გზა: 975 წელს ბაგრატი ქართლში დაჯდა, 978 წელს აფხაზთა მეფე გახდა. 1001 წელს დავით კურაპალატი გარდაიცვალა და მისი მიწების დიდი ნაწილი ბიზანტიის იმპერატორმა ბასილი II-მ მიიერთა. 1008 წელს, მამის, გურგენის, სიკვდილის შემდეგ, ბაგრატი ქართველთა მეფეც გახდა — ეს არის ერთიანი საქართველოს დაბადების თარიღი. 1010 წელს კახეთი და ჰერეთი შემოიერთა, 1014 წელს კი გარდაიცვალა ფანასკერტის ციხეში.</aside>
-</section>
-
-<section id="unify" class="slide dark center">
-<img class="bg-img kb" src="assets/bagrati-cross.jpg" alt="ბაგრატის ტაძარი და ლითონის ჯვარი">
-<div class="shade"></div>
-<p class="eyebrow rise" style="--i:0">ერთიანი საქართველოს დაბადება</p>
-<p class="bignum rise" style="--i:1">1008</p>
-<h2 class="quote rise" style="--i:2">„აფხაზთა და ქართველთა მეფე“</h2>
-<div class="rule rise" style="--i:2"></div>
-<p class="lead rise" style="--i:3; max-width:1000px">დასავლეთი და აღმოსავლეთი საქართველო პირველად გაერთიანდა ერთი მეფის ხელისუფლების ქვეშ.</p>
-<aside>1008 წელი ქართული სახელმწიფოებრიობის ერთ-ერთი უმნიშვნელოვანესი თარიღია. ბაგრატის ტიტული — „აფხაზთა და ქართველთა მეფე“ — ზუსტად ასახავს, რა მოხდა: დასავლეთ საქართველოს (აფხაზთა სამეფო) და ქართლ-ტაოს ტახტები ერთ ხელში აღმოჩნდა. თბილისი ჯერ კიდევ არაბ ამირას ეჭირა, მაგრამ ერთიანი სამეფოს საფუძველი უკვე ჩაყრილი იყო.</aside>
-</section>
-
-<section id="power" class="slide alt">
-<p class="eyebrow">შინაური და საგარეო პოლიტიკა</p>
-<h2 class="title">ძლიერი ცენტრალური ხელისუფლება</h2>
-<div class="rule"></div>
-<div style="display:grid; grid-template-columns:520px 1fr; gap:56px; margin-top:32px; align-items:start">
-<div class="rise" style="--i:1; display:flex; flex-direction:column">
-<img class="photo" src="assets/stamp.jpg" alt="ბაგრატ III საქართველოს 2013 წლის საფოსტო მარკაზე" style="width:520px; height:389px">
-<p class="cap">ბაგრატ III საქართველოს საფოსტო მარკაზე, 2013</p>
-</div>
-<div class="plist rise" style="--i:2; margin-top:0">
-<div class="prow"><p class="prow-year">1010</p><div><h3 class="prow-title">კახეთი და ჰერეთი</h3><p class="prow-text">კახეთ-ჰერეთის მმართველი დაამარცხა და ეს მხარეები ერთიან სამეფოს შემოუერთა.</p></div></div>
-<div class="prow"><p class="prow-year">1011–12</p><div><h3 class="prow-title">კლარჯეთი</h3><p class="prow-text">ბიძაშვილები, კლარჯეთის მთავრები სუმბატი და გურგენი, მოტყუებით დააპატიმრა და კლარჯეთი შეუერთა.</p></div></div>
-<div class="prow"><p class="prow-year">საგარეო</p><div><h3 class="prow-title">განძის საამირო</h3><p class="prow-text">სომეხთა მეფე გაგიკ I-თან ერთად განძის ამირა ფადლონი დაამარცხა და ხარკი დააკისრა.</p></div></div>
-<div class="prow"><p class="prow-year">შინაური</p><div><h3 class="prow-title">ურჩი დიდებულები</h3><p class="prow-text">დაამორჩილა ძლიერი ერისთავები, მაგ. კლდეკარის ერისთავი რატი ბაღუაში, და მეფის ძალაუფლება გააძლიერა.</p></div></div>
-</div>
-</div>
-<p class="folio">ბაგრატ III <span>·</span> 8</p>
-<aside>გაერთიანება ერთი დღის საქმე არ იყო — ბაგრატს მისი შენარჩუნება და გაფართოება მოუწია. 1010 წელს კახეთი და ჰერეთი შემოიერთა. კლარჯეთის მთავრები, საკუთარი ბიძაშვილები, მოტყუებით დაატყვევა — ეს სასტიკი, მაგრამ ცენტრალიზაციისთვის „საჭირო“ ნაბიჯი იყო. სომეხ მეფე გაგიკ I-თან ერთად განძის ამირა ხარკის გადახდას აიძულა, ქვეყნის შიგნით კი ურჩი ფეოდალები დაამორჩილა. მარცხნივ 2013 წლის ქართული საფოსტო მარკაა, რომელიც ბაგრატ III-ს მიეძღვნა.</aside>
-</section>
-
-<section id="culture" class="slide dark">
-<p class="eyebrow">კულტურა და მშენებლობა</p>
-<h2 class="title">ქვაში ჩაწერილი ერთობა</h2>
-<div class="rule"></div>
-<div class="row3">
-<div class="pcard rise" style="--i:1">
-<img class="pcard-img" src="assets/bagrati.jpg" alt="ბაგრატის ტაძარი ქუთაისში">
-<div class="pcard-body">
-<p class="card-kicker">1003 · ქუთაისი</p>
-<h3 class="card-title">ბაგრატის ტაძარი</h3>
-<p class="card-small">შუა საუკუნეების ქართული ხუროთმოძღვრების შედევრი, დღეს ერთიანი საქართველოს სიმბოლო.</p>
-</div>
-</div>
-<div class="pcard rise" style="--i:2">
-<img class="pcard-img" src="assets/bedia.jpg" alt="ბედიის ტაძარი">
-<div class="pcard-body">
-<p class="card-kicker">999 · აფხაზეთი</p>
-<h3 class="card-title">ბედიის ტაძარი</h3>
-<p class="card-small">ბაგრატმა ააშენა და აქვეა დაკრძალული. აქ არის მისი ფრესკაც.</p>
-</div>
-</div>
-<div class="pcard rise" style="--i:3">
-<img class="pcard-img" src="assets/gold-cup.jpg" alt="ბედიის ოქროს ბარძიმი" style="object-fit:contain; background:#241C15">
-<div class="pcard-body">
-<p class="card-kicker">999 · ოქრო</p>
-<h3 class="card-title">ბედიის ბარძიმი</h3>
-<p class="card-small">მეფის მიერ ბედიის ტაძრისთვის შეწირული ოქროს თასი — ქართული ოქრომჭედლობის შედევრი.</p>
-</div>
-</div>
-</div>
-<p class="folio on-dark">ბაგრატ III <span>·</span> 9</p>
-<aside>ბაგრატ III-ის ეპოქის ყველაზე ცნობილი ძეგლია ბაგრატის ტაძარი ქუთაისში — იატაკზე შემორჩენილი წარწერის მიხედვით, ის 1003 წელს დასრულდა. ბედიის ტაძარი 999 წელს აშენდა; ბაგრატმა მას ოქროს ბარძიმი შესწირა, რომელიც დღეს ხელოვნების მუზეუმში ინახება. 1014 წელს გარდაცვლილი მეფე სწორედ ბედიაში დაკრძალეს.</aside>
-</section>
-
+<div class="pg bone"><p class="eye">ᲘᲡᲢᲝᲠᲘᲣᲚᲘ ᲤᲝᲜᲘ</p><h2 class="h">X ᲡᲐᲣᲙᲣᲜᲘᲡ<br>ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ</h2><div class="plist"><div class="prow"><h3 class="h3">აფხაზთა სამეფო</h3><p class="t">დასავლეთი, დედაქალაქი — ქუთაისი</p></div><div class="prow"><h3 class="h3">ქართლი</h3><p class="t">ცენტრი, მეზობლებს შორის სადავო</p></div><div class="prow"><h3 class="h3">ტაო-კლარჯეთი</h3><p class="t">ბაგრატიონთა სამფლობელოები</p></div><div class="prow"><h3 class="h3">კახეთი და ჰერეთი</h3><p class="t">აღმოსავლეთის სამთავრო და სამეფო</p></div><div class="prow"><h3 class="h3">თბილისის საამირო</h3><p class="t">არაბი ამირას ხელში — 1122 წლამდე</p></div></div></div>
+<div class="pg ink mid"><img class="mapimg" src="assets/map-1000.jpg" alt="კავკასიის რუკა 1000 წლისთვის; ვარდისფერი ხაზით შემოსაზღვრულია ბაგრატ III-ის სამეფო"></div>
+<p class="fol l">ᲑᲐᲒᲠᲐᲢ III</p><p class="fol r d">04</p><aside>რუკაზე კავკასიაა დაახლოებით 1000 წლისთვის. ვარდისფერი ხაზით შემოსაზღვრულია ბაგრატ III-ის სამფლობელო: დასავლეთით ეგრის-აფხაზეთი ქუთაისით, ცენტრში ქართლი, სამხრეთ-დასავლეთით ტაო-კლარჯეთი. შეხედეთ თბილისს — ის ცალკე, საამიროდ არის მონიშნული, ანუ ჯერ კიდევ არაბ ამირას ეჭირა. აღმოსავლეთით კახეთ-ჰერეთია, რომელიც ბაგრატმა 1010 წელს შემოიერთა.</aside></section>
+<section id="architects" class="slide">
+<div class="pg photo"><img class="kb" src="assets/oshki-relief.jpg" alt="ქვის რელიეფი ოშკის მონასტერში, ტაოში"><p class="label">რელიეფი ოშკის მონასტერში — დავით კურაპალატის აშენებული ტაძარი</p></div>
+<div class="pg ink"><p class="eye">ᲕᲘᲜ ᲛᲝᲐᲛᲖᲐᲓᲐ ᲒᲐᲔᲠᲗᲘᲐᲜᲔᲑᲐ</p><h2 class="h">ᲒᲐᲔᲠᲗᲘᲐᲜᲔᲑᲘᲡ<br>ᲐᲠᲥᲘᲢᲔᲥᲢᲝᲠᲔᲑᲘ</h2><div class="alist"><div class="arow"><p class="eye">ᲢᲐᲝᲡ ᲛᲛᲐᲠᲗᲕᲔᲚᲘ</p><h3 class="h3 big">დავით III კურაპალატი</h3><p class="t">თავისი დროის უძლიერესი ქართველი მმართველი. ბაგრატი იშვილა, აღზარდა და მის გამეფებას მხარი დაუჭირა.</p></div><div class="arow"><p class="eye">ᲥᲐᲠᲗᲚᲘᲡ ᲔᲠᲘᲡᲗᲐᲕᲘ</p><h3 class="h3 big">იოანე მარუშისძე</h3><p class="t">975 წელს დავით კურაპალატს ქართლის დაკავება შესთავაზა. ამით ბაგრატს ქართლში დამკვიდრების გზა გაეხსნა.</p></div></div></div>
+<p class="fol r d">05</p><aside>მარცხნივ ოშკის მონასტერია ტაოში — ის დავით III კურაპალატმა ააშენა და დღესაც დგას თანამედროვე თურქეთის ტერიტორიაზე. გაერთიანება მარტო ბაგრატის დამსახურება არ ყოფილა: დავით კურაპალატმა ის იშვილა და მემკვიდრედ გამოაცხადა, იოანე მარუშისძემ კი 975 წელს დავითს ქართლის აღება შესთავაზა — ამის შემდეგ ქართლი ბაგრატს გადაეცა, მამამისის, გურგენის, მეურვეობით.</aside></section>
+<section id="timeline" class="slide"><div class="wide bone"><p class="eye">ᲥᲠᲝᲜᲝᲚᲝᲒᲘᲐ</p><h2 class="h">ᲒᲖᲐ ᲔᲠᲗᲘᲐᲜᲘ ᲡᲐᲛᲔᲤᲝᲡᲙᲔᲜ</h2>
+<div class="tline"><div class="tcol"><p class="ty">975</p><p class="t">ბაგრატი ქართლის მმართველი ხდება, მამის მეურვეობით</p></div><div class="tcol"><p class="ty">978</p><p class="t">ქუთაისში აფხაზთა მეფედ ეკურთხა</p></div><div class="tcol"><p class="ty">1001</p><p class="t">დავით კურაპალატი კვდება; ტაოს დიდ ნაწილს ბიზანტია იერთებს</p></div><div class="tcol key"><p class="ty">1008</p><p class="t">მამის სიკვდილის შემდეგ ქართველთა მეფეც ხდება — გაერთიანება</p></div><div class="tcol"><p class="ty">1010</p><p class="t">კახეთისა და ჰერეთის შემოერთება</p></div><div class="tcol"><p class="ty">1014</p><p class="t">გარდაიცვალა ფანასკერტის ციხეში, ტაოში</p></div></div></div>
+<p class="fol l">ᲑᲐᲒᲠᲐᲢ III</p><p class="fol r">06</p><aside>მოკლედ მთელი გზა: 975 წელს ბაგრატი ქართლში დაჯდა, 978 წელს აფხაზთა მეფე გახდა. 1001 წელს დავით კურაპალატი გარდაიცვალა და მისი მიწების დიდი ნაწილი ბიზანტიის იმპერატორმა ბასილი II-მ მიიერთა. 1008 წელს, მამის, გურგენის, სიკვდილის შემდეგ, ბაგრატი ქართველთა მეფეც გახდა — ეს არის ერთიანი საქართველოს დაბადების თარიღი. 1010 წელს კახეთი და ჰერეთი შემოიერთა, 1014 წელს კი გარდაიცვალა ფანასკერტის ციხეში.</aside></section>
+<section id="unify" class="slide"><img class="fullimg kb" src="assets/bagrati-cross.jpg" alt="ბაგრატის ტაძარი და ლითონის ჯვარი"><div class="shade"></div>
+<div class="wide clear end"><p class="eye">ᲔᲠᲗᲘᲐᲜᲘ ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝᲡ ᲓᲐᲑᲐᲓᲔᲑᲐ</p><p class="year">1008</p><h2 class="quote">„აფხაზთა და ქართველთა მეფე“</h2><p class="lead">დასავლეთი და აღმოსავლეთი საქართველო პირველად გაერთიანდა ერთი მეფის ხელისუფლების ქვეშ.</p></div>
+<aside>1008 წელი ქართული სახელმწიფოებრიობის ერთ-ერთი უმნიშვნელოვანესი თარიღია. ბაგრატის ტიტული — „აფხაზთა და ქართველთა მეფე“ — ზუსტად ასახავს, რა მოხდა: დასავლეთ საქართველოს (აფხაზთა სამეფო) და ქართლ-ტაოს ტახტები ერთ ხელში აღმოჩნდა. თბილისი ჯერ კიდევ არაბ ამირას ეჭირა, მაგრამ ერთიანი სამეფოს საფუძველი უკვე ჩაყრილი იყო.</aside></section>
+<section id="power" class="slide">
+<div class="pg ink mid"><figure class="plate" style="width:700px"><img src="assets/stamp.jpg" alt="ბაგრატ III საქართველოს 2013 წლის საფოსტო მარკაზე"><figcaption>ბაგრატ III საქართველოს საფოსტო მარკაზე, 2013</figcaption></figure></div>
+<div class="pg bone"><p class="eye">ᲨᲘᲜᲐᲣᲠᲘ ᲓᲐ ᲡᲐᲒᲐᲠᲔᲝ ᲞᲝᲚᲘᲢᲘᲙᲐ</p><h2 class="h sm">ᲫᲚᲘᲔᲠᲘ ᲪᲔᲜᲢᲠᲐᲚᲣᲠᲘ<br>ᲮᲔᲚᲘᲡᲣᲤᲚᲔᲑᲐ</h2><div class="wlist"><div class="wrow"><p class="wy">1010</p><div><h3 class="h3">კახეთი და ჰერეთი</h3><p class="t">კახეთ-ჰერეთის მმართველი დაამარცხა და ეს მხარეები ერთიან სამეფოს შემოუერთა.</p></div></div><div class="wrow"><p class="wy">1011–12</p><div><h3 class="h3">კლარჯეთი</h3><p class="t">ბიძაშვილები, კლარჯეთის მთავრები სუმბატი და გურგენი, მოტყუებით დააპატიმრა და კლარჯეთი შეუერთა.</p></div></div><div class="wrow"><p class="wy">ᲡᲐᲒᲐᲠᲔᲝ</p><div><h3 class="h3">განძის საამირო</h3><p class="t">სომეხთა მეფე გაგიკ I-თან ერთად განძის ამირა ფადლონი დაამარცხა და ხარკი დააკისრა.</p></div></div><div class="wrow"><p class="wy">ᲨᲘᲜᲐᲣᲠᲘ</p><div><h3 class="h3">ურჩი დიდებულები</h3><p class="t">დაამორჩილა ძლიერი ერისთავები, მაგ. კლდეკარის ერისთავი რატი ბაღუაში, და მეფის ძალაუფლება გააძლიერა.</p></div></div></div></div>
+<p class="fol l d">ᲑᲐᲒᲠᲐᲢ III</p><p class="fol r">08</p><aside>გაერთიანება ერთი დღის საქმე არ იყო — ბაგრატს მისი შენარჩუნება და გაფართოება მოუწია. 1010 წელს კახეთი და ჰერეთი შემოიერთა. კლარჯეთის მთავრები, საკუთარი ბიძაშვილები, მოტყუებით დაატყვევა — ეს სასტიკი, მაგრამ ცენტრალიზაციისთვის „საჭირო“ ნაბიჯი იყო. სომეხ მეფე გაგიკ I-თან ერთად განძის ამირა ხარკის გადახდას აიძულა, ქვეყნის შიგნით კი ურჩი ფეოდალები დაამორჩილა. მარცხნივ 2013 წლის ქართული საფოსტო მარკაა, რომელიც ბაგრატ III-ს მიეძღვნა.</aside></section>
+<section id="culture" class="slide">
+<div class="pg photo"><div class="tile tall"><img class="kb" src="assets/bagrati.jpg" alt="ბაგრატის ტაძარი ქუთაისში" style="object-position:62% 50%"><div class="tshade"></div><div class="tx"><p class="eye">1003 · ᲥᲣᲗᲐᲘᲡᲘ</p><h3 class="h3 big">ბაგრატის ტაძარი</h3><p class="t">შუა საუკუნეების ქართული ხუროთმოძღვრების შედევრი, დღეს ერთიანი საქართველოს სიმბოლო.</p></div></div><div class="over"><p class="eye">ᲙᲣᲚᲢᲣᲠᲐ ᲓᲐ ᲛᲨᲔᲜᲔᲑᲚᲝᲑᲐ</p><h2 class="h">ᲥᲕᲐᲨᲘ ᲩᲐᲬᲔᲠᲘᲚᲘ<br>ᲔᲠᲗᲝᲑᲐ</h2></div></div>
+<div class="pg photo col"><div class="tile "><img class="kb" src="assets/bedia.jpg" alt="ბედიის ტაძარი" style="object-position:50% 50%"><div class="tshade"></div><div class="tx"><p class="eye">999 · ᲐᲤᲮᲐᲖᲔᲗᲘ</p><h3 class="h3 big">ბედიის ტაძარი</h3><p class="t">ბაგრატმა ააშენა და აქვეა დაკრძალული. აქ არის მისი ფრესკაც.</p></div></div><div class="tile "><img class="kb" src="assets/gold-cup.jpg" alt="ბედიის ოქროს ბარძიმი" style="object-position:50% 42%"><div class="tshade"></div><div class="tx"><p class="eye">999 · ᲝᲥᲠᲝ</p><h3 class="h3 big">ბედიის ბარძიმი</h3><p class="t">მეფის მიერ ბედიის ტაძრისთვის შეწირული ოქროს თასი — ქართული ოქრომჭედლობის შედევრი.</p></div></div></div>
+<aside>ბაგრატ III-ის ეპოქის ყველაზე ცნობილი ძეგლია ბაგრატის ტაძარი ქუთაისში — იატაკზე შემორჩენილი წარწერის მიხედვით, ის 1003 წელს დასრულდა. ბედიის ტაძარი 999 წელს აშენდა; ბაგრატმა მას ოქროს ბარძიმი შესწირა, რომელიც დღეს ხელოვნების მუზეუმში ინახება. 1014 წელს გარდაცვლილი მეფე სწორედ ბედიაში დაკრძალეს.</aside></section>
 <section id="legacy" class="slide">
-<p class="eyebrow">დასკვნა</p>
-<h2 class="title">ბაგრატ III-ის მემკვიდრეობა</h2>
-<div class="rule"></div>
-<div style="display:grid; grid-template-columns:1fr 600px; gap:64px; margin-top:24px; align-items:start">
-<div class="leg rise" style="--i:1; margin-top:16px">
-<div class="leg-row">
-<p class="leg-num">01</p>
-<p class="leg-text">პირველად შეიქმნა ერთიანი ქართული სახელმწიფო — დასავლეთი და აღმოსავლეთი ერთი მეფის ქვეშ.</p>
-</div>
-<div class="leg-row">
-<p class="leg-num">02</p>
-<p class="leg-text">მისმა მემკვიდრეებმა — გიორგი I-მა და ბაგრატ IV-მ — სამეფო შეინარჩუნეს და გააძლიერეს.</p>
-</div>
-<div class="leg-row">
-<p class="leg-num">03</p>
-<p class="leg-text">დაწყებული საქმე დაასრულა დავით IV აღმაშენებელმა, რომელმაც 1122 წელს თბილისი გაათავისუფლა.</p>
-</div>
-</div>
-<div class="rise" style="--i:2; display:flex; flex-direction:column">
-<img class="photo" src="assets/gelati.jpg" alt="გელათის მონასტერი" style="width:600px; height:402px">
-<p class="cap">გელათის მონასტერი — დავით აღმაშენებლის აშენებული, ოქროს ხანის სიმბოლო</p>
-</div>
-</div>
-<p class="folio">ბაგრატ III <span>·</span> 10</p>
-<aside>დასკვნის სახით: ბაგრატ III-მა ის გააკეთა, რასაც მანამდე ვერავინ შეძლო — ერთი სახელმწიფო შექმნა. მისი შვილი, გიორგი I, და შვილიშვილი, ბაგრატ IV, ამ სამეფოს იცავდნენ, ხოლო დავით აღმაშენებელმა 1122 წელს თბილისი გაათავისუფლა და საქართველოს ოქროს ხანა დაიწყო. სურათზე გელათის მონასტერია, რომელიც დავითმა ააშენა. ამიტომ ბაგრატ III-ს „გაერთიანებული საქართველოს პირველ მეფეს“ ვუწოდებთ.</aside>
-</section>
-
+<div class="pg ink"><p class="eye">ᲓᲐᲡᲙᲕᲜᲐ</p><h2 class="h">ᲑᲐᲒᲠᲐᲢ III-ᲘᲡ<br>ᲛᲔᲛᲙᲕᲘᲓᲠᲔᲝᲑᲐ</h2><div class="llist"><div class="lrow"><p class="ln">01</p><p class="lt">პირველად შეიქმნა ერთიანი ქართული სახელმწიფო — დასავლეთი და აღმოსავლეთი ერთი მეფის ქვეშ.</p></div><div class="lrow"><p class="ln">02</p><p class="lt">მისმა მემკვიდრეებმა — გიორგი I-მა და ბაგრატ IV-მ — სამეფო შეინარჩუნეს და გააძლიერეს.</p></div><div class="lrow"><p class="ln">03</p><p class="lt">დაწყებული საქმე დაასრულა დავით IV აღმაშენებელმა, რომელმაც 1122 წელს თბილისი გაათავისუფლა.</p></div></div></div>
+<div class="pg bone mid"><figure class="plate" style="width:776px"><img src="assets/gelati.jpg" alt="გელათის მონასტერი"><figcaption>გელათის მონასტერი — დავით აღმაშენებლის აშენებული, ოქროს ხანის სიმბოლო</figcaption></figure></div>
+<p class="fol l d">ᲑᲐᲒᲠᲐᲢ III</p><p class="fol r">10</p><aside>დასკვნის სახით: ბაგრატ III-მა ის გააკეთა, რასაც მანამდე ვერავინ შეძლო — ერთი სახელმწიფო შექმნა. მისი შვილი, გიორგი I, და შვილიშვილი, ბაგრატ IV, ამ სამეფოს იცავდნენ, ხოლო დავით აღმაშენებელმა 1122 წელს თბილისი გაათავისუფლა და საქართველოს ოქროს ხანა დაიწყო. სურათზე გელათის მონასტერია, რომელიც დავითმა ააშენა. ამიტომ ბაგრატ III-ს „გაერთიანებული საქართველოს პირველ მეფეს“ ვუწოდებთ.</aside></section>
 <section id="biblio" class="slide">
-<p class="eyebrow">წყაროები და ლიტერატურა</p>
-<h2 class="title">ბიბლიოგრაფია</h2>
-<div class="rule"></div>
-<div class="bib-list rise" style="--i:1">
-<div class="bib"><p class="bib-n">1</p><p class="bib-t">„მატიანე ქართლისა“ — „ქართლის ცხოვრება“, ტ. I, ს. ყაუხჩიშვილის რედ. თბილისი, 1955.</p></div>
-<div class="bib"><p class="bib-n">2</p><p class="bib-t">სუმბატ დავითის ძე, „ცხოვრება და უწყება ბაგრატონიანთა“ (XI ს.) — „ქართლის ცხოვრება“, ტ. I.</p></div>
-<div class="bib"><p class="bib-n">3</p><p class="bib-t">ივანე ჯავახიშვილი, „ქართველი ერის ისტორია“, წიგნი II — თხზულებანი, ტ. II. თბილისი, 1983.</p></div>
-<div class="bib"><p class="bib-n">4</p><p class="bib-t">„საქართველოს ისტორიის ნარკვევები“, ტ. III. თბილისი, 1979.</p></div>
-<div class="bib"><p class="bib-n">5</p><p class="bib-t">Rayfield, Donald. Edge of Empires: A History of Georgia. London: Reaktion Books, 2012.</p></div>
-<div class="bib"><p class="bib-n">6</p><p class="bib-t">Rapp, Stephen H. Jr. Studies in Medieval Georgian Historiography. Leuven: Peeters, 2003.</p></div>
-<div class="bib"><p class="bib-n">7</p><p class="bib-t">Toumanoff, Cyril. Studies in Christian Caucasian History. Georgetown University Press, 1963.</p></div>
-<div class="bib"><p class="bib-n">8</p><p class="bib-t">„ბაგრატ III“ — ქართული ვიკიპედია, ka.wikipedia.org (ნანახია 2026 წლის ნოემბერში).</p></div>
-</div>
-<p class="folio">ბაგრატ III <span>·</span> 11</p>
-<aside>ბიბლიოგრაფია: მთავარი პირველწყაროებია „მატიანე ქართლისა“ და სუმბატ დავითის ძის თხზულება, რომლებიც „ქართლის ცხოვრებაშია“ შესული. გამოვიყენე ასევე ივანე ჯავახიშვილის და „საქართველოს ისტორიის ნარკვევების“ ტომები, ასევე უცხოელი ისტორიკოსების — დონალდ რეიფილდის, სტივენ რეპის და კირილ თუმანოვის — ნაშრომები.</aside>
-</section>
-
-<section id="credits" class="slide dark">
-<p class="eyebrow">წყაროები</p>
-<h2 class="title">ფოტოები და ილუსტრაციები</h2>
-<div class="rule"></div>
-<p class="credits">ყველა სურათი — Wikimedia Commons<br>ბაგრატ III-ის ფრესკა, ბედია — საჯარო დომენი<br>ბაგრატის ტაძარი (2 ფოტო) — Marcin Konsek, CC BY-SA 4.0<br>ბედიის ტაძარი — Inalo1989, CC BY-SA 3.0<br>ბედიის ბარძიმი — Giorgi Barateli, საჯარო დომენი<br>ბაგრატ III-ის მონეტა — American Numismatic Society, CC0<br>დავით III კურაპალატის მონეტა — საჯარო დომენი<br>ოშკის მონასტერი — Scott Dexter, CC BY-SA 2.0<br>ტაო-კლარჯეთი — Paata Vardanashvili, CC BY 2.0<br>კავკასიის რუკა, 1000 წ. — Don-kun, CC BY 3.0<br>საფოსტო მარკა, 2013 — საქართველოს ფოსტა<br>გელათის მონასტერი — Ilan Molcho, CC BY 2.0</p>
-<p class="folio on-dark">ბაგრატ III <span>·</span> 12</p>
-<aside>ფოტოების ავტორები და ლიცენზიები.</aside>
-</section>
-
-<section id="thanks" class="slide dark bottom">
-<img class="bg-img kb" src="assets/bagrati.jpg" alt="ბაგრატის ტაძარი ქუთაისში">
-<div class="shade-up"></div>
-<p class="eyebrow rise" style="--i:0">ბაგრატ III · 978–1014</p>
-<h2 class="display rise" style="--i:1; font-size:96px">მადლობა ყურადღებისთვის</h2>
-<div class="rule rise" style="--i:1"></div>
-<p class="sub rise" style="--i:2">კითხვები?</p>
-<aside>მადლობა მოსმენისთვის. სიამოვნებით გიპასუხებთ კითხვებზე. წყაროები: „მატიანე ქართლისა“, სუმბატ დავითის ძის „ცხოვრება და უწყება ბაგრატონიანთა“, საქართველოს ისტორიის სახელმძღვანელო.</aside>
-</section>
-
+<div class="pg verd"><p class="eye">ᲬᲧᲐᲠᲝᲔᲑᲘ ᲓᲐ ᲚᲘᲢᲔᲠᲐᲢᲣᲠᲐ</p><h2 class="h">ᲑᲘᲑᲚᲘᲝᲒᲠᲐᲤᲘᲐ</h2><p class="ghost sm">§</p></div>
+<div class="pg bone mid"><div class="blist"><div class="brow"><p class="bn">1</p><p class="bt">„მატიანე ქართლისა“ — „ქართლის ცხოვრება“, ტ. I, ს. ყაუხჩიშვილის რედ. თბილისი, 1955.</p></div><div class="brow"><p class="bn">2</p><p class="bt">სუმბატ დავითის ძე, „ცხოვრება და უწყება ბაგრატონიანთა“ (XI ს.) — „ქართლის ცხოვრება“, ტ. I.</p></div><div class="brow"><p class="bn">3</p><p class="bt">ივანე ჯავახიშვილი, „ქართველი ერის ისტორია“, წიგნი II — თხზულებანი, ტ. II. თბილისი, 1983.</p></div><div class="brow"><p class="bn">4</p><p class="bt">„საქართველოს ისტორიის ნარკვევები“, ტ. III. თბილისი, 1979.</p></div><div class="brow"><p class="bn">5</p><p class="bt">Rayfield, Donald. Edge of Empires: A History of Georgia. London: Reaktion Books, 2012.</p></div><div class="brow"><p class="bn">6</p><p class="bt">Rapp, Stephen H. Jr. Studies in Medieval Georgian Historiography. Leuven: Peeters, 2003.</p></div><div class="brow"><p class="bn">7</p><p class="bt">Toumanoff, Cyril. Studies in Christian Caucasian History. Georgetown University Press, 1963.</p></div><div class="brow"><p class="bn">8</p><p class="bt">„ბაგრატ III“ — ქართული ვიკიპედია, ka.wikipedia.org (ნანახია 2026 წლის ნოემბერში).</p></div></div></div>
+<p class="fol l d">ᲑᲐᲒᲠᲐᲢ III</p><p class="fol r">11</p><aside>ბიბლიოგრაფია: მთავარი პირველწყაროებია „მატიანე ქართლისა“ და სუმბატ დავითის ძის თხზულება, რომლებიც „ქართლის ცხოვრებაშია“ შესული. გამოვიყენე ასევე ივანე ჯავახიშვილის და „საქართველოს ისტორიის ნარკვევების“ ტომები, ასევე უცხოელი ისტორიკოსების — დონალდ რეიფილდის, სტივენ რეპის და კირილ თუმანოვის — ნაშრომები.</aside></section>
+<section id="credits" class="slide">
+<div class="pg ink"><p class="eye">ᲬᲧᲐᲠᲝᲔᲑᲘ</p><h2 class="h">ᲤᲝᲢᲝᲔᲑᲘ ᲓᲐ<br>ᲘᲚᲣᲡᲢᲠᲐᲪᲘᲔᲑᲘ</h2></div>
+<div class="pg bone mid"><div class="clist"><p class="crow">ყველა სურათი — Wikimedia Commons</p><p class="crow">ბაგრატ III-ის ფრესკა, ბედია — საჯარო დომენი</p><p class="crow">ბაგრატის ტაძარი (2 ფოტო) — Marcin Konsek, CC BY-SA 4.0</p><p class="crow">ბედიის ტაძარი — Inalo1989, CC BY-SA 3.0</p><p class="crow">ბედიის ბარძიმი — Giorgi Barateli, საჯარო დომენი</p><p class="crow">ბაგრატ III-ის მონეტა — American Numismatic Society, CC0</p><p class="crow">ოშკის მონასტერი — Scott Dexter, CC BY-SA 2.0</p><p class="crow">ტაო-კლარჯეთი — Paata Vardanashvili, CC BY 2.0</p><p class="crow">კავკასიის რუკა, 1000 წ. — Don-kun, CC BY 3.0</p><p class="crow">საფოსტო მარკა, 2013 — საქართველოს ფოსტა</p><p class="crow">გელათის მონასტერი — Ilan Molcho, CC BY 2.0</p></div></div>
+<p class="fol l d">ᲑᲐᲒᲠᲐᲢ III</p><p class="fol r">12</p><aside>ფოტოების ავტორები და ლიცენზიები.</aside></section>
+<section id="thanks" class="slide"><img class="fullimg kb" src="assets/bagrati.jpg" alt="ბაგრატის ტაძარი ქუთაისში"><div class="shade up"></div>
+<div class="wide clear end"><p class="eye">ᲑᲐᲒᲠᲐᲢ III · 978–1014</p><h2 class="mega sm">ᲛᲐᲓᲚᲝᲑᲐ<br><span>ᲧᲣᲠᲐᲓᲦᲔᲑᲘᲡᲗᲕᲘᲡ</span></h2><p class="sub">კითხვები?</p></div>
+<aside>მადლობა მოსმენისთვის. სიამოვნებით გიპასუხებთ კითხვებზე. წყაროები: „მატიანე ქართლისა“, სუმბატ დავითის ძის „ცხოვრება და უწყება ბაგრატონიანთა“, საქართველოს ისტორიის სახელმძღვანელო.</aside></section>
 <canvas id="curl" aria-hidden="true"></canvas>
 </div></div>
 <div id="tap" aria-hidden="true"></div>
@@ -579,6 +286,12 @@ body.snap .bignum { color: var(--gold) !important; background: none !important; 
     const a = slides[cur].querySelector('aside');
     notes.innerHTML = `<b>${cur + 1} / ${slides.length}</b>` + (a ? a.innerHTML : '');
     history.replaceState(null, '', `#${cur + 1}`);
+  };
+  const maxStep = (i) => Math.max(0, ...[...slides[i].querySelectorAll('.step')].map((e) => +e.dataset.step || 1));
+  const steps = slides.map(() => 0);
+  const applyStep = (i) => {
+    slides[i].dataset.at = steps[i];
+    slides[i].querySelectorAll('.step').forEach((e) => { const k = +e.dataset.step || 1; e.classList.toggle('on', k <= steps[i]); e.classList.toggle('now', k === steps[i]); });
   };
   const show = (i, landed) => {
     slides.forEach((s, k) => { if (k !== i) s.classList.remove('active', 'landed'); });
@@ -728,8 +441,8 @@ void main(){
           const { ra, rb } = p;
           const g = { left: ra.x + (rb.x - ra.x) * e, top: ra.y + (rb.y - ra.y) * e, width: ra.w + (rb.w - ra.w) * e, height: ra.h + (rb.h - ra.h) * e };
           for (const c of [p.ca, p.cb]) { c.style.left = g.left + 'px'; c.style.top = g.top + 'px'; c.style.width = g.width + 'px'; c.style.height = g.height + 'px'; }
-          p.ca.style.opacity = 1 - Math.min(1, Math.max(0, (t - 0.12) / 0.3));
-          p.cb.style.opacity = Math.min(1, Math.max(0, (t - 0.38) / 0.3));
+          p.ca.style.opacity = 1 - Math.min(1, Math.max(0, (t - 0.46) / 0.14));
+          p.cb.style.opacity = Math.min(1, Math.max(0, (t - 0.2) / 0.26));
         });
     });
     pairs.forEach((p) => { p.ea.style.visibility = ''; p.eb.style.visibility = ''; });
@@ -751,7 +464,7 @@ void main(){
     if (n === cur) return;
     if (busy) { queued = n; return; }
     busy = true;
-    const from = cur; cur = n; hud();
+    const from = cur; cur = n; steps[n] = n > from ? 0 : maxStep(n); applyStep(n); hud();
     try {
       if (reduce) show(n, mode === 'curl');
       else if (curlOK) await curl(from, n, n > from ? 1 : -1);
@@ -766,7 +479,8 @@ void main(){
     if (queued !== null) { const q = queued; queued = null; go(q); }
   }
 
-  const next = () => go(cur + 1), prev = () => go(cur - 1);
+  const next = () => { if (!busy && steps[cur] < maxStep(cur)) { steps[cur]++; applyStep(cur); } else go(cur + 1); };
+  const prev = () => { if (!busy && steps[cur] > 0) { steps[cur]--; applyStep(cur); } else go(cur - 1); };
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
@@ -789,9 +503,9 @@ void main(){
   let idle; addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2500); });
 
   cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-  show(cur, false); hud();
+  applyStep(cur); show(cur, false); hud();
   // expose for testing
-  window.__deck = { go, get cur() { return cur; }, get busy() { return busy; }, curl: curlOK };
+  window.__deck = { go, next, prev, get step() { return steps[cur]; }, get cur() { return cur; }, get busy() { return busy; }, curl: curlOK };
 })();
 
 </script>
