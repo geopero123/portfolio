@@ -239,7 +239,7 @@ body.snap #timer { display: none; }
 /* hands-up moment before the example */
 .ask { position: absolute; inset: 0; background: #0B0B0B; color: #fff; z-index: 3; display: flex; flex-direction: column; justify-content: center; padding: 0 112px; transition: opacity 450ms linear, visibility 0s 450ms; }
 .s-ex:not([data-at="0"]) .ask { opacity: 0; visibility: hidden; }
-.askb { font-size: 230px; --d: 500ms; }
+.askb { font-size: 200px; --d: 500ms; }
 .ask-q { font-weight: 800; font-variation-settings: "wdth" 66; text-transform: uppercase; font-size: 104px; line-height: 1; margin-top: 44px; max-width: 1500px; }
 .ask-s { font-size: 46px; font-weight: 500; color: #B5B5B5; margin-top: 40px; }
 .slide.active .ask-q { animation: up 1000ms var(--ease-out) 1300ms both; }
@@ -263,9 +263,9 @@ body.snap #timer { display: none; }
   <i class="step" data-step="1" hidden></i>
   <div class="cold">
     <img class="cold-img" src="assets/face-red.jpg" alt="A face half in shadow, printed in red halftone dots">
-    <p class="cold-l l1">Your boss calls you<br>on video.</p>
-    <p class="cold-l l2">It looks like him.<br>It sounds like him.</p>
-    <p class="kb-bar cold-b"><span>It isn’t him.</span></p>
+    <p class="cold-l l1">A video call<br>with your boss.</p>
+    <p class="cold-l l2">Same face.<br>Same voice.</p>
+    <p class="kb-bar cold-b"><span>Made by AI.</span></p>
   </div>
   <div class="live">
   <img class="cover-img" src="assets/cover-ht.jpg" alt="Red halftone print of faces on a group video call">
@@ -274,14 +274,14 @@ body.snap #timer { display: none; }
     <p class="kb-bar big b1"><span>AI in</span></p>
     <p class="kb-bar big b2"><span class="stretch">Communication</span></p>
   </div>
-  <p class="cover-tag up" style="--d:900ms">When you can’t trust your eyes and ears anymore.</p>
+  <p class="cover-tag up" style="--d:900ms">How AI is changing the way we talk — and what to watch out for.</p>
   <div class="cover-foot">
     <p class="up" style="--d:1100ms"><b>Giorgi Giorgashvili</b></p>
     <p class="tagbar small" data-morph="tag"><span>Media Lab · Digital communication</span></p>
   </div>
   <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span><span>Real or fake?</span></div></div>
   </div>
-  <aside>[Start on the black screen and read the three lines out loud. Then click.] Hello everyone! My name is Giorgi Giorgashvili, and my topic is AI in communication. Today you can get a call from your mum, or join a video call with your boss — and it might not be them at all. Let me explain how that is possible, show you a real case, and give you three tips to stay safe.</aside>
+  <aside>[Start on the black screen. Let the three lines appear, then click.] Hello everyone! My name is Giorgi Giorgashvili, and my topic is AI in communication. AI now helps us write, translate and talk to each other — but it can also copy real people. I’ll explain how it works, show you a real case, and give you three tips to stay safe.</aside>
 </section>
 
 <section class="slide s-what" id="what">
@@ -302,7 +302,7 @@ body.snap #timer { display: none; }
 </section>
 
 <section class="slide s-ex" id="example" data-at="0">
-  <div class="ask"><p class="kb-bar askb"><span>Hands up.</span></p><p class="ask-q">Who has ever had a call or a message that felt fake?</p><p class="ask-s">Now imagine it has your mum’s voice.</p></div>
+  <div class="ask"><p class="kb-bar askb"><span>Hands up.</span></p><p class="ask-q">Have you ever seen a photo or video online and wondered if it was real?</p></div>
   <i class="step" data-step="1" hidden></i>
   <figure class="ex-photo"><img src="assets/macbook-call-ht.jpg" alt="A laptop showing a group video call, printed as halftone dots"><figcaption>Illustration — not the real call</figcaption></figure>
   <div class="stamps step plain" data-step="3" aria-hidden="true">
@@ -326,11 +326,11 @@ body.snap #timer { display: none; }
     <div class="punch step" data-step="4">
       <p class="money">$<b data-count="25600000">25,600,000</b></p>
       <p class="money-sub">sent to scammers after one video call.</p>
-      <p class="kb-bar ink"><span>Seeing is no longer believing.</span></p>
+      <p class="kb-bar ink"><span>Even video calls can be faked.</span></p>
     </div>
   </div>
   <p class="rail" aria-hidden="true">Media Lab — Digital communication issues — Giorgi Giorgashvili</p>
-  <aside>[Ask the class the question on the screen. Wait three seconds for hands. Then CLICK.] Here is a real example. In January 2024, a finance worker at Arup, a big British engineering company, got an email from the company's chief financial officer about a secret payment. [click] He was suspicious, so he joined a video call. On the call he saw the boss and other colleagues — they looked and sounded real. [click] So he made 15 transfers. Later he checked with head office, and found out the truth: everyone on that call, except him, was a deepfake. [click] The company lost about 25 million US dollars. Why does it matter? If even a live video call can be fake, "seeing is believing" is not true anymore.</aside>
+  <aside>[Ask the class the question on the screen and wait a moment for hands. Then CLICK.] Here is a real example. In January 2024, a finance worker at Arup, a big British engineering company, got an email from the company's chief financial officer about a secret payment. [click] He was suspicious, so he joined a video call. On the call he saw the boss and other colleagues — they looked and sounded real. [click] So he made 15 transfers. Later he checked with head office, and found out the truth: everyone on that call, except him, was a deepfake. [click] The company lost about 25 million US dollars. Why does it matter? It shows that even a live video call can be faked, so it’s good to double-check.</aside>
 </section>
 
 <section class="slide s-tips" id="solutions">
@@ -340,10 +340,10 @@ body.snap #timer { display: none; }
   <div class="tips">
     <div class="tip step" data-step="1"><div class="t-top"><p class="t-num">1</p><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="8" width="52" height="104" rx="9" fill="none" stroke="currentColor" stroke-width="9"/><path d="M46 62l11 12 19-26" fill="none" stroke="#E1251B" stroke-width="10" stroke-linecap="square"/></svg></div><h3>Check on another channel</h3><p>Got a strange or urgent request? Call the person back on a number you already know — not the one in the message.</p></div>
     <div class="tip step" data-step="2"><div class="t-top"><p class="t-num">2</p><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 16h100v66H58l-24 24V82H10z" fill="none" stroke="currentColor" stroke-width="9"/><g fill="#E1251B"><circle cx="38" cy="49" r="8"/><circle cx="60" cy="49" r="8"/><circle cx="82" cy="49" r="8"/></g></svg></div><h3>Agree on a code word</h3><p>Choose a secret word or phrase with your family. A clone can copy a voice, but not a secret. The FBI recommends this.</p></div>
-    <div class="tip step" data-step="3"><div class="t-top"><p class="t-num">3</p><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="9"/><rect x="40" y="36" width="14" height="48" fill="#E1251B"/><rect x="66" y="36" width="14" height="48" fill="#E1251B"/></svg></div><h3>Pause before you act or share</h3><p>Hurry and secrecy are red flags. Before you send money or forward a shocking video, check trusted sources.</p></div>
+    <div class="tip step" data-step="3"><div class="t-top"><p class="t-num">3</p><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="9"/><rect x="40" y="36" width="14" height="48" fill="#E1251B"/><rect x="66" y="36" width="14" height="48" fill="#E1251B"/></svg></div><h3>Pause before you act or share</h3><p>Hurry and secrecy are red flags. Before you send money or share a surprising video, check a trusted source.</p></div>
   </div>
   <p class="rail" aria-hidden="true">Media Lab — Digital communication issues — Giorgi Giorgashvili</p>
-  <aside>So how can we protect ourselves? Here are three practical tips. [click] One: check on another channel. If you get a strange or urgent request, call the person back on a number you already know. [click] Two: agree on a code word with your family — a secret word that only you know. A clone can copy a voice, but it can't copy a secret. Even the FBI recommends this. [click] Three: pause before you act or share. Scammers want you to hurry and keep secrets, so that is a red flag. Before you send money or forward a shocking video, check trusted sources.</aside>
+  <aside>So how can we protect ourselves? Here are three practical tips. [click] One: check on another channel. If you get a strange or urgent request, call the person back on a number you already know. [click] Two: agree on a code word with your family — a secret word that only you know. A clone can copy a voice, but it can't copy a secret. Even the FBI recommends this. [click] Three: pause before you act or share. Scammers want you to hurry and keep secrets, so that is a red flag. Before you send money or share a surprising video, check a trusted source.</aside>
 </section>
 
 <section class="slide s-refl" id="reflection">
@@ -352,13 +352,13 @@ body.snap #timer { display: none; }
   <p class="tagbar" data-morph="tag"><span>Reflection</span></p>
   <div class="refl">
     <div class="q"><p class="q-k up" style="--d:380ms">What did I learn?</p><p class="q-a up" style="--d:480ms">AI can copy a face or a voice from a few short clips found online. A call, a voice message or a video is not proof anymore.</p></div>
-    <div class="q"><p class="q-k up" style="--d:560ms">Why does it matter for students?</p><p class="q-a up" style="--d:660ms">We share videos and voice messages every day and use AI for school and chats. That makes us easy targets — and we must use AI honestly ourselves.</p></div>
+    <div class="q"><p class="q-k up" style="--d:560ms">Why does it matter for students?</p><p class="q-a up" style="--d:660ms">We share videos and voice messages every day and use AI for school and chats. So it’s worth being careful — and using AI honestly ourselves.</p></div>
   </div>
   <div class="motto step plain" data-step="1">
     <p class="kb-bar huge m1"><span>Check before</span></p>
     <p class="kb-bar huge m2" data-morph="red"><span>you trust.</span></p>
   </div>
-  <aside>Finally, my reflection. While preparing this presentation, I learned that AI can copy a face or a voice from just a few short clips found online. So a call, a voice message or a video is not proof anymore. Why is this important for students today? Because we share videos and voice messages every day, and we use AI for school and chats. That makes us easy targets — and it means we must use AI honestly ourselves. [click] So my rule is: check before you trust.</aside>
+  <aside>Finally, my reflection. While preparing this presentation, I learned that AI can copy a face or a voice from just a few short clips found online. So a call, a voice message or a video is not proof anymore. Why is this important for students today? Because we share videos and voice messages every day, and we use AI for school and chats. So it’s worth being careful — and using AI honestly ourselves. [click] So my rule is: check before you trust.</aside>
 </section>
 
 <section class="slide s-end" id="sources">
