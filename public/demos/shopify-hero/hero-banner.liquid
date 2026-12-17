@@ -1,0 +1,280 @@
+{%- comment -%}
+  Hero banner section for Online Store 2.0 themes.
+  Drop into sections/hero-banner.liquid, then add it from the theme editor.
+
+  - Separate desktop and mobile images (mobile falls back to desktop)
+  - Image position: Shopify admin focal point, or a fixed position per device
+  - Overlay colour and opacity, text colour
+  - Height presets, "adapt to image", or a custom pixel height per device
+  - Content position and alignment, optional "text below image" on mobile
+  - Heading / text / button blocks you can add, reorder and remove
+  All CSS is scoped to this section instance, so it cannot leak into the theme.
+{%- endcomment -%}
+
+{%- liquid
+  assign img_desktop = section.settings.image_desktop
+  assign img_mobile = section.settings.image_mobile
+  if img_desktop == blank
+    assign img_desktop = img_mobile
+  endif
+  if img_mobile == blank
+    assign img_mobile = img_desktop
+  endif
+
+  if section.settings.position_desktop == 'focal' and img_desktop != blank
+    assign pos_desktop = img_desktop.presentation.focal_point | default: 'center center'
+  else
+    assign pos_desktop = section.settings.position_desktop | replace: 'focal', 'center center'
+  endif
+  if section.settings.position_mobile == 'focal' and img_mobile != blank
+    assign pos_mobile = img_mobile.presentation.focal_point | default: 'center center'
+  else
+    assign pos_mobile = section.settings.position_mobile | replace: 'focal', 'center center'
+  endif
+
+  assign ratio_desktop = 2
+  assign ratio_mobile = 0.8
+  if img_desktop != blank
+    assign ratio_desktop = img_desktop.aspect_ratio
+  endif
+  if img_mobile != blank
+    assign ratio_mobile = img_mobile.aspect_ratio
+  endif
+
+  assign overlay = section.settings.overlay_opacity | divided_by: 100.0
+  assign loading = 'lazy'
+  if section.index <= 2
+    assign loading = 'eager'
+  endif
+-%}
+
+<style>
+  #Hero-{{ section.id }} {
+    --hero-overlay: {{ section.settings.overlay_color }};
+    --hero-overlay-opacity: {{ overlay }};
+    --hero-text: {{ section.settings.text_color }};
+    --hero-pos: {{ pos_desktop }};
+    --hero-pos-mobile: {{ pos_mobile }};
+    --hero-ratio: {{ ratio_desktop }};
+    --hero-ratio-mobile: {{ ratio_mobile }};
+    --hero-h: {{ section.settings.custom_height_desktop }}px;
+    --hero-h-mobile: {{ section.settings.custom_height_mobile }}px;
+  }
+</style>
+
+<section
+  id="Hero-{{ section.id }}"
+  class="hero-banner hero-banner--{{ section.settings.height }} hero-banner--{{ section.settings.content_position }} hero-banner--align-{{ section.settings.text_alignment }}{% if section.settings.stack_mobile %} hero-banner--stack-mobile{% endif %}"
+  aria-label="{{ section.settings.accessible_label | escape }}"
+>
+  <div class="hero-banner__media">
+    {%- if img_desktop != blank -%}
+      <picture>
+        {%- if section.settings.image_mobile != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ img_mobile | image_url: width: 550 }} 550w, {{ img_mobile | image_url: width: 750 }} 750w, {{ img_mobile | image_url: width: 1100 }} 1100w, {{ img_mobile | image_url: width: 1500 }} 1500w"
+            sizes="100vw"
+            width="{{ img_mobile.width }}"
+            height="{{ img_mobile.height }}"
+          >
+        {%- endif -%}
+        {%- if loading == 'eager' -%}
+          {{ img_desktop | image_url: width: 3000 | image_tag: class: 'hero-banner__img', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2500, 3000', loading: 'eager', fetchpriority: 'high', alt: img_desktop.alt }}
+        {%- else -%}
+          {{ img_desktop | image_url: width: 3000 | image_tag: class: 'hero-banner__img', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2500, 3000', loading: 'lazy', alt: img_desktop.alt }}
+        {%- endif -%}
+      </picture>
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'hero-banner__img hero-banner__placeholder' }}
+    {%- endif -%}
+    <span class="hero-banner__overlay" aria-hidden="true"></span>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="hero-banner__content">
+      <div class="hero-banner__box">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'heading' -%}
+              <h2 class="hero-banner__heading hero-banner__heading--{{ block.settings.size }}" {{ block.shopify_attributes }}>
+                {{- block.settings.heading | escape -}}
+              </h2>
+            {%- when 'text' -%}
+              <div class="hero-banner__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {%- when 'buttons' -%}
+              <div class="hero-banner__buttons" {{ block.shopify_attributes }}>
+                {%- if block.settings.label_1 != blank -%}
+                  <a class="hero-banner__button hero-banner__button--{{ block.settings.style_1 }}" {% if block.settings.link_1 != blank %}href="{{ block.settings.link_1 }}"{% else %}role="link" aria-disabled="true"{% endif %}>
+                    {{- block.settings.label_1 | escape -}}
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.label_2 != blank -%}
+                  <a class="hero-banner__button hero-banner__button--{{ block.settings.style_2 }}" {% if block.settings.link_2 != blank %}href="{{ block.settings.link_2 }}"{% else %}role="link" aria-disabled="true"{% endif %}>
+                    {{- block.settings.label_2 | escape -}}
+                  </a>
+                {%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .hero-banner { position: relative; display: grid; overflow: hidden; color: var(--hero-text); isolation: isolate; }
+  .hero-banner > * { grid-area: 1 / 1; }
+  .hero-banner__media { position: relative; z-index: -1; }
+  .hero-banner__media picture, .hero-banner__img { display: block; width: 100%; height: 100%; }
+  .hero-banner__img { object-fit: cover; object-position: var(--hero-pos); }
+  .hero-banner__placeholder { background: rgba(0, 0, 0, .06); fill: rgba(0, 0, 0, .25); }
+  .hero-banner__overlay { position: absolute; inset: 0; background: var(--hero-overlay); opacity: var(--hero-overlay-opacity); }
+
+  .hero-banner--small { min-height: 280px; }
+  .hero-banner--medium { min-height: 400px; }
+  .hero-banner--large { min-height: 560px; }
+  .hero-banner--full { min-height: 100vh; min-height: 100svh; }
+  .hero-banner--custom { min-height: var(--hero-h); }
+  .hero-banner--adapt .hero-banner__media { aspect-ratio: var(--hero-ratio); }
+
+  .hero-banner__content { display: flex; padding: clamp(24px, 5vw, 64px); }
+  .hero-banner__box { max-width: 640px; display: flex; flex-direction: column; gap: 16px; }
+  .hero-banner--top-left .hero-banner__content { align-items: flex-start; justify-content: flex-start; }
+  .hero-banner--top-center .hero-banner__content { align-items: flex-start; justify-content: center; }
+  .hero-banner--top-right .hero-banner__content { align-items: flex-start; justify-content: flex-end; }
+  .hero-banner--middle-left .hero-banner__content { align-items: center; justify-content: flex-start; }
+  .hero-banner--middle-center .hero-banner__content { align-items: center; justify-content: center; }
+  .hero-banner--middle-right .hero-banner__content { align-items: center; justify-content: flex-end; }
+  .hero-banner--bottom-left .hero-banner__content { align-items: flex-end; justify-content: flex-start; }
+  .hero-banner--bottom-center .hero-banner__content { align-items: flex-end; justify-content: center; }
+  .hero-banner--bottom-right .hero-banner__content { align-items: flex-end; justify-content: flex-end; }
+  .hero-banner--align-left .hero-banner__box { text-align: left; align-items: flex-start; }
+  .hero-banner--align-center .hero-banner__box { text-align: center; align-items: center; }
+  .hero-banner--align-right .hero-banner__box { text-align: right; align-items: flex-end; }
+
+  .hero-banner__heading { margin: 0; color: inherit; line-height: 1.05; letter-spacing: -.01em; }
+  .hero-banner__heading--small { font-size: clamp(26px, 3.2vw, 36px); }
+  .hero-banner__heading--medium { font-size: clamp(32px, 4.6vw, 52px); }
+  .hero-banner__heading--large { font-size: clamp(38px, 6.4vw, 72px); }
+  .hero-banner__text { font-size: 17px; line-height: 1.5; }
+  .hero-banner__text > * { margin: 0; }
+  .hero-banner__buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: inherit; }
+  .hero-banner__button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 26px; border: 1px solid currentColor; text-decoration: none; font-size: 15px; letter-spacing: .04em; transition: opacity .2s; }
+  .hero-banner__button:hover { opacity: .85; }
+  .hero-banner__button--solid { background: var(--hero-text); border-color: var(--hero-text); color: var(--hero-overlay); }
+  .hero-banner__button--outline { color: inherit; }
+  .hero-banner__button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  @media screen and (max-width: 749px) {
+    .hero-banner__img { object-position: var(--hero-pos-mobile); }
+    .hero-banner--small { min-height: 220px; }
+    .hero-banner--medium { min-height: 320px; }
+    .hero-banner--large { min-height: 440px; }
+    .hero-banner--custom { min-height: var(--hero-h-mobile); }
+    .hero-banner--adapt .hero-banner__media { aspect-ratio: var(--hero-ratio-mobile); }
+    .hero-banner__content { padding: 24px 20px; }
+    .hero-banner--stack-mobile { color: rgb(var(--color-foreground, 18, 18, 18)); }
+    .hero-banner--stack-mobile > * { grid-area: auto; }
+    .hero-banner--stack-mobile.hero-banner--custom,
+    .hero-banner--stack-mobile.hero-banner--small,
+    .hero-banner--stack-mobile.hero-banner--medium,
+    .hero-banner--stack-mobile.hero-banner--large,
+    .hero-banner--stack-mobile.hero-banner--full { min-height: 0; }
+    .hero-banner--stack-mobile .hero-banner__media { z-index: 0; aspect-ratio: var(--hero-ratio-mobile); }
+    .hero-banner--stack-mobile .hero-banner__overlay { display: none; }
+    .hero-banner--stack-mobile .hero-banner__button--solid { background: currentColor; border-color: currentColor; }
+    .hero-banner--stack-mobile .hero-banner__button--solid { color: #fff; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "tag": "div",
+  "class": "section-hero-banner",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Images" },
+    { "type": "image_picker", "id": "image_desktop", "label": "Desktop image", "info": "2000 x 1000 px or wider recommended" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Optional. Shown below 750 px. Portrait works best (for example 750 x 1000 px)" },
+    {
+      "type": "select", "id": "position_desktop", "label": "Desktop image position", "default": "focal",
+      "options": [
+        { "value": "focal", "label": "Use focal point from Shopify admin" },
+        { "value": "left top", "label": "Top left" }, { "value": "center top", "label": "Top center" }, { "value": "right top", "label": "Top right" },
+        { "value": "left center", "label": "Middle left" }, { "value": "center center", "label": "Middle center" }, { "value": "right center", "label": "Middle right" },
+        { "value": "left bottom", "label": "Bottom left" }, { "value": "center bottom", "label": "Bottom center" }, { "value": "right bottom", "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "select", "id": "position_mobile", "label": "Mobile image position", "default": "focal",
+      "options": [
+        { "value": "focal", "label": "Use focal point from Shopify admin" },
+        { "value": "left top", "label": "Top left" }, { "value": "center top", "label": "Top center" }, { "value": "right top", "label": "Top right" },
+        { "value": "left center", "label": "Middle left" }, { "value": "center center", "label": "Middle center" }, { "value": "right center", "label": "Middle right" },
+        { "value": "left bottom", "label": "Bottom left" }, { "value": "center bottom", "label": "Bottom center" }, { "value": "right bottom", "label": "Bottom right" }
+      ]
+    },
+    { "type": "header", "content": "Size" },
+    {
+      "type": "select", "id": "height", "label": "Banner height", "default": "medium",
+      "options": [
+        { "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" },
+        { "value": "full", "label": "Full screen" }, { "value": "adapt", "label": "Adapt to image" }, { "value": "custom", "label": "Custom" }
+      ]
+    },
+    { "type": "range", "id": "custom_height_desktop", "label": "Custom height on desktop", "min": 200, "max": 1000, "step": 10, "unit": "px", "default": 560 },
+    { "type": "range", "id": "custom_height_mobile", "label": "Custom height on mobile", "min": 200, "max": 900, "step": 10, "unit": "px", "default": 440 },
+    { "type": "header", "content": "Overlay and colours" },
+    { "type": "color", "id": "overlay_color", "label": "Overlay colour", "default": "#000000" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
+    { "type": "color", "id": "text_color", "label": "Text colour", "default": "#ffffff" },
+    { "type": "header", "content": "Content" },
+    {
+      "type": "select", "id": "content_position", "label": "Content position", "default": "middle-left",
+      "options": [
+        { "value": "top-left", "label": "Top left" }, { "value": "top-center", "label": "Top center" }, { "value": "top-right", "label": "Top right" },
+        { "value": "middle-left", "label": "Middle left" }, { "value": "middle-center", "label": "Middle center" }, { "value": "middle-right", "label": "Middle right" },
+        { "value": "bottom-left", "label": "Bottom left" }, { "value": "bottom-center", "label": "Bottom center" }, { "value": "bottom-right", "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "select", "id": "text_alignment", "label": "Text alignment", "default": "left",
+      "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ]
+    },
+    { "type": "checkbox", "id": "stack_mobile", "label": "Show text below the image on mobile", "default": false },
+    { "type": "text", "id": "accessible_label", "label": "Accessible name for screen readers", "default": "Featured" }
+  ],
+  "blocks": [
+    {
+      "type": "heading", "name": "Heading", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Spring collection" },
+        { "type": "select", "id": "size", "label": "Size", "default": "large", "options": [ { "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" } ] }
+      ]
+    },
+    {
+      "type": "text", "name": "Text", "limit": 2,
+      "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Fresh arrivals, picked this week.</p>" } ]
+    },
+    {
+      "type": "buttons", "name": "Buttons", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label_1", "label": "First button label", "default": "Shop now" },
+        { "type": "url", "id": "link_1", "label": "First button link" },
+        { "type": "select", "id": "style_1", "label": "First button style", "default": "solid", "options": [ { "value": "solid", "label": "Solid" }, { "value": "outline", "label": "Outline" } ] },
+        { "type": "text", "id": "label_2", "label": "Second button label" },
+        { "type": "url", "id": "link_2", "label": "Second button link" },
+        { "type": "select", "id": "style_2", "label": "Second button style", "default": "outline", "options": [ { "value": "solid", "label": "Solid" }, { "value": "outline", "label": "Outline" } ] }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero banner",
+      "blocks": [ { "type": "heading" }, { "type": "text" }, { "type": "buttons" } ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify hero banner section: live demo · madebygio</title>
+<meta name="description" content="A custom Shopify hero banner section with desktop and mobile images, image position, overlay, height and content controls in the theme editor. Try every setting live.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #f1f1f1; --panel: #fff; --ink: #1a1a1a; --mute: #616161; --line: #e3e3e3; --accent: #005bd3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color: var(--ink); background: var(--bg); display: grid; grid-template-rows: auto 1fr; }
+  a { color: var(--accent); }
+  .top { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #1a1a1a; color: #e3e3e3; flex-wrap: wrap; }
+  .top strong { color: #fff; font-size: 14px; }
+  .top .by { color: #a8a8a8; }
+  .top .by a { color: #fff; }
+  .top .spacer { flex: 1; }
+  .seg { display: inline-flex; background: #303030; border-radius: 8px; padding: 2px; }
+  .seg button { border: 0; background: none; color: #e3e3e3; padding: 6px 12px; border-radius: 6px; font: inherit; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #fff; color: #1a1a1a; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: #fff; color: #1a1a1a; text-decoration: none; font-weight: 600; }
+  .btn.ghost { background: #303030; color: #fff; }
+  .app { display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; }
+  aside h2 { margin: 0; padding: 14px 16px 6px; font-size: 13px; }
+  aside .note { margin: 0; padding: 0 16px 10px; color: var(--mute); }
+  fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 12px 16px 14px; display: grid; gap: 10px; }
+  legend { float: left; width: 100%; padding: 0 0 2px; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
+  label { display: grid; gap: 4px; }
+  label.row { grid-template-columns: auto 1fr; align-items: center; gap: 8px; }
+  select, input[type=text] { width: 100%; padding: 7px 8px; border: 1px solid #c9c9c9; border-radius: 8px; font: inherit; background: #fff; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  input[type=color] { width: 36px; height: 28px; padding: 0; border: 1px solid #c9c9c9; border-radius: 6px; background: none; }
+  .rangeval { color: var(--mute); font-variant-numeric: tabular-nums; }
+  .block { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 8px; }
+  .block > label.row { font-weight: 600; }
+  main { display: grid; grid-template-rows: 1fr auto; min-width: 0; min-height: 0; }
+  .stage { overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 18px; }
+  iframe { border: 0; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15), 0 8px 30px rgba(0,0,0,.08); width: 100%; height: 100%; min-height: 640px; transition: width .25s; }
+  .mobile iframe { width: 390px; height: 780px; border-radius: 22px; }
+  footer { padding: 8px 16px; color: var(--mute); border-top: 1px solid var(--line); background: var(--panel); display: flex; gap: 16px; flex-wrap: wrap; }
+  dialog { width: min(980px, 94vw); height: 86vh; border: 0; border-radius: 12px; padding: 0; }
+  dialog .bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  dialog pre { margin: 0; padding: 14px; height: calc(86vh - 50px); overflow: auto; font: 12px/1.5 ui-monospace, "JetBrains Mono", Menlo, monospace; background: #fafafa; }
+  @media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+  <div class="top">
+    <strong>Hero banner section</strong>
+    <span class="by">Shopify Online Store 2.0 · built by <a href="https://madebygio.dev">Giorgi (madebygio.dev)</a></span>
+    <span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Preview size">
+      <button type="button" id="vDesktop" aria-pressed="true">Desktop</button>
+      <button type="button" id="vMobile" aria-pressed="false">Mobile</button>
+    </div>
+    <button type="button" class="btn ghost" id="showCode">View code</button>
+    <a class="btn" href="hero-banner.liquid" download>Download .liquid</a>
+  </div>
+
+  <div class="app">
+    <aside aria-label="Section settings">
+      <h2>Theme editor settings</h2>
+      <p class="note">These are the same controls the merchant gets in Online Store → Customize. Change any of them and the preview updates.</p>
+      <form id="f">
+        <fieldset>
+          <legend>Images</legend>
+          <label>Desktop image
+            <select name="img_desktop">
+              <option value="spring-desktop">Spring bouquet</option>
+              <option value="shopfront-desktop">Flower shop front</option>
+              <option value="interior-desktop">Interior</option>
+              <option value="">None (placeholder)</option>
+            </select>
+          </label>
+          <label>Mobile image
+            <select name="img_mobile">
+              <option value="spring-mobile">Spring bouquet, portrait crop</option>
+              <option value="">None (uses desktop image)</option>
+            </select>
+          </label>
+          <label>Desktop image position
+            <select name="pos_desktop" data-positions></select>
+          </label>
+          <label>Mobile image position
+            <select name="pos_mobile" data-positions></select>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Size</legend>
+          <label>Banner height
+            <select name="height">
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+              <option value="full">Full screen</option>
+              <option value="adapt">Adapt to image</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <label>Custom height on desktop <span class="rangeval" data-for="h_desktop"></span>
+            <input type="range" name="h_desktop" min="200" max="1000" step="10" value="560">
+          </label>
+          <label>Custom height on mobile <span class="rangeval" data-for="h_mobile"></span>
+            <input type="range" name="h_mobile" min="200" max="900" step="10" value="440">
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Overlay and colours</legend>
+          <label class="row"><input type="color" name="overlay_color" value="#000000"> Overlay colour</label>
+          <label>Overlay opacity <span class="rangeval" data-for="overlay_opacity"></span>
+            <input type="range" name="overlay_opacity" min="0" max="90" step="5" value="30">
+          </label>
+          <label class="row"><input type="color" name="text_color" value="#ffffff"> Text colour</label>
+        </fieldset>
+        <fieldset>
+          <legend>Content</legend>
+          <label>Content position
+            <select name="content_position">
+              <option value="top-left">Top left</option><option value="top-center">Top center</option><option value="top-right">Top right</option>
+              <option value="middle-left" selected>Middle left</option><option value="middle-center">Middle center</option><option value="middle-right">Middle right</option>
+              <option value="bottom-left">Bottom left</option><option value="bottom-center">Bottom center</option><option value="bottom-right">Bottom right</option>
+            </select>
+          </label>
+          <label>Text alignment
+            <select name="text_alignment"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+          </label>
+          <label class="row"><input type="checkbox" name="stack_mobile"> Show text below the image on mobile</label>
+        </fieldset>
+        <fieldset>
+          <legend>Blocks</legend>
+          <div class="block">
+            <label class="row"><input type="checkbox" name="b_heading" checked> Heading</label>
+            <input type="text" name="heading" value="Spring collection" aria-label="Heading text">
+            <select name="heading_size" aria-label="Heading size"><option value="small">Small</option><option value="medium">Medium</option><option value="large" selected>Large</option></select>
+          </div>
+          <div class="block">
+            <label class="row"><input type="checkbox" name="b_text" checked> Text</label>
+            <input type="text" name="text" value="Fresh arrivals, picked this week." aria-label="Text">
+          </div>
+          <div class="block">
+            <label class="row"><input type="checkbox" name="b_buttons" checked> Buttons</label>
+            <input type="text" name="label_1" value="Shop now" aria-label="First button label">
+            <select name="style_1" aria-label="First button style"><option value="solid">Solid</option><option value="outline">Outline</option></select>
+            <input type="text" name="label_2" value="Gift ideas" aria-label="Second button label">
+            <select name="style_2" aria-label="Second button style"><option value="solid">Solid</option><option value="outline" selected>Outline</option></select>
+          </div>
+        </fieldset>
+      </form>
+    </aside>
+
+    <main>
+      <div class="stage" id="stage"><iframe id="preview" title="Store preview with the hero banner section"></iframe></div>
+      <footer>
+        <span>Demo store "Bloom &amp; Co." is made up. Photos: CC0 from <a href="https://stocksnap.io/photo/woman-holding-RFP4F66IW9">StockSnap</a>.</span>
+        <span>The preview uses the section's own stylesheet, loaded from the .liquid file.</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="codeDlg" aria-label="Section code">
+    <div class="bar"><strong>sections/hero-banner.liquid</strong><button type="button" class="btn" id="closeCode" style="background:#1a1a1a;color:#fff">Close</button></div>
+    <pre id="code">Loading…</pre>
+  </dialog>
+
+<script>
+const IMG = {
+  'spring-desktop': { w: 960, h: 640, focal: '72% 40%', alt: 'Woman holding a bouquet of spring flowers' },
+  'shopfront-desktop': { w: 960, h: 641, focal: '45% 50%', alt: 'Flower shop front with buckets of flowers' },
+  'interior-desktop': { w: 960, h: 640, focal: '50% 60%', alt: 'Bright living room interior' },
+  'spring-mobile': { w: 435, h: 640, focal: '50% 40%', alt: 'Bouquet of spring flowers' },
+};
+const POS = [['focal','Use focal point from Shopify admin'],['left top','Top left'],['center top','Top center'],['right top','Top right'],['left center','Middle left'],['center center','Middle center'],['right center','Middle right'],['left bottom','Bottom left'],['center bottom','Bottom center'],['right bottom','Bottom right']];
+document.querySelectorAll('[data-positions]').forEach(s => s.innerHTML = POS.map(([v,l]) => `<option value="${v}">${l}</option>`).join(''));
+
+const f = document.getElementById('f');
+const iframe = document.getElementById('preview');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let sectionCss = '';
+
+// Same markup the Liquid file outputs, built from the current settings.
+function sectionHtml(s) {
+  let desk = s.img_desktop, mob = s.img_mobile;
+  if (!desk) desk = mob; if (!mob) mob = desk;
+  const pos = (p, img) => p === 'focal' ? (img ? IMG[img].focal : 'center center') : p;
+  const ratio = (img, d) => img ? (IMG[img].w / IMG[img].h).toFixed(3) : d;
+  const vars = `--hero-overlay:${s.overlay_color};--hero-overlay-opacity:${s.overlay_opacity / 100};--hero-text:${s.text_color};--hero-pos:${pos(s.pos_desktop, desk)};--hero-pos-mobile:${pos(s.pos_mobile, mob)};--hero-ratio:${ratio(desk, 2)};--hero-ratio-mobile:${ratio(mob, 0.8)};--hero-h:${s.h_desktop}px;--hero-h-mobile:${s.h_mobile}px;`;
+  const cls = `hero-banner hero-banner--${s.height} hero-banner--${s.content_position} hero-banner--align-${s.text_alignment}${s.stack_mobile ? ' hero-banner--stack-mobile' : ''}`;
+  let media;
+  if (desk) {
+    media = `<picture>${s.img_mobile && mob ? `<source media="(max-width: 749px)" srcset="img/${mob}.jpg">` : ''}<img class="hero-banner__img" src="img/${desk}.jpg" width="${IMG[desk].w}" height="${IMG[desk].h}" alt="${esc(IMG[desk].alt)}"></picture>`;
+  } else {
+    media = `<svg class="hero-banner__img hero-banner__placeholder" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="600" fill="#e7e5e0"/><path d="M0 470 L300 300 L520 420 L760 240 L1200 470 V600 H0Z" fill="#cfccc4"/><circle cx="930" cy="150" r="60" fill="#d8d5ce"/></svg>`;
+  }
+  let blocks = '';
+  if (s.b_heading) blocks += `<h2 class="hero-banner__heading hero-banner__heading--${s.heading_size}">${esc(s.heading)}</h2>`;
+  if (s.b_text && s.text) blocks += `<div class="hero-banner__text"><p>${esc(s.text)}</p></div>`;
+  if (s.b_buttons && (s.label_1 || s.label_2)) {
+    blocks += '<div class="hero-banner__buttons">';
+    if (s.label_1) blocks += `<a class="hero-banner__button hero-banner__button--${s.style_1}" href="#">${esc(s.label_1)}</a>`;
+    if (s.label_2) blocks += `<a class="hero-banner__button hero-banner__button--${s.style_2}" href="#">${esc(s.label_2)}</a>`;
+    blocks += '</div>';
+  }
+  return `<section class="${cls}" style="${vars}" aria-label="Featured"><div class="hero-banner__media">${media}<span class="hero-banner__overlay" aria-hidden="true"></span></div>${blocks ? `<div class="hero-banner__content"><div class="hero-banner__box">${blocks}</div></div>` : ''}</section>`;
+}
+
+const storeDoc = () => `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><base href="${location.href.replace(/[^/]*$/, '')}">
+<style>
+  body { margin: 0; font: 15px/1.5 "Helvetica Neue", Arial, sans-serif; color: #121212; }
+  .hero-banner__heading { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+  .bar { background: #2f3b2f; color: #f3efe6; text-align: center; font-size: 12px; padding: 7px; letter-spacing: .05em; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; border-bottom: 1px solid #eee; }
+  .logo { font: 22px Georgia, serif; letter-spacing: .02em; }
+  nav { display: flex; gap: 22px; font-size: 14px; } nav a { color: inherit; text-decoration: none; }
+  .icons { display: flex; gap: 16px; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 34px 28px; }
+  .grid h3 { grid-column: 1 / -1; margin: 0 0 4px; font: 26px Georgia, serif; }
+  .card .ph { aspect-ratio: 4 / 5; background: #efece6; }
+  .card p { margin: 8px 0 0; font-size: 14px; } .card span { color: #6b6b6b; font-size: 13px; }
+  @media (max-width: 749px) { nav { display: none; } header { padding: 14px 18px; } .grid { grid-template-columns: repeat(2, 1fr); padding: 24px 18px; } }
+</style><style id="sectioncss"></style><style id="vars"></style></head><body>
+<div class="bar">Free delivery on orders over $60</div>
+<header><span class="logo">Bloom &amp; Co.</span><nav><a>Shop</a><a>Bouquets</a><a>Plants</a><a>Gifts</a><a>About</a></nav><span class="icons"><span>Search</span><span>Cart (0)</span></span></header>
+<div id="slot"></div>
+<div class="grid"><h3>Bestsellers</h3>${['Tulip bunch','Garden roses','Wildflower jar','Peony box'].map((t,i)=>`<div class="card"><div class="ph"></div><p>${t}</p><span>$${[28,42,35,56][i]}.00</span></div>`).join('')}</div>
+</body></html>`;
+
+function settings() {
+  const d = Object.fromEntries(new FormData(f));
+  for (const k of ['stack_mobile','b_heading','b_text','b_buttons']) d[k] = f.elements[k].checked;
+  return d;
+}
+function render() {
+  const s = settings();
+  document.querySelectorAll('.rangeval').forEach(el => el.textContent = s[el.dataset.for] + (el.dataset.for === 'overlay_opacity' ? '%' : ' px'));
+  const doc = iframe.contentDocument;
+  if (!doc || !doc.getElementById('slot')) return;
+  doc.getElementById('sectioncss').textContent = sectionCss;
+  doc.getElementById('slot').innerHTML = sectionHtml(s);
+}
+iframe.addEventListener('load', render);
+iframe.srcdoc = storeDoc();
+f.addEventListener('input', render);
+f.addEventListener('change', render);
+
+const stage = document.getElementById('stage');
+const setView = mobile => {
+  stage.classList.toggle('mobile', mobile);
+  document.getElementById('vDesktop').setAttribute('aria-pressed', !mobile);
+  document.getElementById('vMobile').setAttribute('aria-pressed', mobile);
+};
+document.getElementById('vDesktop').onclick = () => setView(false);
+document.getElementById('vMobile').onclick = () => setView(true);
+
+const dlg = document.getElementById('codeDlg');
+document.getElementById('showCode').onclick = () => dlg.showModal();
+document.getElementById('closeCode').onclick = () => dlg.close();
+
+fetch('hero-banner.liquid').then(r => r.text()).then(src => {
+  document.getElementById('code').textContent = src;
+  const m = src.match(/{%\s*stylesheet\s*%}([\s\S]*?){%\s*endstylesheet\s*%}/);
+  sectionCss = m ? m[1] : '';
+  render();
+});
+</script>
+</body>
+</html>
