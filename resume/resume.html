@@ -6,134 +6,152 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Giorgi - React developer - Résumé</title>
+<title>Giorgi Geladze - Full-stack developer (Laravel, React) - Résumé</title>
 <style>
   @font-face { font-family: "Instrument Sans"; font-weight: 400 700; src: url("../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2") format("woff2"); }
-  @page { size: A4; margin: 10mm 14mm 9mm; }
-  :root { --ink: #1f1b16; --body: #3f382f; --mute: #6b6257; --rule: #d9d3c8; --accent: #b83614; }
+  @page { size: A4; margin: 11mm 13mm 9mm; }
+  :root { --ink: #1f1b16; --body: #3f382f; --mute: #6b6257; --rule: #ddd6ca; --tint: #f6f1ea; --accent: #b83614; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin: 0; font: 9pt/1.4 "Instrument Sans", sans-serif; color: var(--body); }
+  body { margin: 0; font: 8.9pt/1.42 "Instrument Sans", sans-serif; color: var(--body); }
   a { color: inherit; text-decoration: none; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); }
-  h1 { margin: 0; font-size: 23pt; line-height: 1; letter-spacing: -.03em; font-weight: 500; color: var(--ink); }
-  h1 .role { display: block; margin-top: 4px; font-size: 13pt; font-weight: 400; letter-spacing: -.01em; color: var(--mute); }
-  .contact { text-align: right; font-size: 8.4pt; line-height: 1.5; color: var(--body); }
+  b { font-weight: 600; color: var(--ink); }
+
+  header { display: grid; grid-template-columns: 27mm 1fr auto; gap: 6mm; align-items: center; padding-bottom: 9px; border-bottom: 1.5px solid var(--ink); }
+  .photo { width: 27mm; height: 27mm; border-radius: 50%; object-fit: cover; object-position: 50% 28%; display: block; }
+  h1 { margin: 0; font-size: 22pt; line-height: 1; letter-spacing: -.03em; font-weight: 500; color: var(--ink); }
+  h1 .role { display: block; margin-top: 5px; font-size: 12.5pt; font-weight: 400; letter-spacing: -.01em; color: var(--mute); }
+  .tags { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tags span { font-size: 7.6pt; padding: 1px 7px; border-radius: 99px; background: var(--tint); color: var(--ink); }
+  .contact { text-align: right; font-size: 8.3pt; line-height: 1.6; }
   .contact a { color: var(--ink); }
+
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; border-bottom: .5px solid var(--rule); padding-bottom: 7px; }
+  .numbers div { padding-left: 9px; border-left: 2px solid var(--accent); }
+  .numbers strong { display: block; font-size: 12pt; font-weight: 600; color: var(--ink); letter-spacing: -.02em; line-height: 1.1; }
+  .numbers span { font-size: 7.8pt; color: var(--mute); }
+
   section { margin-top: 8px; }
-  h2 { margin: 0 0 4px; font-size: 9.6pt; letter-spacing: 0; font-weight: 600; color: var(--accent); }
+  h2 { margin: 0 0 4px; font-size: 8pt; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
   p { margin: 0; }
-  .summary { font-size: 9.2pt; color: var(--ink); }
-  .item { margin-top: 6px; break-inside: avoid; }
+  .summary { font-size: 9.1pt; color: var(--ink); }
+  .item { margin-top: 7px; break-inside: avoid; }
   .item:first-of-type { margin-top: 0; }
   .item-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
-  .item-head h3 { margin: 0; font-size: 9.6pt; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+  .item-head h3 { margin: 0; font-size: 9.5pt; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
   .item-head h3 span { font-weight: 400; color: var(--body); }
-  .when { flex-shrink: 0; font-size: 8.4pt; color: var(--mute); font-variant-numeric: tabular-nums; }
-  .stack { font-size: 8pt; color: var(--mute); margin-top: 1px; }
-  ul { margin: 2px 0 0; padding-left: 14px; }
-  li { margin-top: 1px; }
+  .when { flex-shrink: 0; font-size: 8.2pt; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .stack { font-size: 7.9pt; color: var(--mute); margin-top: 1px; }
+  ul { margin: 2px 0 0; padding-left: 13px; }
+  li { margin-top: 1.5px; }
   li::marker { color: var(--accent); }
-  .skills { display: grid; grid-template-columns: 118px 1fr; gap: 2px 12px; }
+  .link { color: var(--ink); border-bottom: .5px solid var(--rule); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; }
+  .proj { break-inside: avoid; margin-top: 5px; }
+  .proj p { font-size: 8.5pt; }
+  .proj .stack { margin-top: 0; }
+  .skills { display: grid; grid-template-columns: 30mm 1fr; gap: 2px 10px; margin: 0; }
   .skills dt { font-weight: 600; color: var(--ink); }
   .skills dd { margin: 0; }
-  .link { color: var(--ink); border-bottom: .5px solid var(--rule); }
+  .edu p { margin-top: 2px; }
 </style>
 </head>
 <body>
   <header>
-    <h1>Giorgi <span class="role">React developer</span></h1>
+    <img class="photo" src="photo.jpg" alt="Giorgi Geladze">
+    <div>
+      <h1>Giorgi Geladze <span class="role">Full-stack developer · Laravel, PHP and React</span></h1>
+      <div class="tags"><span>SaaS products</span><span>Booking platforms</span><span>Web apps and dashboards</span><span>APIs and integrations</span></div>
+    </div>
     <div class="contact">
-      Tbilisi, Georgia · fully remote<br>
+      Tbilisi, Georgia (GMT+4) · remote<br>
       <a href="mailto:giorgi@madebygio.dev">giorgi@madebygio.dev</a><br>
-      <a href="https://madebygio.dev">madebygio.dev</a> · <a href="https://github.com/geopero123">github.com/geopero123</a>
+      <a href="https://madebygio.dev">madebygio.dev</a><br>
+      <a href="https://github.com/geopero123">github.com/geopero123</a>
     </div>
   </header>
 
+  <div class="numbers">
+    <div><strong>~4 years</strong><span>full-stack web development</span></div>
+    <div><strong>4 live products</strong><span>worked on in teams, incl. Eat App and zInspector</span></div>
+    <div><strong>7 own projects</strong><span>designed, built and live on madebygio.dev</span></div>
+  </div>
+
   <section>
     <h2>Summary</h2>
-    <p class="summary">React developer with professional full-stack experience, now freelancing and open to React and frontend roles. I design, build and ship web apps, including Tempest Archive, a spoiler-aware reference site with 304 prerendered pages.</p>
+    <p class="summary">Full-stack developer with almost 4 years of experience building and maintaining live web products in Laravel/PHP and JavaScript/React. I've worked in development teams on SaaS used by thousands of businesses (restaurant reservations, property inspections, last-mile delivery) and on a live booking platform, and I design, build and ship my own web apps. I write clear updates, ship in small pieces and give honest estimates.</p>
   </section>
 
   <section>
     <h2>Experience</h2>
     <div class="item">
-      <div class="item-head"><h3>Independent developer (freelance) <span>- <a class="link" href="https://madebygio.dev">madebygio.dev</a></span></h3><span class="when">2026 - present</span></div>
+      <div class="item-head"><h3>Full-stack developer <span>- development team, working under a senior developer</span></h3><span class="when">2023 - present</span></div>
+      <p class="stack">Laravel · PHP · JavaScript · React · MySQL</p>
       <ul>
-        <li>Taking on freelance web projects; design, build and deploy my own products, each live on its own domain on Vercel or Cloudflare.</li>
-        <li>Built my portfolio in Astro with a Playwright test suite covering six screen widths, keyboard use, reduced motion and accessibility.</li>
+        <li><b>Eat App</b> (<a class="link" href="https://restaurant.eatapp.co/">restaurant.eatapp.co</a>): restaurant and hotel reservation software with table management, a guest CRM and messaging.</li>
+        <li><b>zInspector</b> (<a class="link" href="https://zinspector.com/">zinspector.com</a>): property inspection platform used by 40,000+ property managers, with web and mobile apps.</li>
+        <li><b>Elite EXTRA</b> (<a class="link" href="https://eliteextra.com/">eliteextra.com</a>): last-mile delivery and logistics software (dispatch, orders, reports).</li>
+        <li>Built and maintained front-end and back-end features, fixed bugs and shipped updates to products in daily use.</li>
       </ul>
     </div>
     <div class="item">
-      <div class="item-head"><h3>Full-stack developer <span>- an online booking platform for sports venues</span></h3><span class="when">Oct 2025 - Nov 2026</span></div>
-      <p class="stack">Next.js, MUI, Laravel, PHP</p>
+      <div class="item-head"><h3>Full-stack developer <span>- online booking platform for sports venues, Georgia</span></h3><span class="when">Oct 2025 - Nov 2026</span></div>
+      <p class="stack">Next.js · MUI · Laravel · PHP</p>
       <ul>
-        <li>Worked on a Georgian platform for booking football pitches, tennis courts and bowling lanes online, with live availability, card payment and SMS confirmation.</li>
+        <li>Worked on a platform for booking football pitches, tennis courts and bowling lanes online, with live availability, card payment and SMS confirmation.</li>
         <li>Built landing pages and popup modals, worked on backend features and fixed bugs across the stack.</li>
       </ul>
     </div>
     <div class="item">
-      <div class="item-head"><h3>Developer under senior mentorship</h3><span class="when">2024</span></div>
-      <ul><li>Completed web development tasks with guidance and review from a senior developer.</li></ul>
+      <div class="item-head"><h3>Independent developer <span>- freelance and own products · <a class="link" href="https://madebygio.dev">madebygio.dev</a></span></h3><span class="when">2026 - present</span></div>
+      <ul>
+        <li>Design, build and deploy my own products, each live on its own domain on Vercel or Cloudflare; take on freelance web projects and fixes.</li>
+      </ul>
     </div>
   </section>
 
   <section>
-    <h2>Selected projects</h2>
-    <div class="item">
-      <div class="item-head"><h3>Tempest Archive <span>- <a class="link" href="https://tempestarchive.com/">tempestarchive.com</a> · design, frontend, data model</span></h3><span class="when">ongoing</span></div>
-      <p class="stack">React · Vite · Tailwind CSS · Motion · Supabase · Cloudflare</p>
-      <ul>
-        <li>Built a spoiler-aware reference site for a light-novel series: readers pick Anime, Moderate or Full, and every index, dossier and timeline entry follows (Characters index: 39 / 53 / 84 entries).</li>
-        <li>Modelled characters, skills, locations, factions and story events as linked records, so one spoiler setting filters the whole graph without breaking links.</li>
-        <li>Prerendered every route with its own title and description; the sitemap lists 304 URLs.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <div class="item-head"><h3>QUIRE <span>- <a class="link" href="https://quire.madebygio.dev">quire.madebygio.dev</a> · design and development</span></h3><span class="when">2026</span></div>
-      <p class="stack">React 19 · Vite · Tailwind CSS · pdf-lib · marked</p>
-      <ul>
-        <li>Built a Markdown editor with a live typeset preview that exports a real PDF in the browser: selectable text, clickable link annotations, 13.4 KB for a two-page sample.</li>
-        <li>Wrote the PDF layout engine (line breaking, page breaks, tables that repeat their header row), loaded with a dynamic import only on export.</li>
-        <li>Characters outside the PDF's built-in fonts are transliterated or reported by name, never silently dropped.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <ul>
-        <li><b>SiteForge</b> (<a class="link" href="https://siteforge.madebygio.dev">siteforge.madebygio.dev</a>): QA tool that audits live sites and GitHub repositories.</li>
-        <li><b>Tempest Rebirth</b> (<a class="link" href="https://play.tempestarchive.com">play.tempestarchive.com</a>): 3D action RPG built with TypeScript and Three.js.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <div class="item-head"><h3>More browser tools <span>- <a class="link" href="https://github.com/geopero123/browser-tools">source</a> · all process files on the user's device</span></h3><span class="when">2026</span></div>
-      <ul>
-        <li><b>Transmute</b> (<a class="link" href="https://convert.madebygio.dev">convert.madebygio.dev</a>): converts images, DOCX and CSV/TSV/JSON locally; works offline after first load.</li>
-        <li><b>SIGNAL</b> (<a class="link" href="https://qr.madebygio.dev">qr.madebygio.dev</a>): QR codes and nine barcode types, with scannability warnings and decoding tests.</li>
-        <li><b>Folio</b> (<a class="link" href="https://folio.madebygio.dev">folio.madebygio.dev</a>): merge, split and compress PDFs with page thumbnails (pdf-lib, pdf.js).</li>
-      </ul>
+    <h2>Selected own projects</h2>
+    <div class="cols">
+      <div class="proj">
+        <div class="item-head"><h3>SiteForge <span>- <a class="link" href="https://siteforge.madebygio.dev">siteforge.madebygio.dev</a></span></h3></div>
+        <p class="stack">Next.js · TypeScript · Supabase · Playwright · Gemini API</p>
+        <p>Audits a live website and its GitHub repo: console errors, WCAG 2.1 AA checks with axe-core, security headers, leaked keys and vulnerable dependencies, each with evidence and a fix.</p>
+      </div>
+      <div class="proj">
+        <div class="item-head"><h3>Tempest Archive <span>- <a class="link" href="https://tempestarchive.com/">tempestarchive.com</a></span></h3></div>
+        <p class="stack">React · Vite · Tailwind CSS · Supabase · Cloudflare</p>
+        <p>Spoiler-aware reference site with 304 prerendered pages; one spoiler setting filters every index, dossier and timeline without breaking links.</p>
+      </div>
+      <div class="proj">
+        <div class="item-head"><h3>QUIRE, Folio, Transmute, SIGNAL</h3></div>
+        <p class="stack">React 19 · pdf-lib · pdf.js · Canvas API</p>
+        <p>Browser tools that never upload your files: a Markdown-to-PDF editor with its own layout engine, PDF merge/split/compress, a file converter and a QR/barcode maker.</p>
+      </div>
+      <div class="proj">
+        <div class="item-head"><h3>Chrome extensions for Amazon sellers</h3></div>
+        <p class="stack">JavaScript · Chrome Extensions (Manifest V3)</p>
+        <p>An FBA profit calculator side panel and a price tracker, with live demos at <a class="link" href="https://madebygio.dev/extensions">madebygio.dev/extensions</a>.</p>
+      </div>
     </div>
   </section>
 
   <section>
     <h2>Skills</h2>
     <dl class="skills">
-      <dt>Programming</dt><dd>JavaScript, TypeScript, HTML, CSS, PHP, SQL, Python, C++</dd>
-      <dt>Frontend</dt><dd>React (incl. React 19), Next.js, Astro, Tailwind CSS, MUI, Motion, Canvas API, SVG</dd>
-      <dt>Backend and data</dt><dd>Laravel, MySQL, Supabase (auth, accounts)</dd>
-      <dt>Tooling</dt><dd>Vite, Git and GitHub, Vercel, Cloudflare, Playwright, axe-core</dd>
-      <dt>Practice</dt><dd>Accessibility (keyboard, reduced motion, WCAG AA), prerendering, client-side file processing</dd>
-      <dt>Languages</dt><dd>Georgian (native), English (B2-C1), German (basic)</dd>
+      <dt>Back end</dt><dd>Laravel, PHP, MySQL, REST APIs, third-party integrations (payments, email, SMS), Supabase</dd>
+      <dt>Front end</dt><dd>JavaScript, TypeScript, React, Next.js, Astro, Blade, Tailwind CSS, MUI, HTML, CSS</dd>
+      <dt>Tooling</dt><dd>Git and GitHub, Vite, Vercel, Cloudflare, Playwright, axe-core</dd>
+      <dt>Practice</dt><dd>Responsive and accessible UI (WCAG AA), performance, debugging legacy code, small reviewable releases</dd>
+      <dt>Languages</dt><dd>Georgian (native), English (fluent), German (basic)</dd>
     </dl>
   </section>
 
-  <section>
+  <section class="edu">
     <h2>Education</h2>
-    <div class="item">
-      <div class="item-head"><h3>The Complete 2024 Web Development Bootcamp <span>- Udemy, Dr. Angela Yu · 61.5 hours · <a class="link" href="https://ude.my/UC-830e1231-341a-42cf-b090-92af0cb4b624">certificate</a></span></h3><span class="when">Jul 2024</span></div>
-    </div>
-    <div class="item">
-      <div class="item-head"><h3>Mziuri <span>- programming school · C++, algorithms, programming contests</span></h3><span class="when">from 2019</span></div>
-    </div>
+    <p><b>The Complete Web Development Bootcamp</b> - Udemy, Dr. Angela Yu · 61.5 hours · <a class="link" href="https://ude.my/UC-830e1231-341a-42cf-b090-92af0cb4b624">certificate</a> <span class="when">· Jul 2024</span></p>
+    <p><b>Mziuri programming school</b> - C++, algorithms, programming contests <span class="when">· from 2019</span></p>
   </section>
 </body>
 </html>

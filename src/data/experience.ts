@@ -15,6 +15,16 @@ export const experience: readonly ExperienceEntry[] = [
   },
   {
     role: 'Full-stack developer',
+    organization: 'Development team, working under a senior developer',
+    period: '2023 - now',
+    description: [
+      'Helped build and maintain SaaS products used by thousands of businesses: Eat App (restaurant and hotel reservations), zInspector (property inspections, 40,000+ property managers) and Elite EXTRA (last-mile delivery software).',
+      'Built front-end and back-end features, fixed bugs and shipped updates to live products.',
+    ],
+    stack: ['Laravel', 'PHP', 'JavaScript', 'React'],
+  },
+  {
+    role: 'Full-stack developer',
     organization: 'An online booking platform for sports venues',
     period: 'Oct 2025 - Nov 2026',
     description: [
@@ -22,11 +32,6 @@ export const experience: readonly ExperienceEntry[] = [
       'Built landing pages and popup modals, worked on backend features and fixed bugs across the stack.',
     ],
     stack: ['Next.js', 'MUI', 'Laravel', 'PHP'],
-  },
-  {
-    role: 'Developer under senior mentorship',
-    period: '2024',
-    description: ['Completed web development tasks with guidance and review from a senior developer.'],
   },
 ];
 
