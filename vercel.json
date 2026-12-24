@@ -29,11 +29,32 @@
       "source": "/presentations/:path*",
       "destination": "/presentation/:path*",
       "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/:slug([a-z0-9-]+)",
+      "destination": "/demo/:slug/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/demo/:path(.+)",
+      "destination": "https://madebygio-demos.netlify.app/:path"
     }
   ],
   "headers": [
     {
-      "source": "/((?!demos/calorie-calculator/embed).*)",
+      "source": "/((?!demos/calorie-calculator/embed|demo/).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -58,6 +79,39 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/demo/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         }
       ]
     },
