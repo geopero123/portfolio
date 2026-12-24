@@ -41,20 +41,426 @@
       "permanent": false
     },
     {
-      "source": "/demo/:slug([a-z0-9-]+)",
-      "destination": "/demo/:slug/",
+      "source": "/demo/asureti-shop(.*)",
+      "destination": "/asureti/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/bitadze(.*)",
+      "destination": "/bitadze-tea-museum/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/boxing(.*)",
+      "destination": "/tbilisi-boxing-academy/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/carpets(.*)",
+      "destination": "/caucasian-carpets/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/color-bar(.*)",
+      "destination": "/the-color-bar/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/cooking-class(.*)",
+      "destination": "/tbilisi-cooking-class/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/dog-school(.*)",
+      "destination": "/kakhas-school/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/driving-varketili(.*)",
+      "destination": "/driving-school-varketili/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/etg-catering(.*)",
+      "destination": "/etg/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/games-guild(.*)",
+      "destination": "/board-games-guild/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/gangster(.*)",
+      "destination": "/gangster-barbershop/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/glass-art(.*)",
+      "destination": "/glass-art-studio/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/groomer(.*)",
+      "destination": "/groomer-ninoshvili/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/heeley-bottom(.*)",
+      "destination": "/heeley-bottom-cafe/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/judo-club(.*)",
+      "destination": "/judo-club-georgia/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/laptop-center(.*)",
+      "destination": "/laptop-center-30/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/laundry(.*)",
+      "destination": "/laundry-chikobava/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/leak-check(.*)",
+      "destination": "/water-leak-repair/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/lese-knives(.*)",
+      "destination": "/lese/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/mariano-jewelry(.*)",
+      "destination": "/marianos-jewelry/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/moto-rent(.*)",
+      "destination": "/moto-rent-georgia/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/murrells(.*)",
+      "destination": "/murrells-bakery/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/music-school(.*)",
+      "destination": "/new-music-school/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/nari(.*)",
+      "destination": "/nari-ceramic-studio/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/ndma-massage(.*)",
+      "destination": "/ndma-studio/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/piercing(.*)",
+      "destination": "/penetro-piercing/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/plov-leyla(.*)",
+      "destination": "/plov-house-leyla/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/prime-photo(.*)",
+      "destination": "/prime-photo-studio/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/print-land(.*)",
+      "destination": "/3d-print-land/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/private-guide(.*)",
+      "destination": "/private-tour-guide/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/rent-tools(.*)",
+      "destination": "/rent-tbilisi/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/saikou(.*)",
+      "destination": "/saikou-sushi-bar/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/samida-cakes(.*)",
+      "destination": "/samidacakecraft/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/sema(.*)",
+      "destination": "/sema-barbershop/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/shoe-repair(.*)",
+      "destination": "/shoe-repair-ingorokva/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/sugar-waxing(.*)",
+      "destination": "/tbilisi-sugar-waxing/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/table-tennis(.*)",
+      "destination": "/table-tennis-club/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/tow-truck(.*)",
+      "destination": "/tow-truck-tbilisi/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/tyres-247(.*)",
+      "destination": "/vulcanization-247/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/washing-machines(.*)",
+      "destination": "/washing-machine-repair/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/watch-service(.*)",
+      "destination": "/watch-service-kidobani/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/windshield(.*)",
+      "destination": "/windshield-repair/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/wine-cellar(.*)",
+      "destination": "/laliashvilebi/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/youngs-books(.*)",
+      "destination": "/youngs-interesting-books/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/:slug(abyssinia|ac-repair|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|book-house|cafe-novel|caliente|car-keys|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|electromaster|elliot|embroidery|engraving-guru|escape-room|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gemti|general-motorcycles|geo-geni|gla-autos|goshia|green-house|hayes-seafoods|histar-vr|honey-house|indigo-cat|kit-club|krichi-krichi|lart-school|lash-and-brow|laughing-barrel|luxio|maluli|megapixel|miniazone|ml-service|mr-roboto|mtisken|music-store|mutabor|mycha|natellas-bread|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|photographer-tbilisi|phull-watch|pilates-tbilisi|ponchiks|premium-balloons|ralph-thickitts|refinish-hub|robo-coder|rr-kitchen|shadiani|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|tbo-center|tesuti|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tshirt-print|turbo-burgers|we-clean|when-in-tbilisi|xo-vinyl|yellow-studio|yoga-studio-9|yourkey|zoomies)",
+      "destination": "/:slug/",
+      "permanent": false
+    },
+    {
+      "source": "/demo/:slug(abyssinia|ac-repair|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|book-house|cafe-novel|caliente|car-keys|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|electromaster|elliot|embroidery|engraving-guru|escape-room|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gemti|general-motorcycles|geo-geni|gla-autos|goshia|green-house|hayes-seafoods|histar-vr|honey-house|indigo-cat|kit-club|krichi-krichi|lart-school|lash-and-brow|laughing-barrel|luxio|maluli|megapixel|miniazone|ml-service|mr-roboto|mtisken|music-store|mutabor|mycha|natellas-bread|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|photographer-tbilisi|phull-watch|pilates-tbilisi|ponchiks|premium-balloons|ralph-thickitts|refinish-hub|robo-coder|rr-kitchen|shadiani|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|tbo-center|tesuti|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tshirt-print|turbo-burgers|we-clean|when-in-tbilisi|xo-vinyl|yellow-studio|yoga-studio-9|yourkey|zoomies)/:rest(.*)",
+      "destination": "/:slug/",
+      "permanent": false
+    },
+    {
+      "source": "/:slug(3d-print-land|abyssinia|ac-repair|asureti|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|bitadze-tea-museum|board-games-guild|book-house|cafe-novel|caliente|car-keys|caucasian-carpets|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|driving-school-varketili|electromaster|elliot|embroidery|engraving-guru|escape-room|etg|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gangster-barbershop|gemti|general-motorcycles|geo-geni|gla-autos|glass-art-studio|goshia|green-house|groomer-ninoshvili|hayes-seafoods|heeley-bottom-cafe|histar-vr|honey-house|indigo-cat|judo-club-georgia|kakhas-school|kit-club|krichi-krichi|laliashvilebi|laptop-center-30|lart-school|lash-and-brow|laughing-barrel|laundry-chikobava|lese|luxio|maluli|marianos-jewelry|megapixel|miniazone|ml-service|moto-rent-georgia|mr-roboto|mtisken|murrells-bakery|music-store|mutabor|mycha|nari-ceramic-studio|natellas-bread|ndma-studio|new-music-school|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|penetro-piercing|photographer-tbilisi|phull-watch|pilates-tbilisi|plov-house-leyla|ponchiks|premium-balloons|prime-photo-studio|private-tour-guide|ralph-thickitts|refinish-hub|rent-tbilisi|robo-coder|rr-kitchen|saikou-sushi-bar|samidacakecraft|sema-barbershop|shadiani|shoe-repair-ingorokva|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|table-tennis-club|tbilisi-boxing-academy|tbilisi-cooking-class|tbilisi-sugar-waxing|tbo-center|tesuti|the-color-bar|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tow-truck-tbilisi|tshirt-print|turbo-burgers|vulcanization-247|washing-machine-repair|watch-service-kidobani|water-leak-repair|we-clean|when-in-tbilisi|windshield-repair|xo-vinyl|yellow-studio|yoga-studio-9|youngs-interesting-books|yourkey|zoomies)",
+      "destination": "/:slug/",
       "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/demo/:path(.+)",
-      "destination": "https://madebygio-demos.netlify.app/:path"
+      "source": "/:slug(abyssinia|ac-repair|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|book-house|cafe-novel|caliente|car-keys|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|electromaster|elliot|embroidery|engraving-guru|escape-room|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gemti|general-motorcycles|geo-geni|gla-autos|goshia|green-house|hayes-seafoods|histar-vr|honey-house|indigo-cat|kit-club|krichi-krichi|lart-school|lash-and-brow|laughing-barrel|luxio|maluli|megapixel|miniazone|ml-service|mr-roboto|mtisken|music-store|mutabor|mycha|natellas-bread|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|photographer-tbilisi|phull-watch|pilates-tbilisi|ponchiks|premium-balloons|ralph-thickitts|refinish-hub|robo-coder|rr-kitchen|shadiani|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|tbo-center|tesuti|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tshirt-print|turbo-burgers|we-clean|when-in-tbilisi|xo-vinyl|yellow-studio|yoga-studio-9|yourkey|zoomies)/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/:slug/:path"
+    },
+    {
+      "source": "/asureti/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/asureti-shop/:path"
+    },
+    {
+      "source": "/bitadze-tea-museum/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/bitadze/:path"
+    },
+    {
+      "source": "/tbilisi-boxing-academy/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/boxing/:path"
+    },
+    {
+      "source": "/caucasian-carpets/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/carpets/:path"
+    },
+    {
+      "source": "/the-color-bar/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/color-bar/:path"
+    },
+    {
+      "source": "/tbilisi-cooking-class/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/cooking-class/:path"
+    },
+    {
+      "source": "/kakhas-school/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/dog-school/:path"
+    },
+    {
+      "source": "/driving-school-varketili/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/driving-varketili/:path"
+    },
+    {
+      "source": "/etg/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/etg-catering/:path"
+    },
+    {
+      "source": "/board-games-guild/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/games-guild/:path"
+    },
+    {
+      "source": "/gangster-barbershop/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/gangster/:path"
+    },
+    {
+      "source": "/glass-art-studio/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/glass-art/:path"
+    },
+    {
+      "source": "/groomer-ninoshvili/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/groomer/:path"
+    },
+    {
+      "source": "/heeley-bottom-cafe/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/heeley-bottom/:path"
+    },
+    {
+      "source": "/judo-club-georgia/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/judo-club/:path"
+    },
+    {
+      "source": "/laptop-center-30/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/laptop-center/:path"
+    },
+    {
+      "source": "/laundry-chikobava/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/laundry/:path"
+    },
+    {
+      "source": "/water-leak-repair/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/leak-check/:path"
+    },
+    {
+      "source": "/lese/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/lese-knives/:path"
+    },
+    {
+      "source": "/marianos-jewelry/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/mariano-jewelry/:path"
+    },
+    {
+      "source": "/moto-rent-georgia/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/moto-rent/:path"
+    },
+    {
+      "source": "/murrells-bakery/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/murrells/:path"
+    },
+    {
+      "source": "/new-music-school/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/music-school/:path"
+    },
+    {
+      "source": "/nari-ceramic-studio/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/nari/:path"
+    },
+    {
+      "source": "/ndma-studio/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/ndma-massage/:path"
+    },
+    {
+      "source": "/penetro-piercing/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/piercing/:path"
+    },
+    {
+      "source": "/plov-house-leyla/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/plov-leyla/:path"
+    },
+    {
+      "source": "/prime-photo-studio/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/prime-photo/:path"
+    },
+    {
+      "source": "/3d-print-land/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/print-land/:path"
+    },
+    {
+      "source": "/private-tour-guide/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/private-guide/:path"
+    },
+    {
+      "source": "/rent-tbilisi/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/rent-tools/:path"
+    },
+    {
+      "source": "/saikou-sushi-bar/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/saikou/:path"
+    },
+    {
+      "source": "/samidacakecraft/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/samida-cakes/:path"
+    },
+    {
+      "source": "/sema-barbershop/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/sema/:path"
+    },
+    {
+      "source": "/shoe-repair-ingorokva/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/shoe-repair/:path"
+    },
+    {
+      "source": "/tbilisi-sugar-waxing/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/sugar-waxing/:path"
+    },
+    {
+      "source": "/table-tennis-club/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/table-tennis/:path"
+    },
+    {
+      "source": "/tow-truck-tbilisi/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/tow-truck/:path"
+    },
+    {
+      "source": "/vulcanization-247/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/tyres-247/:path"
+    },
+    {
+      "source": "/washing-machine-repair/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/washing-machines/:path"
+    },
+    {
+      "source": "/watch-service-kidobani/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/watch-service/:path"
+    },
+    {
+      "source": "/windshield-repair/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/windshield/:path"
+    },
+    {
+      "source": "/laliashvilebi/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/wine-cellar/:path"
+    },
+    {
+      "source": "/youngs-interesting-books/:path(.*)",
+      "destination": "https://madebygio-demos.netlify.app/youngs-books/:path"
     }
   ],
   "headers": [
     {
-      "source": "/((?!demos/calorie-calculator/embed|demo/).*)",
+      "source": "/((?!demos/calorie-calculator/embed|(?:3d-print-land|abyssinia|ac-repair|asureti|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|bitadze-tea-museum|board-games-guild|book-house|cafe-novel|caliente|car-keys|caucasian-carpets|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|driving-school-varketili|electromaster|elliot|embroidery|engraving-guru|escape-room|etg|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gangster-barbershop|gemti|general-motorcycles|geo-geni|gla-autos|glass-art-studio|goshia|green-house|groomer-ninoshvili|hayes-seafoods|heeley-bottom-cafe|histar-vr|honey-house|indigo-cat|judo-club-georgia|kakhas-school|kit-club|krichi-krichi|laliashvilebi|laptop-center-30|lart-school|lash-and-brow|laughing-barrel|laundry-chikobava|lese|luxio|maluli|marianos-jewelry|megapixel|miniazone|ml-service|moto-rent-georgia|mr-roboto|mtisken|murrells-bakery|music-store|mutabor|mycha|nari-ceramic-studio|natellas-bread|ndma-studio|new-music-school|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|penetro-piercing|photographer-tbilisi|phull-watch|pilates-tbilisi|plov-house-leyla|ponchiks|premium-balloons|prime-photo-studio|private-tour-guide|ralph-thickitts|refinish-hub|rent-tbilisi|robo-coder|rr-kitchen|saikou-sushi-bar|samidacakecraft|sema-barbershop|shadiani|shoe-repair-ingorokva|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|table-tennis-club|tbilisi-boxing-academy|tbilisi-cooking-class|tbilisi-sugar-waxing|tbo-center|tesuti|the-color-bar|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tow-truck-tbilisi|tshirt-print|turbo-burgers|vulcanization-247|washing-machine-repair|watch-service-kidobani|water-leak-repair|we-clean|when-in-tbilisi|windshield-repair|xo-vinyl|yellow-studio|yoga-studio-9|youngs-interesting-books|yourkey|zoomies)/).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -83,7 +489,7 @@
       ]
     },
     {
-      "source": "/demo/(.*)",
+      "source": "/:slug(3d-print-land|abyssinia|ac-repair|asureti|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|bitadze-tea-museum|board-games-guild|book-house|cafe-novel|caliente|car-keys|caucasian-carpets|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|driving-school-varketili|electromaster|elliot|embroidery|engraving-guru|escape-room|etg|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gangster-barbershop|gemti|general-motorcycles|geo-geni|gla-autos|glass-art-studio|goshia|green-house|groomer-ninoshvili|hayes-seafoods|heeley-bottom-cafe|histar-vr|honey-house|indigo-cat|judo-club-georgia|kakhas-school|kit-club|krichi-krichi|laliashvilebi|laptop-center-30|lart-school|lash-and-brow|laughing-barrel|laundry-chikobava|lese|luxio|maluli|marianos-jewelry|megapixel|miniazone|ml-service|moto-rent-georgia|mr-roboto|mtisken|murrells-bakery|music-store|mutabor|mycha|nari-ceramic-studio|natellas-bread|ndma-studio|new-music-school|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|penetro-piercing|photographer-tbilisi|phull-watch|pilates-tbilisi|plov-house-leyla|ponchiks|premium-balloons|prime-photo-studio|private-tour-guide|ralph-thickitts|refinish-hub|rent-tbilisi|robo-coder|rr-kitchen|saikou-sushi-bar|samidacakecraft|sema-barbershop|shadiani|shoe-repair-ingorokva|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|table-tennis-club|tbilisi-boxing-academy|tbilisi-cooking-class|tbilisi-sugar-waxing|tbo-center|tesuti|the-color-bar|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tow-truck-tbilisi|tshirt-print|turbo-burgers|vulcanization-247|washing-machine-repair|watch-service-kidobani|water-leak-repair|we-clean|when-in-tbilisi|windshield-repair|xo-vinyl|yellow-studio|yoga-studio-9|youngs-interesting-books|yourkey|zoomies)/:path(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
