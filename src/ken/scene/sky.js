@@ -26,7 +26,7 @@ export function makeSky(shared) {
         vec3 col=mix(z2,z1,smoothstep(0.02,.26,h)); col=mix(col,z0,smoothstep(.16,.78,h));
         float glow=exp(-h*9.)*(.25+.75*az); col=mix(col,z3,clamp(glow,0.,1.)*mix(1.,.72,uNight));
         // long thin clouds holding the last pink
-        vec2 cp=d.xz/(h+.22); float cl=textureLod(uNoise,(cp*vec2(1.1,2.6)+vec2(uTime*.004,0.))/8.0,0.).a; cl=smoothstep(.52,.86,cl)*smoothstep(.02,.16,h)*smoothstep(.75,.25,h);
+        vec2 cp=d.xz/(h+.22); float cl=textureLod(uNoise,(cp*vec2(1.1,2.6)+vec2(uTime*.004,0.))/8.0,0.).a; cl=smoothstep(.45,.80,cl)*smoothstep(.02,.16,h)*smoothstep(.75,.25,h);
         col=mix(col,mix(z2,z3,az)*1.12,cl*mix(.6,.34,uNight));
         // stars
         vec3 sp=d*170.; vec3 id=floor(sp); float r=h1(id); vec3 f=fract(sp)-.5; float s=step(.9965,r)*smoothstep(.34,.0,length(f));

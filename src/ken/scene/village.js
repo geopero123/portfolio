@@ -54,7 +54,7 @@ export function makeVillage(shared) {
     window_(hx + Math.sign(hx) * (W / 2 + 0.008), 0.55, 0.3, 0.22, 0.26, (Math.sign(hx) * Math.PI) / 2, m);
   }
   const group = new THREE.Group();
-  const mesh = new THREE.Mesh(mergeGeometries(stone.map((g) => { for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color'].includes(k)) g.deleteAttribute(k); return g; })), matte('stone', { vertexColors: true }, shared));
+  const mesh = new THREE.Mesh(mergeGeometries(stone.map((g) => { for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color'].includes(k)) g.deleteAttribute(k); return g; })), matte('stone', { vertexColors: true }, shared, null, false));
   const wm = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb45c').multiplyScalar(2.3), side: THREE.DoubleSide, fog: false });
   group.add(mesh, new THREE.Mesh(mergeGeometries(win.map((g) => (g.index ? g.toNonIndexed() : g))), wm));
   group.children.forEach((m) => { m.renderOrder = 3; m.matrixAutoUpdate = false; });
@@ -74,15 +74,15 @@ export function makeForest(shared, tier) {
   }
   const tree = mergeGeometries(parts);
   const mat = matte('fir', { color: '#ffffff', side: THREE.FrontSide }, shared, (s) => {
+    s.uniforms.uNoise = shared.ridgeTex;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aE; varying vec3 vL; varying float vR,vE;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvE=aE; vL=position; vR=fract(instanceMatrix[3].x*3.7+instanceMatrix[3].z*1.3);');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vL; varying float vR,vE; float fh(vec2 p){ return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5); }
-      float fn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(fh(i),fh(i+vec2(1,0)),f.x),mix(fh(i+vec2(0,1)),fh(i+vec2(1,1)),f.x),f.y); }`)
+      varying vec3 vL; varying float vR,vE; uniform sampler2D uNoise; float fn(vec2 p){ return texture2D(uNoise,p/32.,-1.).b; }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       float a=atan(vL.x,vL.z); float n=fn(vec2(a*13.+vR*9.,vL.y*3.5))*.55+fn(vec2(a*26.,vL.y*11.))*.45;
       float snow=smoothstep(.10,.62,vE*.95+(n-.5)*1.15)*smoothstep(1.35,.55,vE+(n-.5)*.7);
       vec3 green=mix(vec3(.006,.020,.034),vec3(.018,.052,.060),n); diffuseColor.rgb=mix(green,vec3(.42,.52,.86),snow*.52);`);
-  });
+  }, false);
   const n = tier.high ? 620 : 420, d = new THREE.Object3D(), PARTS = 16, cells = Array.from({ length: PARTS }, () => []);
   let i = 0, guard = 0;
   while (i < n && guard++ < 20000) {

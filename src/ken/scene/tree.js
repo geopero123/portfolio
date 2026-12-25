@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { rng, lerp, smooth, clamp, noise, TAU } from '../util.js';
-import { SH, matte, shareInstances } from './fast.js';
+import { SH, LAMP, matte, shareInstances } from './fast.js';
 
 export const TOP = 7.15; // where the star sits
 const MID = new THREE.Vector3(0, 2.6, 0);
@@ -94,8 +94,7 @@ export function makeTree(shared, tier) {
     side: THREE.DoubleSide, uniforms: { uLit: shared.lit, uTime: shared.time, uSH: shared.sh, uSky: shared.sky, ...L },
     // Needles are only a pixel or two wide, so lighting their corners looks the same as lighting every pixel.
     vertexShader: `attribute float aTip; attribute vec3 aGlow,aInfo; varying vec3 vC; uniform float uTime,uLit;
-      uniform vec3 uHemiA,uHemiB,uMoonD,uMoonC,uRoseD,uRoseC,uPA,uPB,uPC,uPAc,uPCc,uFogC; uniform float uFogD; ${SH}
-      vec3 lamp(vec3 p,vec3 at,vec3 c,float cut,float dec,vec3 n){ vec3 l=at-p; float d=length(l),q=d/cut; q*=q; q*=q; q=clamp(1.-q,0.,1.); return c*max(dot(n,l/d),0.)*q*q/max(pow(d,dec),.01); }
+      uniform vec3 uHemiA,uHemiB,uMoonD,uMoonC,uRoseD,uRoseC,uFogC; uniform float uFogD; ${SH} ${LAMP}
       // the sheen that makes needles catch the low sun (same formula three uses, roughness .62)
       float sheen(vec3 l,vec3 n,vec3 e){ vec3 h=normalize(l+e); float nh=clamp(dot(n,h),0.,1.),nl=clamp(dot(n,l),0.,1.),nv=clamp(dot(n,e),0.,1.),vh=clamp(dot(e,h),0.,1.),k=.1478,q=nh*nh*(k-1.)+1.;
         return k*.3183099/(q*q)*.5/max(nl*sqrt(k+(1.-k)*nv*nv)+nv*sqrt(k+(1.-k)*nl*nl),1e-4)*(.04+.96*exp2((-5.55473*vh-6.98316)*vh))*nl; }
@@ -105,7 +104,7 @@ export function makeTree(shared, tier) {
         vec3 deep=vec3(.006,.030,.026),fresh=mix(vec3(.022,.115,.062),vec3(.050,.155,.052),aInfo.y), a=mix(deep,fresh,aTip*.85+.1);
         float sn=smoothstep(.35,.95,n.y+(aInfo.y-.5)*.9)*aInfo.z*smoothstep(.25,1.,aTip); a=mix(a,vec3(.46,.56,.82),sn*.8);
         vec3 sky=skyE(n), soft=(mix(uHemiB,uHemiA,.5*n.y+.5)+sky)*aInfo.x;
-        vec3 key=uMoonC*max(dot(n,uMoonD),0.)+uRoseC*max(dot(n,uRoseD),0.)+lamp(p,uPA,uPAc,12.,1.7,n)+lamp(p,uPB,uPAc,12.,1.7,n)+lamp(p,uPC,uPCc,7.,1.8,n);
+        vec3 key=uMoonC*max(dot(n,uMoonD),0.)+uRoseC*max(dot(n,uRoseD),0.)+lamps(p,n);
         float on=smoothstep(0.,.9,uLit*8.3-instanceMatrix[3].y);
         vec3 c=(a*(soft+key*mix(.25,1.,aInfo.x))+sky*aInfo.x*aInfo.x*.018)*.3183099+(uRoseC*sheen(uRoseD,n,e)+uMoonC*sheen(uMoonD,n,e))*aInfo.x*1.12+aGlow*on*(a*2.+vec3(.010,.013,.004)*aTip);
         float f=uFogD*mv.z; vC=mix(c,uFogC,1.-exp(-f*f)); }`,
@@ -136,7 +135,7 @@ export function makeTree(shared, tier) {
     needleGroup.add(im); const edge = list.findIndex((s) => s.k < 0.62); wedges.push({ im, near: im.geometry, far: clone(far), a: ((w + 0.5) / WEDGE) * TAU, n: list.length, rim: edge < 0 ? list.length : edge, at: im.boundingSphere.center });
   }
   // The shadow only needs the outline: a dozen broad needles per twig, drawn on the frames when the shadow is redrawn.
-  const castG = sprigGeometry(tier.high ? 14 : 12, tier.high ? 0.05 : 0.066, true); castG.deleteAttribute('aTip'); const caster = new THREE.InstancedMesh(castG, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide }), sprigs.length); sprigs.forEach((s, i) => caster.setMatrixAt(i, s.m)); caster.castShadow = true; caster.frustumCulled = false; caster.visible = false; caster.matrixAutoUpdate = false;
+  const castG = sprigGeometry(tier.high ? 14 : 12, tier.high ? 0.066 : 0.08, true); castG.deleteAttribute('aTip'); const caster = new THREE.InstancedMesh(castG, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide }), sprigs.length); sprigs.forEach((s, i) => caster.setMatrixAt(i, s.m)); caster.castShadow = true; caster.frustumCulled = false; caster.visible = false; caster.matrixAutoUpdate = false;
   const needles = { caster, share: 1, update(cam, k) {
     const A = Math.atan2(cam.position.x, cam.position.z), D = Math.max(Math.hypot(cam.position.x, cam.position.z), 2.7), lim = Math.acos(clamp(1.5 / D)) + TAU / WEDGE / 2;
     for (const w of wedges) {
@@ -186,8 +185,8 @@ export function makeTree(shared, tier) {
     const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(pc, 3)); hg.setAttribute('aPh', new THREE.Float32BufferAttribute(ph, 1));
     halo = new THREE.Points(hg, new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uLit: shared.lit, uTime: shared.time, uPx: shared.px },
-      vertexShader: 'attribute vec3 color; attribute float aPh; uniform float uLit,uTime,uPx; varying vec3 vC; void main(){ float fy=uLit*8.3-position.y; float on=smoothstep(0.,.25,fy)*(.7+.3*sin(uTime*1.7+aPh)); vC=color*on; vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv; gl_Position.z-=.0006*gl_Position.w; gl_PointSize=uPx*.36/-mv.z; }',
-      fragmentShader: 'varying vec3 vC; void main(){ float d=length(gl_PointCoord-.5)*2.; float a=pow(max(1.-d,0.),2.6); gl_FragColor=vec4(vC*a*.42,1.); }',
+      vertexShader: 'attribute vec3 color; attribute float aPh; uniform float uLit,uTime,uPx; varying vec3 vC; void main(){ float fy=uLit*8.3-position.y; float on=smoothstep(0.,.25,fy)*(.7+.3*sin(uTime*1.7+aPh)); vC=color*on; vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv; gl_Position.z-=.0006*gl_Position.w; gl_PointSize=uPx*.28/-mv.z; if(dot(normalize(position.xz+1e-4),normalize(cameraPosition.xz))<-.42) gl_Position=vec4(2.,2.,2.,1.); }',
+      fragmentShader: 'varying vec3 vC; void main(){ float d=length(gl_PointCoord-.5)*2.; float a=pow(max(1.-d*.778,0.),2.6)-.02; gl_FragColor=vec4(vC*max(a,0.)*.42,1.); }',
     })); halo.frustumCulled = false; halo.renderOrder = 3; group.add(halo);
   }
 
@@ -216,7 +215,7 @@ function makeDecor(shared, tier, tips, r) {
   real.forEach((o, i) => { const s = lerp(0.185, 0.115, o.tip.t) * lerp(0.82, 1.14, r()); sets[r() < 0.56 ? 0 : r() < 0.55 ? 1 : 2].push({ ...o, s, c: colours[(i * 5 + ((r() * 3) | 0)) % colours.length], matte: r() < 0.3 }); });
   const capG = mergeGeometries([new THREE.CylinderGeometry(0.17, 0.19, 0.2, 12).translate(0, 1.07, 0), new THREE.TorusGeometry(0.1, 0.022, 6, 14).translate(0, 1.27, 0)]);
   const gold = new THREE.MeshStandardMaterial({ color: '#e9b85a', metalness: 1, roughness: 0.28 });
-  const caps = new THREE.InstancedMesh(capG, gold, real.length); let ci = 0;
+  const capL = mergeGeometries([new THREE.CylinderGeometry(0.17, 0.19, 0.2, 8, 1, true).translate(0, 1.07, 0), new THREE.TorusGeometry(0.1, 0.024, 3, 8).translate(0, 1.27, 0)]), caps = new THREE.InstancedMesh(capG, gold, real.length); shared.lod.add(caps, capG, capL, 9, MID); let ci = 0;
   sets.forEach((set, k) => {
     for (const matte of [false, true]) {
       const list = set.filter((o) => o.matte === matte); if (!list.length) continue;
@@ -237,7 +236,7 @@ function makeDecor(shared, tier, tips, r) {
       const yy = y - (1 - sag) * 0 - sag * 0.15 * (1.15 - t), rad = radiusAt(yy) * 0.985 + 0.02;
       pts.push(new THREE.Vector3(Math.sin(a) * rad, yy, Math.cos(a) * rad));
     }
-    const g = new THREE.SphereGeometry(0.026, 8, 6), tiny = new THREE.SphereGeometry(0.0268, 6, 4), mat = new THREE.MeshStandardMaterial({ color: '#ffd68c', metalness: 0.95, roughness: 0.2, envMapIntensity: 1.6 }); warmFromTree(mat, shared);
+    const g = new THREE.SphereGeometry(0.026, 8, 6), tiny = new THREE.SphereGeometry(0.0275, 5, 3), mat = new THREE.MeshStandardMaterial({ color: '#ffd68c', metalness: 0.95, roughness: 0.2, envMapIntensity: 1.6 }); warmFromTree(mat, shared);
     const im = new THREE.InstancedMesh(g, mat, n); pts.forEach((p, i) => { const s = i % 9 === 0 ? 1.75 : 1; m.makeScale(s, s, s).setPosition(p); im.setMatrixAt(i, m); }); im.frustumCulled = false; shared.lod.add(im, g, tiny, 9, MID); group.add(im);
   }
 

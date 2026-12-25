@@ -71,23 +71,28 @@ export class World {
 
   resize() {
     const w = innerWidth, h = innerHeight; this.w = w; this.h = h;
-    const px = Math.min(devicePixelRatio || 1, this.px || this.tier.maxPx, this.tier.maxPx);
+    const top = Math.min(devicePixelRatio || 1, this.tier.maxPx), px = Math.max(Math.min(0.72, top), top * (this.sharp || 1));
     this.renderer.setPixelRatio(px); this.renderer.setSize(w, h, false); this.postfx?.setSize(this.canvas.width, this.canvas.height);
     const a = w / h; this.camera.aspect = a; this.camera.fov = a > 1 ? 32 : lerp(40, 33, smooth(0.45, 1, a)); this.camera.updateProjectionMatrix();
     this.shared.px.value = (h * px) / (2 * Math.tan((this.camera.fov * Math.PI) / 360)); this.stage?.resize?.(w, h);
     this.fine = 1500 / this.shared.px.value; // turns distance into apparent size for the detail swaps
   }
 
-  // Quality steps, best first: [max pixel ratio, antialiasing samples, share of needles (innermost go first)]
-  applyStep(i) { const S = STEPS[(this.step = clamp(i, 0, STEPS.length - 1))]; this.px = S[0]; this.postfx.setSamples(S[1]); this.tree.needles.share = S[2]; this.resize(); document.documentElement.dataset.quality = this.step; }
+  applyStep(i) { const S = STEPS[(this.step = clamp(i, 0, STEPS.length - 1))]; this.sharp = S[0]; this.postfx.setSamples(S[1]); this.tree.needles.share = S[2]; this.resize(); document.documentElement.dataset.quality = this.step; }
 
-  // Average real cost of a frame over a short burst. Reading a pixel back makes the CPU wait for the GPU to finish.
+  // Average cost of a frame over a short burst. Reading a pixel back makes the CPU wait for the GPU to finish.
   burst(n) { const gl = this.renderer.getContext(), b = new Uint8Array(4), t = performance.now(); for (let i = 0; i < n; i++) { this.frame(0); this.render(); } gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return (performance.now() - t) / n; }
+  // Same, on the GPU's own clock where there is one: not fooled by a busy desktop or a slow hand-over.
+  async cost() {
+    const gl = this.renderer.getContext(), T = this.timer; if (!T) return Math.min(this.burst(4), this.burst(4));
+    this.burst(3); const qs = []; for (let i = 0; i < 5; i++) { const q = gl.createQuery(); gl.beginQuery(T.TIME_ELAPSED_EXT, q); this.render(); gl.endQuery(T.TIME_ELAPSED_EXT); qs.push(q); } gl.flush();
+    for (let i = 0; i < 60 && !gl.getQueryParameter(qs[4], gl.QUERY_RESULT_AVAILABLE); i++) await new Promise((d) => setTimeout(d, 8));
+    if (!gl.getQueryParameter(qs[4], gl.QUERY_RESULT_AVAILABLE)) { this.timer = null; return this.burst(4); } const v = qs.map((q) => gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6).sort((a, b) => a - b); qs.forEach((q) => gl.deleteQuery(q)); return v[1];
+  }
   async calibrate() {
-    this.applyStep(0); this.burst(2); await new Promise((d) => setTimeout(d, 0)); this.burst(6); // compiles shaders and wakes the GPU up, so these don't count
-    const log = []; for (let k = 0; k < 4; k++) { const ms = Math.min(this.burst(5), this.burst(5)); log.push(ms.toFixed(1)); if (ms < BUDGET || this.step >= 4) break; this.applyStep(Math.min(4, this.step + (ms > BUDGET * 3 ? 3 : ms > BUDGET * 1.7 ? 2 : 1))); this.burst(2); await new Promise((d) => setTimeout(d, 0)); }
-    document.documentElement.dataset.frameMs = log.join(' ');
-    const gl = this.renderer.getContext(); this.timer = gl.getExtension('EXT_disjoint_timer_query_webgl2'); this.readings = []; this.settled = 0;
+    this.timer = this.renderer.getContext().getExtension('EXT_disjoint_timer_query_webgl2'); this.applyStep(0); this.burst(2); await new Promise((d) => setTimeout(d, 0)); this.burst(10); // compiles shaders and wakes the GPU up, so these don't count
+    const log = []; for (;;) { const ms = await this.cost(); log.push(ms.toFixed(1)); if (ms < BUDGET || this.step >= 4) break; this.applyStep(Math.min(4, this.step + (ms > BUDGET * 2.6 ? 3 : ms > BUDGET * 1.6 ? 2 : 1))); }
+    document.documentElement.dataset.frameMs = log.join(' '); this.readings = []; this.settled = 0;
   }
   // Every so often time one frame on the GPU's own clock (no waiting), and nudge quality down or back up to stay inside the budget.
   clock(draw) {
@@ -99,7 +104,7 @@ export class World {
   govern() {
     const r = this.readings; if (r.length < 7) return; const ms = [...r].sort((a, b) => a - b)[3]; r.length = 0; document.documentElement.dataset.gpuMs = ms.toFixed(1); const now = performance.now(); if (now - this.settled < 2500 || this.stagePass.enabled) return;
     if (ms > BUDGET + 1.5 && this.step < STEPS.length - 1) { this.ceiling = this.step + 1; this.settled = now; this.applyStep(this.step + 1); }
-    else if (this.step > (this.ceiling || 0)) { const a = STEPS[this.step], b = STEPS[this.step - 1], dpr = devicePixelRatio || 1, grow = (Math.min(b[0], dpr) / Math.min(a[0], dpr)) ** 2 * (b[1] > a[1] ? 1.2 : 1) * (b[2] / a[2]); if (ms * grow < BUDGET - 2) { this.settled = now; this.applyStep(this.step - 1); } }
+    else if (this.step > (this.ceiling || 0)) { const a = STEPS[this.step], b = STEPS[this.step - 1], grow = (b[0] / a[0]) ** 2 * (b[1] > a[1] ? 1.2 : 1); if (ms * grow < BUDGET - 2) { this.settled = now; this.applyStep(this.step - 1); } }
   }
   // Without that clock: watch the frame rate. Browsers slow hidden pages down on purpose, so only act when the frames themselves take the time.
   adapt(dt) {
@@ -160,7 +165,9 @@ export class World {
   }
   setLit() { const s = this.shared; s.sign.value = s.night.value = s.star.value = 1; s.lit.value = 1.12; this.intro = 1; }
 }
-const STEPS = [[2, 4, 1], [1.6, 4, 1], [1.3, 4, 1], [1.1, 4, 0.9], [1, 2, 0.8], [0.85, 2, 0.7], [0.7, 0, 0.6]], BUDGET = 12.5; // ms per frame, leaving room inside 16.7
+const BUDGET = 13; // GPU milliseconds per frame; 16.7 is the limit for 60 a second
+// Quality steps, best first: [share of the screen's own sharpness, antialiasing samples, share of needles (innermost go first)]
+const STEPS = [[1, 4, 1], [1, 2, 1], [0.88, 2, 1], [0.77, 2, 0.9], [0.68, 2, 0.8], [0.6, 0, 0.7]];
 const vec = (x = 0, y = 0, z = 0) => ({ value: new THREE.Vector3(x, y, z) }), tint = () => ({ value: new THREE.Color() });
 const LAMPS = () => ({ uHemiA: tint(), uHemiB: tint(), uMoonD: { value: new THREE.Vector3(-9, 10.2, 6.7).normalize() }, uMoonC: tint(), uRoseD: { value: SUN.clone().multiplyScalar(20).setY(4.5).normalize() }, uRoseC: tint(), uPA: vec(-2.7, 1.9, 3.5), uPB: vec(2.9, 1.7, 3.4), uPC: vec(0, 0.95, 4.35), uPAc: tint(), uPCc: tint(), uFogC: tint(), uFogD: { value: 0 } });
 const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), V4 = new THREE.Vector3(), V5 = new THREE.Vector3(), FOG_N = new THREE.Color('#29307a'), FOG_D = new THREE.Color('#8a70b0');

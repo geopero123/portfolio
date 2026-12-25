@@ -44,10 +44,24 @@ export function skyLight(renderer, envScene) {
 }
 export const SH = `uniform vec3 uSH[9]; uniform float uSky;
   vec3 skyE(vec3 n){ return max(uSH[0]*.886227+uSH[1]*1.023328*n.y+uSH[2]*1.023328*n.z+uSH[3]*1.023328*n.x+uSH[4]*.858086*n.x*n.y+uSH[5]*.858086*n.y*n.z+uSH[6]*(.743125*n.z*n.z-.247708)+uSH[7]*.858086*n.x*n.z+uSH[8]*.429043*(n.x*n.x-n.y*n.y),vec3(0.))*uSky; }`;
-export function matte(name, params, shared, patch) {
+export const LAMP = `uniform vec3 uPA,uPB,uPC,uPAc,uPCc;
+  vec3 lamp(vec3 p,vec3 at,vec3 c,float cut,float dec,vec3 n){ vec3 l=at-p; float d=length(l),q=d/cut; q*=q; q*=q; q=clamp(1.-q,0.,1.); return c*max(dot(n,l/d),0.)*q*q/max(pow(d,dec),.01); }
+  vec3 lamps(vec3 p,vec3 n){ return lamp(p,uPA,uPAc,12.,1.7,n)+lamp(p,uPB,uPAc,12.,1.7,n)+lamp(p,uPC,uPCc,7.,1.8,n); }`;
+const NO_POINTS = THREE.ShaderChunk.lights_fragment_begin.replace('NUM_POINT_LIGHTS > 0', '0 > 0');
+export function matte(name, params, shared, patch, lit = true) {
   const m = new THREE.MeshLambertMaterial(params);
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uSH: shared.sh, uSky: shared.sky });
+    const L = shared.lamps; Object.assign(s.uniforms, { uSH: shared.sh, uSky: shared.sky, uPA: L.uPA, uPB: L.uPB, uPC: L.uPC, uPAc: L.uPAc, uPCc: L.uPCc });
+    s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', NO_POINTS);
+    if (lit) {
+      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vLamp; ${LAMP}`).replace('#include <fog_vertex>', `#include <fog_vertex>
+        { vec4 q=vec4(transformed,1.); 
+        #ifdef USE_INSTANCING
+          q=instanceMatrix*q;
+        #endif
+        vLamp=lamps((modelMatrix*q).xyz,normalize(inverseTransformDirection(transformedNormal,viewMatrix))); }`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLamp;').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directDiffuse+=vLamp*BRDF_Lambert(diffuseColor.rgb);');
+    }
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${SH}`).replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\nirradiance+=skyE(inverseTransformDirection(normal,viewMatrix))*1.02;');
     patch?.(s);
   };
