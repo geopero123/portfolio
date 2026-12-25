@@ -20,7 +20,7 @@ export function pickTier() {
 
 export class World {
   constructor(canvas, { reduced }) {
-    this.canvas = canvas; this.reduced = reduced; this.tier = pickTier();
+    this.canvas = canvas; this.reduced = reduced; this.tier = pickTier(); this.steps = this.tier.high ? STEPS_HIGH : STEPS_LOW;
     const r = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }));
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.08;
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false;
@@ -91,7 +91,7 @@ export class World {
 
   // Quality steps, best first: [max pixel ratio, share of needles, share of forest, antialiasing samples]
   applyStep(i) {
-    const S = STEPS[(this.step = clamp(i, 0, STEPS.length - 1))]; this.px = S[0];
+    const S = this.steps[(this.step = clamp(i, 0, this.steps.length - 1))]; this.px = S[0];
     const needles = this.tree.needles, forest = this.forest; needles.userData.n ||= needles.count; forest.userData.n ||= forest.count;
     needles.count = Math.round(needles.userData.n * S[1]); forest.count = Math.round(forest.userData.n * S[2]);
     for (const rt of [this.composer.renderTarget1, this.composer.renderTarget2]) if (rt.samples !== S[3]) { rt.samples = S[3]; rt.dispose(); }
@@ -99,15 +99,22 @@ export class World {
   }
   // Real cost of one frame. Reading a pixel back makes the CPU wait for the GPU to finish.
   cost() { const gl = this.renderer.getContext(), b = new Uint8Array(4), t = performance.now(); this.render(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return performance.now() - t; }
+  // The wait for an empty frame: an idle GPU or a busy desktop, not our scene. Taken off every reading.
+  idle0() { const v = this.scene.visible; this.scene.visible = false; const ms = Math.min(this.cost(), this.cost()); this.scene.visible = v; return ms; }
   async calibrate() {
     this.applyStep(0); this.frame(0); for (let i = 0; i < 4; i++) this.cost(); // compiles shaders and wakes the GPU up, so these don't count
-    for (let i = 0; i < STEPS.length; i++) { await new Promise((d) => setTimeout(d, 0)); const ms = Math.min(this.cost(), this.cost()); document.documentElement.dataset.frameMs = ms.toFixed(1); if (ms < 19 || i >= STEPS.length - 2 && ms < 40 || i === STEPS.length - 1) break; this.applyStep(i + (ms > 90 ? 3 : ms > 42 ? 2 : 1)); this.cost(); i = this.step - 1; }
+    const read = () => Math.min(this.cost(), this.cost(), this.cost()), base = this.idle0(); let ms = read() - base; const log = [base, ms];
+    while (ms > 14 && this.step < 3) { // going lower than this is left to adapt(), which sees real frame rates
+      const from = this.step; await new Promise((d) => setTimeout(d, 0)); this.applyStep(from + (ms > 40 ? 2 : 1)); this.cost(); const now = read() - base; log.push(now);
+      if (now > ms * 0.88 && ms < 60) { this.applyStep(from); break; } ms = now; // lowering quality didn't help, so quality isn't the problem
+    }
+    document.documentElement.dataset.frameMs = log.map((v) => v.toFixed(1)).join(' ');
   }
-  // If it still drops frames later (heat, battery saver), step down once more. Hidden tabs run slowly on purpose, so check the real cost first.
+  // If it still drops frames later (heat, battery saver), step down once more. Browsers slow hidden pages down on purpose, so only act when the frames themselves take the time.
   adapt(dt) {
     if (document.hidden) { this.acc = this.fr = 0; return; } this.acc = (this.acc || 0) + dt; this.fr = (this.fr || 0) + 1;
     if (this.acc < 2.5) return; const fps = this.fr / this.acc; this.acc = this.fr = 0; this.slow = fps < 36 ? (this.slow || 0) + 1 : 0;
-    if (this.slow >= 2 && this.step < STEPS.length - 1) { this.slow = 0; if (this.cost() > 20) this.applyStep(this.step + 1); }
+    if (this.slow >= 2 && this.step < this.steps.length - 1) { this.slow = 0; const ms = this.cost(); if (ms > 18 && 1000 / fps < ms * 2.5) this.applyStep(this.step + 1); }
   }
 
   placeCamera(dt) {
@@ -156,6 +163,7 @@ export class World {
   }
   setLit() { const s = this.shared; s.sign.value = s.night.value = s.star.value = 1; s.lit.value = 1.12; this.intro = 1; }
 }
-const STEPS = [[2, 1, 1, 4], [1.5, 0.85, 1, 4], [1.25, 0.74, 0.85, 2], [1.1, 0.62, 0.7, 2], [1, 0.52, 0.6, 2], [0.8, 0.45, 0.5, 0]];
+const STEPS_HIGH = [[2, 1, 1, 4], [1.5, 0.85, 1, 4], [1.25, 0.74, 0.85, 2], [1.1, 0.62, 0.7, 2], [1, 0.52, 0.6, 2], [0.8, 0.45, 0.5, 0]];
+const STEPS_LOW = [[1.75, 1, 1, 4], [1.5, 1, 1, 2], [1.25, 0.94, 0.85, 2], [1, 0.88, 0.7, 2], [0.9, 0.82, 0.6, 2], [0.75, 0.74, 0.5, 0]]; // already half the needles, so thin gently
 const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), V4 = new THREE.Vector3(), V5 = new THREE.Vector3(), FOG_N = new THREE.Color('#29307a');
 export { TOP, MOON };
