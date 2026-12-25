@@ -37,10 +37,10 @@ export class World {
     this.environment(); onStep(0.2); await pause();
     scene.add(makeGround(shared, tier)); onStep(0.35); await pause();
     scene.add(makeMountains(shared, tier)); onStep(0.5); await pause();
-    scene.add(makeForest(shared, tier), makeVillage(shared)); onStep(0.65); await pause();
+    this.forest = makeForest(shared, tier); scene.add(this.forest, makeVillage(shared)); onStep(0.65); await pause();
     this.tree = makeTree(shared, tier); scene.add(this.tree.group); onStep(0.85); await pause();
     this.sign = makeLettering(shared, tier); scene.add(this.sign); scene.add(makeSnowfall(shared, tier, this.reduced));
-    this.post(); this.resize(); this.renderer.shadowMap.needsUpdate = true; onStep(1); await pause();
+    this.post(); this.resize(); this.renderer.shadowMap.needsUpdate = true; onStep(0.95); await pause(); await this.calibrate(); this.renderer.shadowMap.needsUpdate = true; onStep(1); await pause();
   }
 
   lights() {
@@ -80,18 +80,32 @@ export class World {
 
   resize() {
     const w = innerWidth, h = innerHeight; this.w = w; this.h = h;
-    this.px = Math.min(devicePixelRatio || 1, this.px || this.tier.maxPx);
-    this.renderer.setPixelRatio(this.px); this.renderer.setSize(w, h, false);
-    if (this.composer) { this.composer.setPixelRatio(this.px); this.composer.setSize(w, h); this.bloom.resolution.set(w * 0.5, h * 0.5); }
+    const px = Math.min(devicePixelRatio || 1, this.px || this.tier.maxPx, this.tier.maxPx);
+    this.renderer.setPixelRatio(px); this.renderer.setSize(w, h, false);
+    if (this.composer) { this.composer.setPixelRatio(px); this.composer.setSize(w, h); this.bloom.resolution.set(w * 0.5, h * 0.5); }
     const a = w / h; this.camera.aspect = a; this.camera.fov = a > 1 ? 32 : lerp(40, 33, smooth(0.45, 1, a)); this.camera.updateProjectionMatrix();
-    this.shared.px.value = (h * this.px) / (2 * Math.tan((this.camera.fov * Math.PI) / 360)); this.stage?.resize?.(w, h);
+    this.shared.px.value = (h * px) / (2 * Math.tan((this.camera.fov * Math.PI) / 360)); this.stage?.resize?.(w, h);
   }
 
-  // Slowly drop resolution if the device can't keep up.
+  // Quality steps, best first: [max pixel ratio, share of needles, share of forest, antialiasing samples]
+  applyStep(i) {
+    const S = STEPS[(this.step = clamp(i, 0, STEPS.length - 1))]; this.px = S[0];
+    const needles = this.tree.needles, forest = this.forest; needles.userData.n ||= needles.count; forest.userData.n ||= forest.count;
+    needles.count = Math.round(needles.userData.n * S[1]); forest.count = Math.round(forest.userData.n * S[2]);
+    for (const rt of [this.composer.renderTarget1, this.composer.renderTarget2]) if (rt.samples !== S[3]) { rt.samples = S[3]; rt.dispose(); }
+    this.resize(); document.documentElement.dataset.quality = this.step;
+  }
+  // Real cost of one frame. Reading a pixel back makes the CPU wait for the GPU to finish.
+  cost() { const gl = this.renderer.getContext(), b = new Uint8Array(4), t = performance.now(); this.render(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return performance.now() - t; }
+  async calibrate() {
+    this.applyStep(0); this.frame(0); this.cost(); // the first frame compiles shaders, so it doesn't count
+    for (let i = 0; i < STEPS.length; i++) { await new Promise((d) => setTimeout(d, 0)); const ms = Math.min(this.cost(), this.cost()); document.documentElement.dataset.frameMs = ms.toFixed(1); if (ms < 15.5 || i === STEPS.length - 1) break; this.applyStep(i + (ms > 60 ? 3 : ms > 32 ? 2 : 1)); i = this.step - 1; }
+  }
+  // If it still drops frames later (heat, battery saver), step down once more. Hidden tabs run slowly on purpose, so check the real cost first.
   adapt(dt) {
-    if (document.hidden || dt > 0.25) return; this.acc = (this.acc || 0) + dt; this.fr = (this.fr || 0) + 1;
-    if (this.acc < 1.6) return; const fps = this.fr / this.acc; this.acc = this.fr = 0; this.slow = fps < 34 ? (this.slow || 0) + 1 : 0;
-    if (this.slow >= 2 && this.px > 0.85) { this.px = Math.max(0.85, this.px * 0.82); this.slow = 0; this.resize(); }
+    if (document.hidden) { this.acc = this.fr = 0; return; } this.acc = (this.acc || 0) + dt; this.fr = (this.fr || 0) + 1;
+    if (this.acc < 2.5) return; const fps = this.fr / this.acc; this.acc = this.fr = 0; this.slow = fps < 36 ? (this.slow || 0) + 1 : 0;
+    if (this.slow >= 2 && this.step < STEPS.length - 1) { this.slow = 0; if (this.cost() > 20) this.applyStep(this.step + 1); }
   }
 
   placeCamera(dt) {
@@ -140,5 +154,6 @@ export class World {
   }
   setLit() { const s = this.shared; s.sign.value = s.night.value = s.star.value = 1; s.lit.value = 1.12; this.intro = 1; }
 }
+const STEPS = [[2, 1, 1, 4], [1.5, 0.85, 1, 4], [1.25, 0.7, 0.85, 2], [1, 0.58, 0.7, 2], [0.85, 0.48, 0.6, 2], [0.72, 0.4, 0.5, 0]];
 const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), V4 = new THREE.Vector3(), V5 = new THREE.Vector3(), FOG_N = new THREE.Color('#29307a');
 export { TOP, MOON };

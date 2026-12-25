@@ -42,7 +42,7 @@ export function makeSky(shared) {
       }`,
   });
   const m = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 32), mat);
-  m.frustumCulled = false; m.renderOrder = -10;
+  m.frustumCulled = false; m.renderOrder = 10; // drawn last, so only the pixels that show get shaded
   return m;
 }
 
@@ -131,7 +131,7 @@ export function makeMountains(shared, tier) {
     fragmentShader: `varying vec3 vN,vP; uniform float uNight; uniform vec3 uSun;
       float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
       float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
-      float rg(vec2 p){ float a=.5,s=0.,q=1.; for(int i=0;i<6;i++){ float r=1.-abs(n(p)*2.-1.); r*=r; s+=r*a*q; q=r; p=mat2(1.66,1.2,-1.2,1.66)*p+3.1; a*=.55; } return s; }
+      float rg(vec2 p){ float a=.5,s=0.,q=1.; for(int i=0;i<${tier.high ? 6 : 4};i++){ float r=1.-abs(n(p)*2.-1.); r*=r; s+=r*a*q; q=r; p=mat2(1.66,1.2,-1.2,1.66)*p+3.1; a*=.55; } return s; }
       void main(){ vec3 N=normalize(vN); if(N.y<0.) N=-N;
         vec2 q=vP.xz*.23+vec2(vP.y*.10,-vP.y*.07); float e=.035; float r0=rg(q); vec3 bump=vec3(r0-rg(q+vec2(e,0.)),0.,r0-rg(q+vec2(0.,e)))/e; N=normalize(N+bump*.34);
         float g=n(vP.xy*vec2(1.6,.7))*.5+n(vP.zy*vec2(3.1,1.2))*.5; float steep=1.-N.y; float rock=smoothstep(.52,.80,steep+(g-.5)*.40)*.85;
@@ -144,7 +144,7 @@ export function makeMountains(shared, tier) {
         col=mix(haze,col,smoothstep(-2.,15.,vP.y)*.88+.06);
         gl_FragColor=vec4(col,1.); }`,
   });
-  return new THREE.Mesh(g, mat);
+  const m = new THREE.Mesh(g, mat); m.renderOrder = 9; return m;
 }
 
 // --- Falling snow -----------------------------------------------------------

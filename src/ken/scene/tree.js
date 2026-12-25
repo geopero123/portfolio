@@ -84,8 +84,11 @@ export function makeTree(shared, tier) {
   }
   bulbs.sort((a, b) => a.p.y - b.p.y);
 
+  // Random order, so drawing only the first part of the list thins the tree evenly on slower devices.
+  for (let i = sprigs.length - 1; i > 0; i--) { const j = (r() * (i + 1)) | 0; [sprigs[i], sprigs[j]] = [sprigs[j], sprigs[i]]; }
+
   // --- needles, with the glow of nearby lights baked into every sprig
-  const geo = sprigGeometry(tier.high ? 40 : 28, tier.high ? 0.0125 : 0.0165);
+  const geo = sprigGeometry(tier.high ? 32 : 22, tier.high ? 0.0145 : 0.0195);
   const N = sprigs.length, glow = new Float32Array(N * 3), info = new Float32Array(N * 3);
   const mat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.62, side: THREE.DoubleSide, envMapIntensity: 0.55 });
   mat.onBeforeCompile = (s) => {

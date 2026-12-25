@@ -16,7 +16,7 @@ button, input, textarea { font: inherit; color: inherit; } button { cursor: poin
 #hello h1 { font: 400 clamp(42px, min(9.2vw, 13vh), 122px)/1 var(--show); color: #fff; text-shadow: 0 2px 0 #7f83cb, 0 4px 0 #6d71bd, 0 10px 34px #20287199; letter-spacing: -.005em; }
 #hello h1 span { position: absolute; clip-path: inset(50%); } #hello .go { display: grid; justify-items: center; gap: 18px; pointer-events: auto; }
 #lead { max-width: 30ch; font-size: 18px; font-weight: 600; text-shadow: 0 1px 12px #1a2264, 0 0 3px #1a226488; text-wrap: balance; } #light { min-height: 60px; padding: 0 34px; font-size: 19px; opacity: 0; transition: opacity .6s, transform .25s var(--ease); } .ready #light { opacity: 1; }
-#wait { display: flex; gap: 13px; height: 20px; align-items: center; transition: opacity .5s; position: absolute; bottom: max(8vh, 44px); } #wait i { width: 10px; height: 13px; border-radius: 50%; background: #39448f; transition: .3s; } #wait i.on { background: #ffe9bd; box-shadow: 0 0 14px 4px #ffb95ecc; } .ready #wait { opacity: 0; }
+#wait { z-index: 1; display: flex; gap: 13px; height: 20px; align-items: center; transition: opacity .5s; position: absolute; bottom: max(8vh, 44px); } #wait i { width: 10px; height: 13px; border-radius: 50%; background: #39448f; transition: .3s; } #wait i.on { background: #ffe9bd; box-shadow: 0 0 14px 4px #ffb95ecc; } .ready #wait { opacity: 0; }
 .lit #hello { opacity: 0; visibility: hidden; transition: opacity .7s, visibility 0s .7s; }
 
 /* At home under the tree */
