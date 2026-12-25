@@ -278,6 +278,14 @@
   ],
   "rewrites": [
     {
+      "source": "/ken/api/tree",
+      "destination": "https://lzmqtihrlfsicuxapdnx.supabase.co/functions/v1/gift-tree/ken"
+    },
+    {
+      "source": "/ken/api/:path*",
+      "destination": "https://lzmqtihrlfsicuxapdnx.supabase.co/functions/v1/gift-tree/ken/:path*"
+    },
+    {
       "source": "/:slug(abyssinia|ac-repair|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|book-house|cafe-novel|caliente|car-keys|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|electromaster|elliot|embroidery|engraving-guru|escape-room|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gemti|general-motorcycles|geo-geni|gla-autos|goshia|green-house|hayes-seafoods|histar-vr|honey-house|indigo-cat|kit-club|krichi-krichi|lart-school|lash-and-brow|laughing-barrel|luxio|maluli|megapixel|miniazone|ml-service|mr-roboto|mtisken|music-store|mutabor|mycha|natellas-bread|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|photographer-tbilisi|phull-watch|pilates-tbilisi|ponchiks|premium-balloons|ralph-thickitts|refinish-hub|robo-coder|rr-kitchen|shadiani|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|tbo-center|tesuti|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tshirt-print|turbo-burgers|we-clean|when-in-tbilisi|xo-vinyl|yellow-studio|yoga-studio-9|yourkey|zoomies)/:path(.*)",
       "destination": "https://madebygio-demos.netlify.app/:slug/:path"
     },

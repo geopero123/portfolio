@@ -1,0 +1,49 @@
+---
+// A Christmas present: a 3D tree friends leave gifts and letters under. Everything lives in src/ken.
+const title = 'Ken’s tree';
+const description = 'A big lit fir in the snow, with a letter in every box. Leave Ken a gift.';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="same-origin" />
+    <meta name="theme-color" content="#1a2468" />
+    <link rel="canonical" href="https://madebygio.dev/ken/" />
+    <link rel="icon" href="/ken/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://madebygio.dev/ken/" />
+    <meta property="og:image" content="https://madebygio.dev/ken/card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <canvas id="scene" tabindex="-1" aria-label="A decorated fir tree in the snow with gifts underneath. Drag to look around."></canvas>
+    <main>
+      <section id="hello">
+        <h1>Merry Christmas,<span> Ken</span></h1>
+        <div id="wait" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="go"><p id="lead">This tree is for Ken. Light it up, then leave her a gift.</p><button id="light" class="btn main" type="button" disabled>Light the tree</button></div>
+      </section>
+      <section id="hud" aria-label="Ken’s tree">
+        <button id="act" class="btn main" type="button">Leave a gift</button>
+        <div class="links"><button id="count" type="button">Under the tree</button><button id="also" type="button" hidden>Leave a gift</button><button id="share" type="button">Share</button></div>
+      </section>
+    </main>
+    <div id="top"><button id="sound" type="button" aria-pressed="true" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button></div>
+    <p id="caption" aria-live="polite"></p>
+    <div id="untiebar"><button id="untie" class="btn main" type="button">Untie the ribbon</button><button id="later" class="btn quiet" type="button">Save it for later</button></div>
+    <div id="tag" role="status"></div>
+    <div id="toast" role="status"></div>
+    <dialog id="list"><h2>Under the tree</h2><button class="x" type="button" aria-label="Close">×</button><ul></ul></dialog>
+    <noscript><p style="position:fixed;inset:auto 20px 20px;text-align:center">Ken’s tree needs JavaScript to grow.</p></noscript>
+    <script>import '../ken/main.js';</script>
+  </body>
+</html>
