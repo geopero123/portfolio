@@ -12,7 +12,9 @@ import { clamp, damp, lerp, tickTweens, tween, ease, smooth } from '../util.js';
 export function pickTier() {
   const q = new URLSearchParams(location.search).get('q');
   const small = Math.min(screen.width, screen.height) < 820 || matchMedia('(pointer: coarse)').matches;
-  const high = q ? q === 'high' : !small && (navigator.hardwareConcurrency || 4) >= 4;
+  // Integrated graphics choke on geometry long before pixels, so they get the lighter model at a sharper resolution.
+  let gpu = ''; try { const gl = document.createElement('canvas').getContext('webgl2'), x = gl.getExtension('WEBGL_debug_renderer_info'); gpu = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch { /* unknown is fine */ }
+  const light = /intel(?!.*\barc\b)|llvmpipe|swiftshader|basic render/i.test(gpu), high = q ? q === 'high' : !small && !light && (navigator.hardwareConcurrency || 4) >= 4;
   return { high, maxPx: high ? 2 : 1.75 };
 }
 
@@ -98,8 +100,8 @@ export class World {
   // Real cost of one frame. Reading a pixel back makes the CPU wait for the GPU to finish.
   cost() { const gl = this.renderer.getContext(), b = new Uint8Array(4), t = performance.now(); this.render(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return performance.now() - t; }
   async calibrate() {
-    this.applyStep(0); this.frame(0); this.cost(); // the first frame compiles shaders, so it doesn't count
-    for (let i = 0; i < STEPS.length; i++) { await new Promise((d) => setTimeout(d, 0)); const ms = Math.min(this.cost(), this.cost()); document.documentElement.dataset.frameMs = ms.toFixed(1); if (ms < 15.5 || i === STEPS.length - 1) break; this.applyStep(i + (ms > 60 ? 3 : ms > 32 ? 2 : 1)); i = this.step - 1; }
+    this.applyStep(0); this.frame(0); for (let i = 0; i < 4; i++) this.cost(); // compiles shaders and wakes the GPU up, so these don't count
+    for (let i = 0; i < STEPS.length; i++) { await new Promise((d) => setTimeout(d, 0)); const ms = Math.min(this.cost(), this.cost()); document.documentElement.dataset.frameMs = ms.toFixed(1); if (ms < 19 || i >= STEPS.length - 2 && ms < 40 || i === STEPS.length - 1) break; this.applyStep(i + (ms > 90 ? 3 : ms > 42 ? 2 : 1)); this.cost(); i = this.step - 1; }
   }
   // If it still drops frames later (heat, battery saver), step down once more. Hidden tabs run slowly on purpose, so check the real cost first.
   adapt(dt) {
@@ -154,6 +156,6 @@ export class World {
   }
   setLit() { const s = this.shared; s.sign.value = s.night.value = s.star.value = 1; s.lit.value = 1.12; this.intro = 1; }
 }
-const STEPS = [[2, 1, 1, 4], [1.5, 0.85, 1, 4], [1.25, 0.7, 0.85, 2], [1, 0.58, 0.7, 2], [0.85, 0.48, 0.6, 2], [0.72, 0.4, 0.5, 0]];
+const STEPS = [[2, 1, 1, 4], [1.5, 0.85, 1, 4], [1.25, 0.74, 0.85, 2], [1.1, 0.62, 0.7, 2], [1, 0.52, 0.6, 2], [0.8, 0.45, 0.5, 0]];
 const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), V4 = new THREE.Vector3(), V5 = new THREE.Vector3(), FOG_N = new THREE.Color('#29307a');
 export { TOP, MOON };
