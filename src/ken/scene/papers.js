@@ -102,6 +102,8 @@ export function paperCanvas(id, S = 512, foil = false) {
   const el = document.createElement('canvas'); el.width = el.height = S; const c = el.getContext('2d');
   if (foil) { c.fillStyle = '#000'; c.fillRect(0, 0, S, S); } (DRAW[id] || DRAW.cloth)(c, S, foil); return el;
 }
+const swatches = new Map();
+export const paperSwatch = (id) => swatches.get(id) || swatches.set(id, paperCanvas(id, 160)).get(id);
 const mats = new Map();
 export function paperMaterial(id, tier) {
   if (mats.has(id)) return mats.get(id);

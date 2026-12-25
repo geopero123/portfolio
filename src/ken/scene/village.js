@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { rng, TAU, lerp, smooth, noise } from '../util.js';
 import { groundHeight } from './sky.js';
+import { matte } from './fast.js';
 
 const paint = (g, hex, k = 1) => {
   g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv');
@@ -53,9 +54,10 @@ export function makeVillage(shared) {
     window_(hx + Math.sign(hx) * (W / 2 + 0.008), 0.55, 0.3, 0.22, 0.26, (Math.sign(hx) * Math.PI) / 2, m);
   }
   const group = new THREE.Group();
-  const mesh = new THREE.Mesh(mergeGeometries(stone.map((g) => { for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color'].includes(k)) g.deleteAttribute(k); return g; })), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, envMapIntensity: 0.5 }));
+  const mesh = new THREE.Mesh(mergeGeometries(stone.map((g) => { for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color'].includes(k)) g.deleteAttribute(k); return g; })), matte('stone', { vertexColors: true }, shared));
   const wm = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb45c').multiplyScalar(2.3), side: THREE.DoubleSide, fog: false });
   group.add(mesh, new THREE.Mesh(mergeGeometries(win.map((g) => (g.index ? g.toNonIndexed() : g))), wm));
+  group.children.forEach((m) => { m.renderOrder = 3; m.matrixAutoUpdate = false; });
   return group;
 }
 
@@ -71,8 +73,7 @@ export function makeForest(shared, tier) {
     g.translate(0, y + h / 2, 0); g.deleteAttribute('uv'); parts.push(g);
   }
   const tree = mergeGeometries(parts);
-  const mat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, side: THREE.FrontSide, envMapIntensity: 0.45 });
-  mat.onBeforeCompile = (s) => {
+  const mat = matte('fir', { color: '#ffffff', side: THREE.FrontSide }, shared, (s) => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aE; varying vec3 vL; varying float vR,vE;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvE=aE; vL=position; vR=fract(instanceMatrix[3].x*3.7+instanceMatrix[3].z*1.3);');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vL; varying float vR,vE; float fh(vec2 p){ return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5); }
@@ -81,8 +82,8 @@ export function makeForest(shared, tier) {
       float a=atan(vL.x,vL.z); float n=fn(vec2(a*13.+vR*9.,vL.y*3.5))*.55+fn(vec2(a*26.,vL.y*11.))*.45;
       float snow=smoothstep(.10,.62,vE*.95+(n-.5)*1.15)*smoothstep(1.35,.55,vE+(n-.5)*.7);
       vec3 green=mix(vec3(.006,.020,.034),vec3(.018,.052,.060),n); diffuseColor.rgb=mix(green,vec3(.42,.52,.86),snow*.52);`);
-  };
-  const n = tier.high ? 620 : 300, im = new THREE.InstancedMesh(tree, mat, n), d = new THREE.Object3D();
+  });
+  const n = tier.high ? 620 : 420, d = new THREE.Object3D(), PARTS = 16, cells = Array.from({ length: PARTS }, () => []);
   let i = 0, guard = 0;
   while (i < n && guard++ < 20000) {
     const a = r() * TAU, R = 15.5 + Math.pow(r(), 0.75) * 40, x = Math.sin(a) * R, z = Math.cos(a) * R;
@@ -91,8 +92,11 @@ export function makeForest(shared, tier) {
     if ((x - 17) ** 2 / 20 + (z + 27) ** 2 / 24 < 1) continue;
     if (R < 21 && r() < 0.5) continue;
     const s = lerp(0.8, 1.7, r()) * (R < 18 ? 0.95 : 1.2);
-    d.position.set(x, groundHeight(x, z) - 0.25, z); d.rotation.set((r() - 0.5) * 0.06, r() * TAU, (r() - 0.5) * 0.06); d.scale.set(s * lerp(0.85, 1.1, r()), s * lerp(0.95, 1.35, r()), s); d.updateMatrix(); im.setMatrixAt(i++, d.matrix);
+    d.position.set(x, groundHeight(x, z) - 0.25, z); d.rotation.set((r() - 0.5) * 0.06, r() * TAU, (r() - 0.5) * 0.06); d.scale.set(s * lerp(0.85, 1.1, r()), s * lerp(0.95, 1.35, r()), s); d.updateMatrix(); i++;
+    cells[Math.floor((a / TAU) * PARTS) % PARTS].push({ m: d.matrix.clone(), R, p: d.position.clone() });
   }
-  im.count = i;
-  return im;
+  // grouped by direction, so the firs behind you are skipped
+  const group = new THREE.Group();
+  for (const list of cells) { if (!list.length) continue; list.sort((a, b) => a.R - b.R); const im = new THREE.InstancedMesh(tree, mat, list.length), box = new THREE.Box3(); list.forEach((t, k) => { im.setMatrixAt(k, t.m); box.expandByPoint(t.p); box.expandByPoint(t.p.setY(t.p.y + 9)); }); box.expandByScalar(2.2); im.boundingSphere = box.getBoundingSphere(new THREE.Sphere()); im.matrixAutoUpdate = false; im.renderOrder = 4; group.add(im); }
+  return group;
 }

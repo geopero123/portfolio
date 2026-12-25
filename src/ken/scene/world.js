@@ -1,12 +1,9 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { makeSky, makeGround, makeMountains, makeSnowfall, SUN, MOON } from './sky.js';
 import { makeVillage, makeForest } from './village.js';
 import { makeTree, TOP } from './tree.js';
 import { makeLettering } from './lettering.js';
+import { Post, Lod, bakeNoise, skyLight } from './fast.js';
 import { clamp, damp, lerp, tickTweens, tween, ease, smooth } from '../util.js';
 
 export function pickTier() {
@@ -20,11 +17,12 @@ export function pickTier() {
 
 export class World {
   constructor(canvas, { reduced }) {
-    this.canvas = canvas; this.reduced = reduced; this.tier = pickTier(); this.steps = this.tier.high ? STEPS_HIGH : STEPS_LOW;
+    this.canvas = canvas; this.reduced = reduced; this.tier = pickTier();
     const r = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }));
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.08;
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false;
-    this.shared = { time: { value: 0 }, night: { value: 0 }, lit: { value: 0 }, sign: { value: 0 }, star: { value: 0 }, px: { value: 800 } };
+    this.shared = { time: { value: 0 }, night: { value: 0 }, lit: { value: 0 }, sign: { value: 0 }, star: { value: 0 }, px: { value: 800 },
+      snowTex: { value: null }, ridgeTex: { value: null }, sh: { value: Array.from({ length: 9 }, () => new THREE.Vector3()) }, sky: { value: 0.5 }, lod: new Lod(), lamps: LAMPS() };
     this.scene = new THREE.Scene(); this.scene.fog = new THREE.FogExp2('#6a62ad', 0.0135);
     this.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 900);
     this.view = { az: 0, el: 0.125, zoom: 1 }; this.goal = { az: 0, el: 0.125, zoom: 1 }; // where the person has turned the view to
@@ -35,13 +33,13 @@ export class World {
   // Built in slices so the page can draw its loading state in between.
   async build(onStep) {
     const { scene, shared, tier } = this, pause = () => new Promise((d) => setTimeout(d, 0));
-    scene.add(makeSky(shared)); this.lights(); onStep(0.1); await pause();
-    this.environment(); onStep(0.2); await pause();
+    bakeNoise(this.renderer, shared); scene.add(makeSky(shared)); this.lights(); onStep(0.1); await pause();
+    await this.environment(); onStep(0.2); await pause();
     scene.add(makeGround(shared, tier)); onStep(0.35); await pause();
     scene.add(makeMountains(shared, tier)); onStep(0.5); await pause();
     this.forest = makeForest(shared, tier); scene.add(this.forest, makeVillage(shared)); onStep(0.65); await pause();
     this.tree = makeTree(shared, tier); scene.add(this.tree.group); onStep(0.85); await pause();
-    this.sign = makeLettering(shared, tier); scene.add(this.sign); scene.add(makeSnowfall(shared, tier, this.reduced));
+    this.sign = makeLettering(shared, tier, this.renderer); scene.add(this.sign); scene.add(makeSnowfall(shared, tier, this.reduced));
     this.post(); this.resize(); this.renderer.shadowMap.needsUpdate = true; onStep(0.95); await pause(); await this.calibrate(); this.renderer.shadowMap.needsUpdate = true; onStep(1); await pause();
   }
 
@@ -58,63 +56,56 @@ export class World {
     this.warmC = new THREE.PointLight('#ff8a4a', 0, 7, 1.8); this.warmC.position.set(0, 0.95, 4.35); s.add(this.warmA, this.warmB, this.warmC);
   }
 
-  environment() {
+  async environment() {
     // Reflections: the same dusk, plus a scatter of small bright lamps so glass has something to catch.
-    const env = new THREE.Scene(), sh = { time: { value: 0 }, night: { value: 0.75 } }; env.add(makeSky(sh));
+    const env = new THREE.Scene(), sh = { ...this.shared, time: { value: 0 }, night: { value: 0.75 } }; env.add(makeSky(sh));
     const add = (hex, k, w, h, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); env.add(m); };
     const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#5963a6' })); floor.position.y = -3; env.add(floor);
     add('#ffe2b8', 9, 5, 9, [-14, 8, 12]); add('#b9ccff', 5, 9, 4, [12, 13, 8]); add('#ff9f8a', 3.5, 14, 2.2, [15, 1, -14]); add('#ffd9a0', 7, 2.4, 2.4, [6, 1.5, 16]);
     for (let i = 0; i < 44; i++) { const a = i * 2.4, y = -2 + (i % 11) * 1.25; add(i % 5 ? '#ffb45e' : '#ff7d86', 26, 0.34, 0.34, [Math.sin(a) * 11, y, Math.cos(a) * 11]); }
     const p = new THREE.PMREMGenerator(this.renderer); this.env = p.fromScene(env, 0.012, 0.1, 500).texture; this.scene.environment = this.env; this.scene.environmentIntensity = 0.62;
+    this.shared.sh.value = await skyLight(this.renderer, env);
   }
 
-  post() {
-    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: this.tier.high ? 4 : 2 });
-    const c = (this.composer = new EffectComposer(this.renderer, rt));
-    c.addPass(new RenderPass(this.scene, this.camera));
-    this.stagePass = new RenderPass(new THREE.Scene(), this.camera); this.stagePass.clear = false; this.stagePass.clearDepth = true; this.stagePass.enabled = false; c.addPass(this.stagePass);
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.27, 0.5, 1.2); 
-    // Tiny mirror-like highlights can be hundreds of times brighter than white; cap them so they glint instead of flood.
-    const hp = this.bloom.materialHighPassFilter; hp.fragmentShader = hp.fragmentShader.replace('texture2D( tDiffuse, vUv )', 'min( texture2D( tDiffuse, vUv ), vec4( 5.0 ) )'); hp.needsUpdate = true;
-    c.addPass(this.bloom);
-    c.addPass(new OutputPass());
-  }
+  post() { this.postfx = new Post(this.renderer, 4); this.stagePass = { enabled: false, scene: null, camera: null }; }
 
   resize() {
     const w = innerWidth, h = innerHeight; this.w = w; this.h = h;
     const px = Math.min(devicePixelRatio || 1, this.px || this.tier.maxPx, this.tier.maxPx);
-    this.renderer.setPixelRatio(px); this.renderer.setSize(w, h, false);
-    if (this.composer) { this.composer.setPixelRatio(px); this.composer.setSize(w, h); this.bloom.resolution.set(w * 0.5, h * 0.5); }
+    this.renderer.setPixelRatio(px); this.renderer.setSize(w, h, false); this.postfx?.setSize(this.canvas.width, this.canvas.height);
     const a = w / h; this.camera.aspect = a; this.camera.fov = a > 1 ? 32 : lerp(40, 33, smooth(0.45, 1, a)); this.camera.updateProjectionMatrix();
     this.shared.px.value = (h * px) / (2 * Math.tan((this.camera.fov * Math.PI) / 360)); this.stage?.resize?.(w, h);
+    this.fine = 1500 / this.shared.px.value; // turns distance into apparent size for the detail swaps
   }
 
-  // Quality steps, best first: [max pixel ratio, share of needles, share of forest, antialiasing samples]
-  applyStep(i) {
-    const S = this.steps[(this.step = clamp(i, 0, this.steps.length - 1))]; this.px = S[0];
-    const needles = this.tree.needles, forest = this.forest; needles.userData.n ||= needles.count; forest.userData.n ||= forest.count;
-    needles.count = Math.round(needles.userData.n * S[1]); forest.count = Math.round(forest.userData.n * S[2]);
-    for (const rt of [this.composer.renderTarget1, this.composer.renderTarget2]) if (rt.samples !== S[3]) { rt.samples = S[3]; rt.dispose(); }
-    this.resize(); document.documentElement.dataset.quality = this.step;
-  }
-  // Real cost of one frame. Reading a pixel back makes the CPU wait for the GPU to finish.
-  cost() { const gl = this.renderer.getContext(), b = new Uint8Array(4), t = performance.now(); this.render(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return performance.now() - t; }
-  // The wait for an empty frame: an idle GPU or a busy desktop, not our scene. Taken off every reading.
-  idle0() { const v = this.scene.visible; this.scene.visible = false; const ms = Math.min(this.cost(), this.cost()); this.scene.visible = v; return ms; }
+  // Quality steps, best first: [max pixel ratio, antialiasing samples, share of needles (innermost go first)]
+  applyStep(i) { const S = STEPS[(this.step = clamp(i, 0, STEPS.length - 1))]; this.px = S[0]; this.postfx.setSamples(S[1]); this.tree.needles.share = S[2]; this.resize(); document.documentElement.dataset.quality = this.step; }
+
+  // Average real cost of a frame over a short burst. Reading a pixel back makes the CPU wait for the GPU to finish.
+  burst(n) { const gl = this.renderer.getContext(), b = new Uint8Array(4), t = performance.now(); for (let i = 0; i < n; i++) { this.frame(0); this.render(); } gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return (performance.now() - t) / n; }
   async calibrate() {
-    this.applyStep(0); this.frame(0); for (let i = 0; i < 4; i++) this.cost(); // compiles shaders and wakes the GPU up, so these don't count
-    const read = () => Math.min(this.cost(), this.cost(), this.cost()), base = this.idle0(); let ms = read() - base; const log = [base, ms];
-    while (ms > 14 && this.step < 3) { // going lower than this is left to adapt(), which sees real frame rates
-      const from = this.step; await new Promise((d) => setTimeout(d, 0)); this.applyStep(from + (ms > 40 ? 2 : 1)); this.cost(); const now = read() - base; log.push(now);
-      if (now > ms * 0.88 && ms < 60) { this.applyStep(from); break; } ms = now; // lowering quality didn't help, so quality isn't the problem
-    }
-    document.documentElement.dataset.frameMs = log.map((v) => v.toFixed(1)).join(' ');
+    this.applyStep(0); this.burst(2); await new Promise((d) => setTimeout(d, 0)); this.burst(6); // compiles shaders and wakes the GPU up, so these don't count
+    const log = []; for (let k = 0; k < 4; k++) { const ms = Math.min(this.burst(5), this.burst(5)); log.push(ms.toFixed(1)); if (ms < BUDGET || this.step >= 4) break; this.applyStep(Math.min(4, this.step + (ms > BUDGET * 3 ? 3 : ms > BUDGET * 1.7 ? 2 : 1))); this.burst(2); await new Promise((d) => setTimeout(d, 0)); }
+    document.documentElement.dataset.frameMs = log.join(' ');
+    const gl = this.renderer.getContext(); this.timer = gl.getExtension('EXT_disjoint_timer_query_webgl2'); this.readings = []; this.settled = 0;
   }
-  // If it still drops frames later (heat, battery saver), step down once more. Browsers slow hidden pages down on purpose, so only act when the frames themselves take the time.
+  // Every so often time one frame on the GPU's own clock (no waiting), and nudge quality down or back up to stay inside the budget.
+  clock(draw) {
+    const gl = this.renderer.getContext(), T = this.timer; this.tickN = (this.tickN || 0) + 1;
+    if (!T) return draw();
+    if (this.query) { if (gl.getQueryParameter(this.query, gl.QUERY_RESULT_AVAILABLE)) { if (!gl.getParameter(T.GPU_DISJOINT_EXT)) this.readings.push(gl.getQueryParameter(this.query, gl.QUERY_RESULT) / 1e6); gl.deleteQuery(this.query); this.query = null; this.govern(); } return draw(); }
+    if (this.tickN % 12) return draw(); this.query = gl.createQuery(); gl.beginQuery(T.TIME_ELAPSED_EXT, this.query); draw(); gl.endQuery(T.TIME_ELAPSED_EXT);
+  }
+  govern() {
+    const r = this.readings; if (r.length < 7) return; const ms = [...r].sort((a, b) => a - b)[3]; r.length = 0; document.documentElement.dataset.gpuMs = ms.toFixed(1); const now = performance.now(); if (now - this.settled < 2500 || this.stagePass.enabled) return;
+    if (ms > BUDGET + 1.5 && this.step < STEPS.length - 1) { this.ceiling = this.step + 1; this.settled = now; this.applyStep(this.step + 1); }
+    else if (this.step > (this.ceiling || 0)) { const a = STEPS[this.step], b = STEPS[this.step - 1], dpr = devicePixelRatio || 1, grow = (Math.min(b[0], dpr) / Math.min(a[0], dpr)) ** 2 * (b[1] > a[1] ? 1.2 : 1) * (b[2] / a[2]); if (ms * grow < BUDGET - 2) { this.settled = now; this.applyStep(this.step - 1); } }
+  }
+  // Without that clock: watch the frame rate. Browsers slow hidden pages down on purpose, so only act when the frames themselves take the time.
   adapt(dt) {
-    if (document.hidden) { this.acc = this.fr = 0; return; } this.acc = (this.acc || 0) + dt; this.fr = (this.fr || 0) + 1;
-    if (this.acc < 2.5) return; const fps = this.fr / this.acc; this.acc = this.fr = 0; this.slow = fps < 36 ? (this.slow || 0) + 1 : 0;
-    if (this.slow >= 2 && this.step < this.steps.length - 1) { this.slow = 0; const ms = this.cost(); if (ms > 18 && 1000 / fps < ms * 2.5) this.applyStep(this.step + 1); }
+    if (this.timer) return; if (document.hidden) { this.acc = this.fr = 0; return; } this.acc = (this.acc || 0) + dt; this.fr = (this.fr || 0) + 1;
+    if (this.acc < 2.5) return; const fps = this.fr / this.acc; this.acc = this.fr = 0; this.slow = fps < 45 ? (this.slow || 0) + 1 : 0;
+    if (this.slow >= 2 && this.step < STEPS.length - 1) { this.slow = 0; const ms = this.burst(2); if (ms > BUDGET && 1000 / fps < ms * 2.5) this.applyStep(this.step + 1); }
   }
 
   placeCamera(dt) {
@@ -141,14 +132,20 @@ export class World {
     const lit = clamp(s.lit.value), n = s.night.value;
     this.hemi.intensity = lerp(0.85, 0.24, n); this.moon.intensity = lerp(1.0, 0.95, n); this.rose.intensity = lerp(2.0, 0.85, n); this.scene.environmentIntensity = lerp(0.5, 0.30, n);
     this.warmA.intensity = this.warmB.intensity = 3.4 * smooth(0.02, 0.5, lit); this.warmC.intensity = 0.6 * s.sign.value;
-    this.scene.fog.color.set('#8a70b0').lerp(FOG_N, n);
-    this.tree.star.userData.tick(s.time.value); for (const f of this.ticks) f(dt, s.time.value);
+    this.scene.fog.color.copy(FOG_D).lerp(FOG_N, n); s.sky.value = this.scene.environmentIntensity;
+    const L = s.lamps, put = (u, l) => u.value.copy(l.color).multiplyScalar(l.intensity); put(L.uHemiA, this.hemi); L.uHemiB.value.copy(this.hemi.groundColor).multiplyScalar(this.hemi.intensity); put(L.uMoonC, this.moon); put(L.uRoseC, this.rose); put(L.uPAc, this.warmA); put(L.uPCc, this.warmC); L.uFogC.value.copy(this.scene.fog.color); L.uFogD.value = this.scene.fog.density;
+    this.tree.star.userData.tick(s.time.value); this.tree.halo.visible = lit > 0; for (const f of this.ticks) f(dt, s.time.value);
+    this.tree.needles.update(this.camera, this.fine); s.lod.update(this.camera, this.fine); this.tree.needles.caster.visible = this.renderer.shadowMap.needsUpdate;
   }
-  render() { this.composer.render(); }
+  render() {
+    const r = this.renderer, P = this.postfx, S = this.stagePass; r.setRenderTarget(P.scene); r.autoClear = true; r.render(this.scene, this.camera);
+    if (S.enabled) { r.autoClear = false; r.clearDepth(); r.render(S.scene, S.camera); r.autoClear = true; }
+    P.finish();
+  }
 
   start() {
     let last = performance.now();
-    const loop = (now) => { const dt = Math.min((now - last) / 1000, this.cap || 0.1), raw = (now - last) / 1000; last = now; this.frame(dt); this.render(); this.adapt(raw); this.raf = requestAnimationFrame(loop); };
+    const loop = (now) => { const dt = Math.min((now - last) / 1000, this.cap || 0.1), raw = (now - last) / 1000; last = now; this.raf = requestAnimationFrame(loop); if (this.paused) return; this.frame(dt); this.clock(() => this.render()); this.adapt(raw); };
     this.raf = requestAnimationFrame(loop);
   }
 
@@ -163,7 +160,8 @@ export class World {
   }
   setLit() { const s = this.shared; s.sign.value = s.night.value = s.star.value = 1; s.lit.value = 1.12; this.intro = 1; }
 }
-const STEPS_HIGH = [[2, 1, 1, 4], [1.5, 0.85, 1, 4], [1.25, 0.74, 0.85, 2], [1.1, 0.62, 0.7, 2], [1, 0.52, 0.6, 2], [0.8, 0.45, 0.5, 0]];
-const STEPS_LOW = [[1.75, 1, 1, 4], [1.5, 1, 1, 2], [1.25, 0.94, 0.85, 2], [1, 0.88, 0.7, 2], [0.9, 0.82, 0.6, 2], [0.75, 0.74, 0.5, 0]]; // already half the needles, so thin gently
-const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), V4 = new THREE.Vector3(), V5 = new THREE.Vector3(), FOG_N = new THREE.Color('#29307a');
+const STEPS = [[2, 4, 1], [1.6, 4, 1], [1.3, 4, 1], [1.1, 4, 0.9], [1, 2, 0.8], [0.85, 2, 0.7], [0.7, 0, 0.6]], BUDGET = 12.5; // ms per frame, leaving room inside 16.7
+const vec = (x = 0, y = 0, z = 0) => ({ value: new THREE.Vector3(x, y, z) }), tint = () => ({ value: new THREE.Color() });
+const LAMPS = () => ({ uHemiA: tint(), uHemiB: tint(), uMoonD: { value: new THREE.Vector3(-9, 10.2, 6.7).normalize() }, uMoonC: tint(), uRoseD: { value: SUN.clone().multiplyScalar(20).setY(4.5).normalize() }, uRoseC: tint(), uPA: vec(-2.7, 1.9, 3.5), uPB: vec(2.9, 1.7, 3.4), uPC: vec(0, 0.95, 4.35), uPAc: tint(), uPCc: tint(), uFogC: tint(), uFogD: { value: 0 } });
+const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), V4 = new THREE.Vector3(), V5 = new THREE.Vector3(), FOG_N = new THREE.Color('#29307a'), FOG_D = new THREE.Color('#8a70b0');
 export { TOP, MOON };

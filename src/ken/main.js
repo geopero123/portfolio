@@ -7,8 +7,10 @@ import '@fontsource/noto-serif-georgian/georgian-400.css';
 import '@fontsource-variable/figtree';
 import './ken.css';
 import { World } from './scene/world.js';
-import { Pile, Stage, KEEPSAKES } from './scene/gifts.js';
-import { compose } from './ui/compose.js';
+import { Pile, Stage, KEEPSAKES, keepsakeThumb } from './scene/gifts.js';
+import { PAPERS, paperMaterial, paperSwatch } from './scene/papers.js';
+import { compose, stationeryMini } from './ui/compose.js';
+import { STATIONERY } from './ui/stationery.js';
 import { readLetter, h } from './ui/letter.js';
 import { api, why } from './ui/api.js';
 import { sound } from './ui/sound.js';
@@ -38,8 +40,18 @@ async function boot() {
   try { world = new World(canvas, { reduced }); } catch (e) { console.warn(e); ok = false; world = null; root.classList.add('flat'); }
   const data = load().then((g) => { gifts = g; seen = true; }).catch((e) => { toast(why(e), 7000); });
   if (ok) { const bulbs = [...document.querySelectorAll('#wait i')]; await world.build((p) => bulbs.forEach((b, i) => b.classList.toggle('on', i < Math.round(p * bulbs.length)))); pile = new Pile(world); new Stage(world); addEventListener('resize', () => world.resize()); world.start(); controls(canvas); canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); toast('The picture stopped. Reload the page to bring it back.', 9000); }); }
-  await data; gifts.forEach((g) => pile?.add(g)); words(); root.classList.add('ready'); $('#light').disabled = false; if (!ok) lightUp();
+  await data; gifts.forEach((g) => pile?.add(g)); words(); root.classList.add('ready'); $('#light').disabled = false; if (!ok) lightUp(); else warmUp();
 }
+
+// Get wrapping papers, close-up shaders and picker pictures ready in quiet moments, one small job at a time, so nothing stalls when they're needed.
+async function warmUp() {
+  const moving = () => busy || (lit && !root.classList.contains('home')), calm = () => new Promise((go) => { const look = () => (moving() ? setTimeout(look, 400) : window.requestIdleCallback ? requestIdleCallback(() => (moving() ? look() : go()), { timeout: 900 }) : setTimeout(go, 90)); setTimeout(look, 50); });
+  try {
+    for (const [id] of PAPERS) { await calm(); const p = paperMaterial(id, world.tier); await calm(); world.renderer.initTexture(p.map); paperSwatch(id); }
+    await calm(); await world.stage.warm(gifts); for (const [id] of KEEPSAKES) { await calm(); keepsakeThumb(world, id); } for (const id of Object.keys(STATIONERY)) { await calm(); stationeryMini(id); }
+  } catch (e) { console.warn(e); }
+}
+const cover = (on) => { if (world) world.paused = on; }; // a letter hides the scene, so stop drawing it
 
 async function lightUp() {
   if (lit) return; lit = true; root.classList.add('lit'); sound.start(); sound.sign(); if (world) { const p = world.lightUp((b) => b === 'star' && sound.star()); setTimeout(() => sound.climb(), reduced ? 0 : 1900); await p; } root.classList.add('home'); $('#count').parentElement.inert = false; setTimeout(() => sound.music(), 1500); setInterval(poll, 20000);
@@ -64,21 +76,21 @@ async function openGift(id) { // Ken only
   try { full = (await api.open(id)).gift; } catch (e) { toast(why(e)); S?.show(0); cap.classList.remove('show'); const o = pile?.items.get(id); if (o) o.visible = true; root.classList.remove('away'); busy = false; return; }
   Object.assign(g, full);
   if (S) { S.frameTo(0, -0.34, innerWidth > innerHeight ? 1 : 0.92); sound.untie(); await S.untie(); sound.reveal(); await S.open(full.keepsake); cap.textContent = KEEPSAKES.find((k) => k[0] === full.keepsake)[2]; await wait2(reduced ? 600 : 1900); cap.classList.remove('show'); S.frameTo(0, -1.9, 0.9); await wait2(260); }
-  const res = await readLetter(full, { reduced, closeText: `Hang the ${nameOf(full.keepsake)} on the tree`, onRemove: () => removeGift(id) }); S?.show(0); pile?.items.get(id) && pile.remove(id);
+  const res = await readLetter(full, { reduced, onCover: cover, closeText: `Hang the ${nameOf(full.keepsake)} on the tree`, onRemove: () => removeGift(id) }); S?.show(0); pile?.items.get(id) && pile.remove(id);
   if (res === 'removed') { words(); } else { await wait2(350); const o = pile?.hang(full); if (o) { sound.star(); world.focus = o.position.clone(); const y = o.position.y, k = o.scale.x; tween(reduced ? 0.01 : 1.1, (v) => { o.scale.setScalar(k * v); o.position.y = y + 0.5 * (1 - v); }, { e: ease.back }); await wait(reduced ? 0.3 : 2.4); world.focus = null; } words(); const s = sealed().length; toast(s ? `${count(s)} left to open` : 'That was the last one. Merry Christmas, Ken.', 5000); }
   root.classList.remove('away'); busy = false;
 }
 async function removeGift(id) { try { await api.remove(id); gifts = gifts.filter((g) => g.id !== id); pile?.remove(id); words(); toast('Gift removed'); return true; } catch (e) { toast(why(e)); return false; } }
-async function reread(g) { if (busy) return; busy = true; root.classList.add('away'); await readLetter(g, { reduced, quick: true, onRemove: () => removeGift(g.id) }); root.classList.remove('away'); busy = false; }
+async function reread(g) { if (busy) return; busy = true; root.classList.add('away'); await readLetter(g, { reduced, quick: true, onCover: cover, onRemove: () => removeGift(g.id) }); root.classList.remove('away'); busy = false; }
 
 function list() { // every gift as plain text too: easier to reach by keyboard or screen reader
   const box = $('#list'), ul = $('#list ul'); $('#list h2').textContent = api.owner ? 'Your gifts' : 'Under the tree'; ul.replaceChildren(...(gifts.length ? gifts.slice().sort((a, b) => a.opened - b.opened || a.seq - b.seq).map((g) => { const name = h('b', {}, g.from), note = h('span', {}, g.opened ? (api.owner ? (g.message || '').split('\n')[0] : `Opened, and the ${nameOf(g.keepsake)} is on the tree`) : api.owner ? 'Still wrapped' : 'Wrapped, for Ken only'); return h('li', {}, api.owner ? h('button', { type: 'button', onclick: () => { box.close(); g.opened ? reread(g) : openGift(g.id); } }, name, note) : h('div', {}, name, note)); }) : [h('li', {}, h('div', {}, h('span', {}, 'Nothing here yet. Be the first to leave Ken a gift.')))])); box.showModal();
 }
 
 function controls(cv) {
-  const pts = new Map(); let moved = 0, pinch = 0; const g = world.goal, tag = $('#tag');
+  const pts = new Map(); let moved = 0, pinch = 0, hover = null; const g = world.goal, tag = $('#tag');
   cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; pinch = 0; tag.classList.remove('show'); });
-  cv.addEventListener('pointermove', (e) => { const p = pts.get(e.pointerId); if (!lit) return; if (!p) { if (e.pointerType === 'mouse' && !busy) { const hit = pile.pick(e.clientX, e.clientY); cv.style.cursor = hit ? 'pointer' : 'grab'; } return; } const dx = e.clientX - p[0], dy = e.clientY - p[1]; moved += Math.abs(dx) + Math.abs(dy); p[0] = e.clientX; p[1] = e.clientY; if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) g.zoom = clamp((g.zoom * d) / pinch, 0.85, 2.4); pinch = d; return; } g.az -= (dx / innerWidth) * (innerWidth > innerHeight ? 3.4 : 2.6); g.el = clamp(g.el + (dy / innerHeight) * 1.3, 0.025, 0.52); });
+  cv.addEventListener('pointermove', (e) => { const p = pts.get(e.pointerId); if (!lit) return; if (!p) { if (e.pointerType === 'mouse' && !busy) { if (!hover) requestAnimationFrame(() => { cv.style.cursor = pile.pick(...hover) ? 'pointer' : ''; hover = null; }); hover = [e.clientX, e.clientY]; } return; } const dx = e.clientX - p[0], dy = e.clientY - p[1]; moved += Math.abs(dx) + Math.abs(dy); p[0] = e.clientX; p[1] = e.clientY; if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) g.zoom = clamp((g.zoom * d) / pinch, 0.85, 2.4); pinch = d; return; } g.az -= (dx / innerWidth) * (innerWidth > innerHeight ? 3.4 : 2.6); g.el = clamp(g.el + (dy / innerHeight) * 1.3, 0.025, 0.52); });
   const up = (e) => { const had = pts.delete(e.pointerId); pinch = 0; if (!had || moved > 9 || !lit || busy || e.type === 'pointercancel') return; const hit = pile.pick(e.clientX, e.clientY); if (!hit) return; const id = hit.hungId || hit.gift.id, q = gifts.find((x) => x.id === id); if (!q) return; if (api.owner) return openGift(id); tag.replaceChildren(h('b', {}, `From ${q.from}`), h('span', {}, q.opened ? `Ken has opened it. This ${nameOf(q.keepsake)} was inside.` : 'Only Ken can open it')); tag.style.left = `${clamp(e.clientX, 120, innerWidth - 120)}px`; tag.style.top = `${Math.max(90, e.clientY - 18)}px`; tag.classList.add('show'); sound.tick(); clearTimeout(tag.t); tag.t = setTimeout(() => tag.classList.remove('show'), 3400); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('wheel', (e) => { if (!lit) return; e.preventDefault(); g.zoom = clamp(g.zoom * Math.exp(-e.deltaY * 0.0011), 0.85, 2.4); }, { passive: false });
   addEventListener('keydown', (e) => { if (!lit || busy || /INPUT|TEXTAREA/.test(document.activeElement?.tagName) || $('#list').open) return; if (e.key === 'ArrowLeft') g.az -= 0.25; if (e.key === 'ArrowRight') g.az += 0.25; if (e.key === 'ArrowUp') g.el = clamp(g.el + 0.06, 0.025, 0.52); if (e.key === 'ArrowDown') g.el = clamp(g.el - 0.06, 0.025, 0.52); });

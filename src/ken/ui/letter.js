@@ -30,14 +30,14 @@ function envelope(g, initial) {
 }
 
 // Plays the whole thing. `quick` skips the envelope when a letter is read again.
-export function readLetter(g, { reduced, quick, closeText = 'Fold it away', onRemove } = {}) {
+export function readLetter(g, { reduced, quick, closeText = 'Fold it away', onRemove, onCover } = {}) {
   return new Promise((done) => {
     const greet = h('p', { class: 'greet' }), text = h('p', { class: 'text' }), sign = h('p', { class: 'sign' }), spans = [...inkInto(greet, 'Dear Ken,'), null, ...inkInto(text, g.message), null, ...inkInto(sign, g.from)], paper = sheet(g, greet, text, sign), scroll = h('div', { class: 'post-scroll' }, h('div', { class: 'desk' }, paper));
     const bar = h('div', { class: 'post-bar' }), hint = h('p', { class: 'post-hint', role: 'status' }), el = h('div', { class: 'post', role: 'dialog', 'aria-modal': 'true', 'aria-label': `Letter from ${g.from}` }, scroll, hint, bar), before = document.activeElement; let over = false;
-    const finish = (r) => { if (over) return; over = true; document.removeEventListener('keydown', esc); el.classList.add('leave'); paper.free(); setTimeout(() => { el.remove(); before?.focus?.({ preventScroll: true }); done(r); }, reduced ? 0 : 420); }, esc = (e) => { if (e.key === 'Escape') finish(); };
+    const finish = (r) => { if (over) return; over = true; onCover?.(false); document.removeEventListener('keydown', esc); el.classList.add('leave'); paper.free(); setTimeout(() => { el.remove(); before?.focus?.({ preventScroll: true }); done(r); }, reduced ? 0 : 420); }, esc = (e) => { if (e.key === 'Escape') finish(); };
     document.addEventListener('keydown', esc); document.body.append(el);
     const ink = async (fast) => {
-      el.classList.add('open'); const list = spans.filter(Boolean), per = reduced || fast ? 0 : Math.min(42, 5200 / list.length); let t = fast ? 0 : 260; for (const s of spans) { if (!s) { t += per * 7; continue; } s.style.transitionDelay = `${t}ms`; t += per * (/[.,!?;:—]/.test(s.textContent) ? 5 : 1); }
+      el.classList.add('open'); setTimeout(() => over || onCover?.(true), 500); const list = spans.filter(Boolean), per = reduced || fast ? 0 : Math.min(42, 5200 / list.length); let t = fast ? 0 : 260; for (const s of spans) { if (!s) { t += per * 7; continue; } s.style.transitionDelay = `${t}ms`; t += per * (/[.,!?;:—]/.test(s.textContent) ? 5 : 1); }
       requestAnimationFrame(() => requestAnimationFrame(() => paper.classList.add('inked'))); const skip = () => { for (const s of list) s.style.transitionDelay = '0ms'; }; paper.addEventListener('click', skip, { once: true });
       const close = h('button', { class: 'btn main', type: 'button', onclick: () => finish() }, closeText); bar.append(close); if (onRemove) { const rm = h('button', { class: 'btn quiet', type: 'button', onclick: async () => { if (!rm.dataset.sure) { rm.dataset.sure = 1; rm.textContent = 'Remove it for good?'; setTimeout(() => { delete rm.dataset.sure; rm.textContent = 'Remove'; }, 3500); return; } rm.disabled = true; if (await onRemove()) finish('removed'); else rm.disabled = false; } }, 'Remove'); bar.append(rm); }
       close.focus({ preventScroll: true });
