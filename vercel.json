@@ -41,6 +41,16 @@
       "permanent": false
     },
     {
+      "source": "/homeart/:page(en|furniture|prices|contact)",
+      "destination": "/homeart/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/homeart/en/:page(furniture|prices|contact)",
+      "destination": "/homeart/en/:page/",
+      "permanent": false
+    },
+    {
       "source": "/demo/asureti-shop(.*)",
       "destination": "/asureti/",
       "permanent": false

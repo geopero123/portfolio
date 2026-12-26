@@ -1,5 +1,5 @@
 {
-const $=K.$,$$=K.$$,T=K.t,NB='\u00a0';
+const $=K.$,$$=K.$$,T=K.t,BASE=new URL('.',document.currentScript.src).href,NB='\u00a0';
 const nf=n=>String(n).replace(/\B(?=(\d{3})+$)/g,NB);
 L.status({mon:['10:00','17:00'],tue:['10:00','17:00'],wed:['10:00','17:00'],thu:['10:00','17:00'],fri:['10:00','17:00'],sat:['11:00','17:00'],sun:['10:00','17:00']});
 /* phone menu */
@@ -45,7 +45,7 @@ const gf=$('#gf');
 if(gf){const sofa=$('.room .sofa'),s=$('#gl'),o={k:'s',l:225,l2:200,d:95,z:0,cu:0,lg:0,fb:4,n:1,w:160,st:0,it:0,fo:0};
   const len=v=>{const t=(v-150)/70;sofa.style.setProperty('--t',t.toFixed(4));sofa.style.setProperty('--h',(t-1).toFixed(4));$('.pc-m2 img').style.visibility=t>1.01?'':'hidden';$('#gc').textContent=Math.round(v);s.style.setProperty('--p',(v-150)/1.4+'%')};
   const txt=()=>{const c=cost(o);$('#gl-o').textContent=cm(o.l);$('#gpr').textContent=range(c);$('#gwk').textContent=T('მზად იქნება ','Ready ')+weeks(o)+T('. ფასი სანიმუშოა.','. The price is a sample.');$('#gfn').textContent=fab(o);$('#gmore').href='prices/'+query(o)+'#calc'};
-  let sh='green',ti=0,mv=0;const paint=async()=>{const k=FB[o.fb][3];if(k===sh)return;const n=++ti,im=$$('img',sofa),src=im.map(i=>`img/sf-${k}-${i.dataset.q}.webp`);await Promise.all(src.map(u=>{const x=new Image;x.src=u;return x.decode().catch(()=>{})}));if(n!==ti)return;im.forEach((i,j)=>i.src=src[j]);sh=k};
+  let sh='green',ti=0,mv=0;const paint=async()=>{const k=FB[o.fb][3];if(k===sh)return;const n=++ti,im=$$('img',sofa),src=im.map(i=>`${BASE}img/sf-${k}-${i.dataset.q}.webp`);await Promise.all(src.map(u=>{const x=new Image;x.src=u;return x.decode().catch(()=>{})}));if(n!==ti)return;im.forEach((i,j)=>i.src=src[j]);sh=k};
   s.addEventListener('input',()=>{cancelAnimationFrame(mv);seen=true;o.l=+s.value;len(o.l);txt()});gf.addEventListener('change',e=>{if(e.target.name==='gfb'){o.fb=+e.target.value;txt();paint()}});
   gf.addEventListener('submit',e=>{e.preventDefault();setMine(o);$('#order').scrollIntoView();f.elements.name.focus({preventScroll:true})});
   len(o.l);K.onLang(txt);
@@ -60,7 +60,7 @@ if(cf){const el=cf.elements,box=$('#plan'),o=read(),q=n=>$('#'+n),SL=['l','l2','
   const put=()=>{for(const n of RD){const i=$$(`input[name=${n}]`,cf).find(x=>x.value===String(o[n]));if(i)i.checked=true}lim();q('l').value=o.l;q('l2').value=o.l2;q('wl').value=o.wl};
   const lim=()=>{const R=LR[o.k]||LR.s;q('l').min=R[0];q('l').max=R[1];q('wl').min=R[0]};
   const dim=(x1,x2,y,t,below)=>x2-x1<4?'':`<path d="M${x1} ${y}H${x2}M${x1} ${y-6}v12M${x2} ${y-6}v12"/><text x="${(x1+x2)/2}" y="${below?y+20:y-9}" text-anchor="middle">${t}</text>`;
-  const PT=()=>`<defs><pattern id="pt" width="90" height="90" patternUnits="userSpaceOnUse"><image href="../img/s-${FB[o.fb][3]}.webp" width="90" height="90" preserveAspectRatio="xMidYMid slice"/></pattern></defs>`;
+  const PT=()=>`<defs><pattern id="pt" width="90" height="90" patternUnits="userSpaceOnUse"><image href="${BASE}img/s-${FB[o.fb][3]}.webp" width="90" height="90" preserveAspectRatio="xMidYMid slice"/></pattern></defs>`;
   /* armchairs and beds from above */
   const small=W=>{const k=1.12,b=o.k==='b',H=b?300:210,w=(b?o.w+12:78)*k,h=(b?212:82)*k,n=b?1:o.n,g=50,x0=(W-n*w-(n-1)*g)/2,y=b?14:30;let s='';const R=(x,y,w,h,c,rx=0)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
     for(let i=0;i<n;i++){const x=x0+i*(w+g);s+=R(x,y,w,h,'so',8)+R(x,y,w,h,'fi',8);

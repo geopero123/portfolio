@@ -12,15 +12,17 @@ K.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"'
 /* Language. Page is written in its default language; put the other one in data-alt
    (or data-alt-placeholder / data-alt-label). K.t('ka text','en text') for script strings. */
 const def=root.lang||'en', other=def==='ka'?'en':'ka'; const subs=[];
+/* <html data-first>: always opens in its own language; a switch is remembered in this tab only */
+const mem=()=>root.hasAttribute('data-first')?sessionStorage:localStorage;
 K.lang=def; K.t=(ka,en)=>K.lang==='ka'?ka:en; K.onLang=f=>{subs.push(f);f(K.lang)};
 K.setLang=l=>{K.lang=l;root.lang=l;
   K.$$('[data-alt]').forEach(e=>{if(e._d===undefined)e._d=e.innerHTML;e.innerHTML=l===def?e._d:e.dataset.alt});
   K.$$('[data-alt-placeholder]').forEach(e=>{if(e._p===undefined)e._p=e.placeholder;e.placeholder=l===def?e._p:e.dataset.altPlaceholder});
   K.$$('[data-alt-label]').forEach(e=>{if(e._l===undefined)e._l=e.getAttribute('aria-label')||'';e.setAttribute('aria-label',l===def?e._l:e.dataset.altLabel)});
   K.$$('.k-lang').forEach(b=>{b.textContent=l==='ka'?'EN':'ქარ';b.setAttribute('aria-label',l==='ka'?'Switch to English':'გადართეთ ქართულზე')});
-  subs.forEach(f=>f(l)); try{localStorage.setItem('k-lang',l)}catch(e){}};
+  subs.forEach(f=>f(l)); try{mem().setItem('k-lang',l)}catch(e){}};
 K.initLang=()=>{K.$$('.k-lang').forEach(b=>b.addEventListener('click',()=>K.setLang(K.lang==='ka'?'en':'ka')));
-  let s=null;try{s=localStorage.getItem('k-lang')}catch(e){} K.setLang(s===other&&K.$('.k-lang')?other:def)};
+  let s=null;try{s=mem().getItem('k-lang')}catch(e){} K.setLang(s===other&&K.$('.k-lang')?other:def)};
 
 /* Opening hours: K.hours({mon:['10:00','19:00'],sun:null},'Asia/Tbilisi') -> {open,today,label(),week()} */
 const D=['sun','mon','tue','wed','thu','fri','sat'], mins=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
