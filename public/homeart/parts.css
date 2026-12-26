@@ -1,0 +1,49 @@
+/* first screen: text on white at the left, the sofa at the right up to the edge of the window */
+.hero{position:relative;background:var(--soft)}
+.hero .wrap{min-height:clamp(560px,calc(100svh - 222px),760px);display:flex;flex-direction:column;justify-content:center;gap:28px;padding-block:44px}
+.hero .wrap>*{width:min(100%,540px)}
+.hp{position:absolute;inset:0 0 0 calc(var(--pad) + 600px)}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:70% 100%}
+.hero .tx{display:grid;gap:16px}
+.pf{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;font-size:16px;order:3}
+.q{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;background:#fff;border-radius:var(--r);padding:20px}
+.q .btn{grid-column:1/-1}
+/* confirmed facts */
+.trust{border-bottom:1px solid var(--line)}
+.trust ul{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px 32px;padding-block:24px}
+.trust strong,.trust span{display:block}.trust strong{font-size:18px;line-height:1.35}.trust span{color:var(--mut);font-size:15px;line-height:1.45}
+.trust a{text-decoration:none;display:block}.trust a span{text-decoration:underline 1px;text-underline-offset:4px}
+/* photo cards */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.g3 .ph{aspect-ratio:4/3}
+.g3 a,.gal a{display:block;text-decoration:none}
+.g3 .ph img,.gal .ph img{transition:transform .8s var(--e)}
+.g3 a:hover .ph img,.gal a:hover .ph img{transform:scale(1.03)}
+.nm{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;line-height:1.4}
+.nm strong{font-size:19px}.nm .pr{font-weight:600}
+a:hover>.nm strong{text-decoration:underline 1px;text-underline-offset:5px}
+.ds{display:block;color:var(--mut);font-size:16px;line-height:1.5;margin-top:2px}
+.go{display:inline-block;margin-top:8px;font-size:16px;font-weight:500;text-decoration:underline 1px #9aa594;text-underline-offset:5px}
+/* the sofa that grows */
+.grow{background:var(--soft);padding-block:clamp(64px,6vw,88px)}
+.grow .hd{margin-bottom:28px}
+.gw{display:grid;grid-template-columns:minmax(0,1fr) 400px;background:#fff;border-radius:var(--r);overflow:hidden}
+.room{position:relative;overflow:hidden;min-height:470px;background:#dcdbd6;container-type:size}
+.sofa{position:absolute;left:50%;bottom:0;width:max(128cqw,calc(100cqh*2.37));aspect-ratio:2400/1309;translate:-50% 0;container-type:inline-size;--h:.0714;--t:1.0714}
+.sofa::before{content:"";position:absolute;inset:22.92% 0 0;background:url(img/wall.webp) 0 0/100% 100%}
+.sofa>[class^=pc]{position:absolute;will-change:transform}
+.sofa img{width:100%;height:auto;max-width:none}
+.pc-l{left:21.917%;top:49.045%;width:21.333%;transform:translateX(calc(var(--h)*-8.354cqw))}
+.pc-m{left:40%;top:49.045%;width:19.958%;transform:translateX(calc(var(--h)*-8.354cqw));clip-path:inset(0 calc(max(0,(1 - var(--t))*401 - 3)/24*1cqw) 0 0)}
+.pc-m2{left:39.083%;top:49.045%;width:20.875%;transform:translateX(calc(16.708cqw - var(--h)*8.354cqw));clip-path:inset(0 calc(max(0,(2 - var(--t))*401 - 3)/24*1cqw) 0 0)}
+.pc-r{left:56.292%;top:49.427%;width:20.125%;transform:translateX(calc(var(--h)*8.354cqw))}
+.ml{position:absolute;top:89.4%;left:calc((569 - 200.5*var(--h))/24*1cqw);width:calc((1222 + 401*var(--h))/24*1cqw);height:13px;border:solid var(--ink);border-width:0 1.5px;background:linear-gradient(var(--ink),var(--ink)) 0 50%/100% 1.5px no-repeat}
+.ml b{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#fff;border-radius:99px;padding:3px 14px;font-size:17px;line-height:1.5}
+.gp{display:flex;flex-direction:column;gap:18px;padding:30px 32px 22px}
+.gp legend{display:flex;justify-content:space-between;gap:12px;width:100%;padding:0;margin-bottom:12px}
+.gp legend>span+span{font-weight:400;color:var(--mut);font-size:16px}
+.gp .sw{justify-content:space-between;gap:6px}
+.res .p{font-size:32px;line-height:1.25;font-weight:600}
+.res p+p{color:var(--mut);font-size:16px}
+.gp .res{margin-top:auto}
+.gp .lk{align-self:center;min-height:44px;display:flex;align-items:center;font-size:16px;text-align:center}
