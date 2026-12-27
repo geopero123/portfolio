@@ -339,7 +339,7 @@ html[lang=ka] .ph h1{font-size:clamp(30px,3.7vw,52px)}
  .bar .btn{min-height:50px;padding:6px 12px;font-size:17px;line-height:1.2}
  body{padding-bottom:0}
  .foot{padding-bottom:110px}
- .hp{height:clamp(370px,calc(100svh - 370px),520px)}.hp img{object-position:50% 100%}
+ .hp{height:clamp(404px,calc(100svh - 370px),520px)}.hp img{object-position:50% 100%}
  .hn{justify-content:flex-start;padding-top:22px}
  h1,.hn h1{font-size:clamp(31px,8.9vw,42px)}html[lang=ka] h1,html[lang=ka] .hn h1{font-size:clamp(27px,7.8vw,35px);max-width:none}
  .hn .lead{font-size:17px;line-height:1.45;margin-top:10px;max-width:21em}

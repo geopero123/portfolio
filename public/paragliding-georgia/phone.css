@@ -10,9 +10,9 @@ h2{font-size:29px}html[lang=ka] h2{font-size:26px}
 .htel{display:none}.top .wrap{height:62px;gap:10px}.k-lang{margin-left:auto}.top .logo{font-size:19px}
 .sh{display:grid;margin-bottom:26px}.sh>p{text-align:left}
 .hero{height:auto;background:var(--deep)}
-.hp{display:block;position:relative;height:min(520px,100svh - 250px);min-height:400px}
+.hp{display:block;position:relative;height:min(520px,100svh - 250px);min-height:452px}
 .hp img{object-position:50% 18%}
-.hero::after{background:linear-gradient(180deg,rgba(9,26,18,0) 34%,rgba(9,26,18,.86) 82%);bottom:auto;height:min(520px,100svh - 250px);min-height:400px}
+.hero::after{background:linear-gradient(180deg,rgba(9,26,18,0) 34%,rgba(9,26,18,.86) 82%);bottom:auto;height:min(520px,100svh - 250px);min-height:452px}
 .hw{display:block;height:auto;padding-bottom:28px;margin-top:-196px}
 .ht{min-height:196px;display:flex;flex-direction:column;justify-content:flex-end}
 h1{font-size:36px;line-height:1.12}html[lang=ka] h1{font-size:32px}

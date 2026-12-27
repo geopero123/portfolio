@@ -1,0 +1,28 @@
+/* why us */
+.why{padding-right:0;overflow:hidden}
+.why .g{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:0 80px;align-items:stretch;padding-left:max(40px,calc((100vw - 1328px)/2 + 40px))}
+.why .ph{min-height:640px}.why .ph img{position:absolute;inset:0;object-position:14% 50%}
+.why h2{margin-bottom:30px}.why dl{display:grid;gap:22px;margin-bottom:36px}.why dt{font-weight:600;font-size:20px;line-height:1.35}.why dd{color:var(--soft);margin-top:4px;max-width:31em}
+.why .g>div{padding:10px 0}
+/* examples */
+section.ex{padding-top:0}
+.mo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);grid-template-rows:auto auto;gap:44px 24px}
+.mo figure{display:flex;flex-direction:column}.mo .ph{flex:1}
+.mo .a{grid-row:1/3}.mo .b{grid-column:2/4}.mo .b .ph{aspect-ratio:16/8.4}.mo .c .ph{aspect-ratio:4/4.2}
+.mo figcaption{padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;line-height:1.45}.mo figcaption b{font-weight:600;font-size:18px}.mo figcaption b+b{font-weight:300;font-size:22px;letter-spacing:-.02em;white-space:nowrap}.mo figcaption small{grid-column:1/3}
+/* the same house four times on one meadow */
+.how{padding:72px 0 0}
+.how .hd{margin-bottom:0}
+.row4{position:relative;aspect-ratio:6;overflow:hidden}
+.row4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.wrap.sx{display:grid;grid-template-columns:repeat(4,1fr);max-width:none;padding:28px 0 0}.sx li{padding:0 16px 0 min(6.67vw,128px)}
+.sx .big{font-size:34px;display:block;margin-bottom:8px}.sx p{color:var(--soft);margin-top:6px;max-width:19em}
+.sx .m4{display:none}
+/* questions */
+.faq .g{display:grid;grid-template-columns:4fr 8fr;gap:0 60px}
+.faq h2+p{margin-top:18px;color:var(--soft)}.faq .tel{font-size:24px;display:inline-flex;min-height:48px;align-items:center}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;min-height:68px;font-weight:600;font-size:19px;line-height:1.35;padding:12px 0}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:18px;height:18px;flex:none;background:linear-gradient(var(--slate),var(--slate)) 50% 50%/18px 2px no-repeat,linear-gradient(var(--slate),var(--slate)) 50% 50%/2px 18px no-repeat;transition:rotate .3s var(--e),background-size .3s}
+details[open] summary::after{background-size:18px 2px,2px 0}
+details p{padding:0 60px 26px 0;color:var(--soft);max-width:44em}

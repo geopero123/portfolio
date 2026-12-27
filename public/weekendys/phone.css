@@ -21,7 +21,7 @@ h1{font-size:34px}html[lang=ka] h1{font-size:27.5px}h2{font-size:28px}html[lang=
 .hd{display:block;margin-bottom:26px}.hd p{margin-top:10px}.hd .lk{margin-top:4px}
 .top .wrap{height:64px;gap:8px}.logo{font-size:17px}.hb,.top .tel{display:none}.k-lang{padding:0 10px}
 /* first screen */
-.hero .ph{height:34svh;min-height:236px;max-height:330px}.hero .ph img{object-position:50% 75%}
+.hero .ph{height:38svh;min-height:292px;max-height:340px}.hero .ph img{object-position:50% 58%}
 .hero .tx{position:static;display:block;padding:22px 0 0}.hero{background:#fff}
 .hero .lead{margin:10px 0 8px}
 /* the main button is always in the bar at the bottom, so phone and rating share one row here */
