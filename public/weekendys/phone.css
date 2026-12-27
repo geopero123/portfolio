@@ -1,0 +1,35 @@
+@media (max-width:1240px){
+.top nav{display:none}.mb{display:block}
+}
+@media (max-width:1100px){
+h2{font-size:33px}html[lang=ka] h2{font-size:29px}
+section{padding:80px 0}
+.qk{grid-template-columns:1fr 1.3fr 1.2fr}.qp{padding:0}.qk .btn{grid-column:2/4}
+.quick{margin-top:-40px}.hero .tx{bottom:40px}
+.tr,.cards,.gal,.steps ol{grid-template-columns:1fr 1fr;row-gap:32px}
+.cards .fr{aspect-ratio:1.4}
+.dy .dx{padding:12px 8px 16px 10px;font-size:14.5px}.dy .dx b{font-size:14.5px}.dy .dh{padding:12px 8px 10px 10px}.dy .dh b{font-size:16px}
+.why .tx{padding-left:16px}.why .fr{aspect-ratio:.75}
+.ask .s{grid-column:1/-1;padding:0;margin-bottom:28px}.ask>.g7>.fm,.ask .r{grid-column:1/-1}
+.foot .a{grid-column:1/4}.foot .b{grid-column:4/6}.foot .c{grid-column:1/4;padding:0;margin-top:24px}.foot .d{grid-column:4/8;margin-top:24px}
+}
+@media (max-width:760px){
+body{font-size:16.5px;padding-bottom:77px;background:var(--spruce)}main{background:#fff}
+.wrap{padding:0 20px}section{padding:64px 0}.lead{font-size:17px}
+h1{font-size:34px}html[lang=ka] h1{font-size:27.5px}h2{font-size:28px}html[lang=ka] h2{font-size:25px}
+.g7:not(.dy){grid-template-columns:minmax(0,1fr)}.g7:not(.dy)>*{grid-column:1!important}
+.hd{display:block;margin-bottom:26px}.hd p{margin-top:10px}.hd .lk{margin-top:4px}
+.top .wrap{height:64px;gap:8px}.logo{font-size:17px}.hb,.top .tel{display:none}.k-lang{padding:0 10px}
+/* first screen */
+.hero .ph{height:34svh;min-height:236px;max-height:330px}.hero .ph img{object-position:50% 75%}
+.hero .tx{position:static;display:block;padding:22px 0 0}.hero{background:#fff}
+.hero .lead{margin:10px 0 8px}
+/* the main button is always in the bar at the bottom, so phone and rating share one row here */
+.hero .do .btn{display:none}.hero .c{display:grid}.hero h1{order:-1}.hero .lead.lead{order:3;margin:6px 0 0}.hero .do{margin-top:6px}.hero .do .tel{font-size:18px}.hero .rt{margin:-44px 0 0;justify-self:end}
+.quick{margin:18px 0 0}.qk{background:var(--snow);box-shadow:none;padding:18px 16px;grid-template-columns:1fr 1.5fr;gap:14px 12px}
+.qk .f:nth-child(3){grid-column:1/-1}.qk .btn{grid-column:auto;padding:8px 12px}.qp b{font-size:27px}
+.trust{padding-top:28px}.tr{padding:0;gap:18px 16px}.trust .note{padding:14px 0 0}.tr b,.tr a{font-size:17px}.tr span{font-size:15px;line-height:1.4;display:block}
+/* offers: photo beside text would be small, so full cards */
+.prog{padding-top:52px}.cards{grid-template-columns:1fr;row-gap:36px}.cards .fr{aspect-ratio:1.5;margin-bottom:14px}.pc{margin:10px 0 12px}
+.ft{display:block}
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | AM Travel</title>
+<meta name="description" content="Send AM Travel your dates and route, call or visit the office in Tbilisi.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://madebygio.dev/am-travel/contact/"><meta property="og:title" content="Contact | AM Travel"><meta property="og:description" content="A design concept by madebygio.dev. Not the official website."><meta property="og:image" content="https://madebygio.dev/am-travel/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A concept website for a tour agency: tours of 1 to 10 days with a price per person and the route on a relief map. Cars with a driver, hotel classes, a trip planner and a request form.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../live.css"><link rel="stylesheet" href="../site.css">
+</head>
+<body class="p-contact">
+<div class="k-strip"><span data-alt="დიზაინის კონცეფცია: &lt;a href=&quot;https://madebygio.dev&quot;&gt;madebygio.dev&lt;/a&gt;">Design concept by <a href="https://madebygio.dev">madebygio.dev</a></span><span data-alt="ეს არ არის AM Travel-ის ოფიციალური საიტი">Not the official website of AM Travel</span></div>
+<header class="top"><div class="wrap">
+ <a class="logo" href="../">AM Travel</a>
+ <nav aria-label="Main" data-alt-label="მთავარი მენიუ"><a href="../tours/" data-alt="ტურები და ფასები">Tours and prices</a><a href="../travel/" data-alt="მანქანა და სასტუმრო">Cars and hotels</a><a href="../contact/" aria-current="page" data-alt="კონტაქტი">Contact</a></nav>
+ <a class="htel" href="tel:+995597199970">+995 597 19 99 70</a>
+ <button type="button" class="k-lang">ქარ</button>
+ <a class="btn y hb" href="#ask" data-alt="გაიგეთ ფასი">Get a price</a>
+ <button type="button" class="mb" id="mb" aria-haspopup="dialog" data-alt="მენიუ">Menu</button>
+</div></header>
+<dialog class="menu" id="menu" aria-label="Menu" data-alt-label="მენიუ"><div>
+ <div class="mt"><span class="logo">AM Travel</span><button type="button" class="mb" data-close data-alt="დახურვა">Close</button></div>
+ <div class="ml"><a href="../" data-alt="მთავარი">Home</a><a href="../tours/" data-alt="ტურები და ფასები">Tours and prices</a><a href="../travel/" data-alt="მანქანა და სასტუმრო">Cars and hotels</a><a href="../contact/" aria-current="page" data-alt="კონტაქტი">Contact</a></div>
+ <p><a class="big" href="tel:+995597199970">+995 597 19 99 70</a></p><a class="btn y" href="#ask" data-alt="გაიგეთ ფასი">Get a price</a>
+</div></dialog>
+<main>
+<section class="ph hero"><div class="pf"><img src="../img/tbilisi-w.webp" alt="Tbilisi from above at sunset" width="1600" height="727"></div>
+ <div class="wrap"><div class="pc1"><h1 data-alt="მოგვწერეთ, დაგვირეკეთ ან გვეწვიეთ">Write, call or come by</h1><p class="ld" data-alt="საბოლოო ფასს იმავე დღეს მოგწერთ. ახლა არაფერს იხდით.">We answer the same day with a final price. You pay nothing now.</p>
+ <p class="pr"><a class="big" href="tel:+995597199970">+995 597 19 99 70</a></p></div></div></section>
+<section class="sage ask" id="ask"><div class="wrap ag">
+ <div class="mine" id="mine"></div>
+ <form id="cf">
+  <fieldset class="op o4 wide"><legend data-alt="რა გჭირდებათ?">What do you need?</legend><div>
+   <label><input type="radio" name="w" value="tour" checked><span><b data-alt="ტური">A tour</b></span></label><label><input type="radio" name="w" value="car"><span><b data-alt="მხოლოდ მანქანა">Only a car</b></span></label><label><input type="radio" name="w" value="hotel"><span><b data-alt="მხოლოდ სასტუმრო">Only a hotel</b></span></label><label><input type="radio" name="w" value="abroad"><span><b data-alt="საზღვარგარეთ">A trip abroad</b></span></label></div></fieldset>
+  <label class="f"><span data-alt="დაწყების თარიღი">Start date</span><input type="date" name="date" id="cd"></label><div class="f"><span id="cpl" data-alt="რამდენი ხართ?">People</span><div class="stp" id="cp" role="group" aria-labelledby="cpl"><button type="button" aria-label="One fewer" data-alt-label="ერთით ნაკლები">−</button><output aria-live="polite">2</output><button type="button" aria-label="One more" data-alt-label="ერთით მეტი">+</button></div></div>
+  <label class="f"><span data-alt="სახელი">Your name</span><input name="name" autocomplete="name" required></label><label class="f"><span data-alt="ტელეფონი ან WhatsApp">Phone or WhatsApp</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+" required></label>
+  <label class="f wide"><span data-alt="რა უნდა ვიცოდეთ (არასავალდებულო)">Anything we should know (optional)</span><textarea name="note" placeholder="Flight number, ages of children, your language" data-alt-placeholder="რეისის ნომერი, ბავშვების ასაკი, სასურველი ენა"></textarea></label>
+  <div class="fs"><p data-alt="მოთხოვნა WhatsApp-ის შეტყობინებად გაიხსნება.">Opens as a WhatsApp message to AM Travel.</p><button class="btn y" data-alt="მოთხოვნის გაგზავნა">Send the request</button></div>
+ </form></div></section>
+<section class="off"><div class="wrap wg"><div><h2 data-alt="ოფისი თბილისში">Office in Tbilisi</h2>
+ <dl class="ci"><div><dt data-alt="მისამართი">Address</dt><dd><span data-alt="გიორგი ტოვსტონოგოვის ქ. 3, 0101 თბილისი">Giorgi Tovstonogov St 3, 0101 Tbilisi</span></dd></div><div><dt data-alt="სამუშაო საათები">Hours</dt><dd><span data-alt="შაბათსა და კვირას დაკეტილია, ორშაბათს იღება 11:00-ზე. სხვა დღეების საათები ტელეფონით დააზუსტეთ.">Closed on Saturday and Sunday, opens on Monday at 11:00. Please call for the other days.</span></dd></div><div><dt data-alt="ტელეფონი და WhatsApp">Phone and WhatsApp</dt><dd><a href="tel:+995597199970">+995 597 19 99 70</a></dd></div><div><dt data-alt="ელფოსტა">Email</dt><dd><a href="mailto:info@amtravel.ge">info@amtravel.ge</a></dd></div><div><dt data-alt="სოციალური ქსელი">Follow</dt><dd class="so"><a href="https://www.instagram.com/am_travel_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/AMTravelOfficial/" target="_blank" rel="noopener">Facebook</a></dd></div></dl>
+ <a class="btn l" href="https://www.google.com/maps/place/?q=place_id:ChIJsQXKtrgNREARXlICdL7UjFI" target="_blank" rel="noopener" data-alt="Google რუკაზე გახსნა">Open in Google Maps</a></div>
+ <figure><div class="fr"><img src="../img/metekhi.webp" alt="Metekhi Church, Tbilisi" width="900" height="1125" loading="lazy"></div><figcaption class="src" data-alt="მეტეხის ტაძარი, თბილისი">Metekhi Church, Tbilisi</figcaption></figure></div></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+ <div class="fg"><div><a class="logo" href="../">AM Travel</a><p data-alt="ტურები, სასტუმროები და მანქანა მძღოლით საქართველოში">Tours, hotels and cars with a driver in Georgia</p></div>
+ <div><h2 data-alt="გვერდები">Pages</h2><a href="../" data-alt="მთავარი">Home</a><a href="../tours/" data-alt="ტურები და ფასები">Tours and prices</a><a href="../travel/" data-alt="მანქანა და სასტუმრო">Cars and hotels</a><a href="../contact/" aria-current="page" data-alt="კონტაქტი">Contact</a></div>
+ <div><h2 data-alt="კონტაქტი">Contact</h2><a href="tel:+995597199970">+995 597 19 99 70</a><a href="mailto:info@amtravel.ge">info@amtravel.ge</a><a href="https://www.instagram.com/am_travel_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/AMTravelOfficial/" target="_blank" rel="noopener">Facebook</a></div>
+ <div><h2 data-alt="ოფისი">Office</h2><a href="https://www.google.com/maps/place/?q=place_id:ChIJsQXKtrgNREARXlICdL7UjFI" target="_blank" rel="noopener" data-alt="გიორგი ტოვსტონოგოვის ქ. 3, თბილისი">Giorgi Tovstonogov St 3, Tbilisi</a><p data-alt="შაბათსა და კვირას დაკეტილია">Closed on Saturday and Sunday</p><p data-alt="ორშაბათს იღება 11:00-ზე">Opens on Monday at 11:00</p></div></div>
+ <div class="fn"><p data-alt="დიზაინის კონცეფცია: &lt;a href=&quot;https://madebygio.dev&quot;&gt;madebygio.dev&lt;/a&gt;. ეს არ არის ოფიციალური საიტი. ფოტოები, ფასები და პირობები სანიმუშოა.">Design concept by <a href="https://madebygio.dev">madebygio.dev</a>. Not the official website. Photos, prices and terms are samples.</p></div>
+</div></footer>
+<div class="bar"><a class="btn l" href="tel:+995597199970" data-alt="დარეკვა">Call</a><a class="btn y" href="#ask" id="bb" data-alt="მოთხოვნის გაგზავნა">Send a request</a></div>
+<script src="../kit.js"></script><script src="../live.js"></script><script src="../site.js"></script>
+<script>
+{
+const $=K.$,$$=K.$$,t=K.t;
+let s=AM.load(),has=!!s,w='tour';if(!s)s=AM.tour(7);if(!s.d||s.d<AM.soon(0))s.d=AM.soon();
+let td=7;
+$('#mine').addEventListener('change',e=>{if(e.target.id!=='ct')return;td=+e.target.value;s=AM.plan(td,{p:s.p,d:s.d});mine();$('#ct').focus()});
+const mine=()=>{const u=AM.sum(s);$('#mine').innerHTML=w!=='tour'?`<h2>${{car:t('მანქანა','A car in Georgia'),hotel:t('სასტუმრო','A hotel in Georgia'),abroad:t('ტური საზღვარგარეთ','A trip abroad')}[w]}</h2><p>${{car:t('მოგვწერეთ, რამდენი დღით და საით მიდიხართ, მძღოლით თუ უმძღოლოდ.','Tell us for how many days, where you are going, and if you want a driver.'),hotel:t('მოგვწერეთ ქალაქი, ღამეების რაოდენობა და სასტუმროს კლასი.','Tell us the city, the number of nights and the hotel class.'),abroad:t('მოგვწერეთ, სად გსურთ გამგზავრება: აზერბაიჯანი, მალდივები, მალაიზია, ინდონეზია თუ ტაილანდი.','Tell us where you would like to go: Azerbaijan, the Maldives, Malaysia, Indonesia or Thailand.')}[w]}</p>`:
+ `${has?`<h2>${t('თქვენი ტური','Your trip')}</h2>`:`<h2>${t('რომელი ტური გაინტერესებთ?','Which tour would you like?')}</h2><label class="f"><span>${t('ტური','Tour')}</span><select id="ct">${[1,2,3,4,5,6,7,8,9,10].map(d=>`<option value="${d}"${d===td?' selected':''}>${AM.nd(d)}: ${AM.title(d,AM.plan(d,{d:s.d}))}</option>`).join('')}</select></label>`}<ul><li class="x"><span>${t('ხანგრძლივობა','Length')}</span><b>${AM.nd(u.days)}</b></li><li><span>${t('თარიღი','Dates')}</span><b>${AM.dates(s)}</b></li><li><span>${t('მარშრუტი','Route')}</span><b>${AM.route(s)}</b></li><li class="x"><span>${t('მანქანა','Car')}</span><b>${AM.lab(AM.C[s.c])}, ${AM.lab(AM.G[s.g]).toLowerCase()}</b></li>${u.hotel?`<li class="x"><span>${t('სასტუმრო','Hotel')}</span><b>${AM.lab(AM.H[s.h])}</b></li>`:''}<li><span>${t('სავარაუდო ფასი','Estimate')}</span><b class="num">${AM.m(u.all)}</b></li></ul><p class="wn">${AM.season(s)}</p><a class="lk" href="../tours/#plan">${has?t('ტურის შეცვლა','Change this trip'):t('საკუთარი მარშრუტის აწყობა','Put your own route together')}</a>`};
+const people=AM.stepper($('#cp'),()=>s.p,v=>{s.p=v;if(!has)s=AM.plan(td,{p:v,d:s.d});else if(AM.C[s.c].seats<v)s.c=AM.fit(v);mine()});
+$('#cd').min=AM.soon(0);$('#cd').value=s.d;$('#cd').addEventListener('change',e=>{s.d=e.target.value;if(!has)s=AM.plan(td,{p:s.p,d:s.d});mine()});
+$$('[name=w]').forEach(r=>r.addEventListener('change',()=>{w=r.value;mine()}));{const q=new URLSearchParams(location.search).get('w'),r=q&&$$('[name=w]').find(x=>x.value===q);if(r){r.checked=true;w=q}}K.onLang(mine);
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const q=e.target,name=q.name.value.trim(),phone=q.phone.value.trim(),note=q.note.value.trim();
+ if(w==='tour')return AM.send(AM.text(s,{name,phone,note}));
+ const what={car:t('მაინტერესებს მანქანა საქართველოში.','I need a car in Georgia.'),hotel:t('მაინტერესებს სასტუმრო საქართველოში.','I need a hotel in Georgia.'),abroad:t('მაინტერესებს მოგზაურობა საზღვარგარეთ.','I am interested in a trip abroad.')}[w];
+ AM.send([t('გამარჯობა! ','Hello! ')+what,t('დაწყება: ','Start: ')+(s.d?AM.short(AM.plus(s.d,0)):t('ჯერ არ ვიცი','not fixed yet')),t('მოგზაურები: ','Travellers: ')+AM.np(s.p),note&&t('დამატებით: ','Note: ')+note,name+', '+phone].filter(Boolean).join('\n'))});
+
+AM.marks();L.start();
+}
+</script>
+</body>
+</html>

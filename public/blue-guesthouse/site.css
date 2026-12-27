@@ -1,0 +1,121 @@
+/* Blue Guesthouse: base, header, first screen, the way sign, form, footer */
+:root{color-scheme:light;--blue:#1c5fa8;--spruce:#1d4c41;--deep:#16382f;--sky:#e6f0f8;--sky2:#d3e4f1;--ink:#1a3029;--mut:#4d625b;--line:#cfdce3;--acc:#1d4c41;--focus:#1d4c41;--bh:#13457f;--strip-bg:#1d4c41;--sr:10px;--sb:#fff;--rr:18px;--f:"Katagami Round",system-ui,sans-serif;--w:1200px;--sec:100px}
+html{scroll-padding-top:92px}
+body{background:#fff;color:var(--ink);font:400 17px/1.6 var(--f)}
+.wrap{width:min(var(--w),100% - 80px);margin-inline:auto}
+h1,h2,h3,.logo{font-weight:500;color:var(--deep)}
+h1{font-size:54px;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:38px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:20px;line-height:1.35}
+p{text-wrap:pretty}
+b,strong{font-weight:700}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:15px;color:var(--mut)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+ul,ol{list-style:none;margin:0;padding:0}
+section{padding-block:var(--sec)}
+section a:not(.btn),footer .note a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#8fb0a5;transition:text-decoration-color .2s}
+section a:not(.btn):hover{text-decoration-color:currentColor}
+.hd2{display:grid;grid-template-columns:7fr 5fr;gap:12px 32px;align-items:end;margin-bottom:40px}
+.hd2>p{color:var(--mut);max-width:48ch;justify-self:end;text-align:left;width:100%}
+.fr{border-radius:var(--rr)}
+/* the way sign: a board with one pointed end */
+.btn{--p:16px;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 34px 10px 24px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;line-height:1.25;text-decoration:none;border:0;border-radius:10px 0 0 10px;text-align:center;clip-path:polygon(0 0,calc(100% - var(--p)) 0,100% 50%,calc(100% - var(--p)) 100%,0 100%)}
+.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 6px #fff}
+.btn.l{background:var(--sky);color:var(--deep);--bh:var(--spruce)}
+.btn.l:focus-visible{box-shadow:inset 0 0 0 4px var(--spruce)}
+.btn:disabled{opacity:.5;cursor:default}
+@media (hover:hover){.btn.l:not(:disabled):hover{color:#fff}.btn:disabled::before{display:none}}
+.k-strip{font-size:14px}
+.hd{background:#fff;border-bottom:1px solid var(--line)}
+.top.hid{transform:none}
+.hd .wrap{display:flex;align-items:center;gap:26px;height:76px}
+.logo{font-size:23px;font-weight:700;color:var(--blue);text-decoration:none;margin-right:auto;white-space:nowrap;letter-spacing:-.01em}
+.hd nav{display:flex;gap:26px}
+.hd nav a,.htel{font-size:16px;text-decoration:none;white-space:nowrap;padding:10px 0;border-bottom:3px solid transparent}
+.hd nav a[aria-current]{border-color:var(--spruce)}
+@media (hover:hover){.hd nav a:not([aria-current]):hover{border-color:var(--sky2)}}
+.hd .ink{display:none}
+.htel{font-weight:700}
+.k-lang{border-radius:10px;border-color:var(--line);min-width:48px;height:44px;background:#fff}
+.hd .btn{min-height:46px;padding:8px 28px 8px 18px;font-size:16px;--p:13px}
+.mb{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;height:44px;padding:0 14px;font-weight:700;font-size:16px}
+.menu{border:0;margin:0;padding:0 20px 32px;width:100%;max-width:none;height:100%;max-height:none;background:#fff;color:var(--ink)}
+.menu .mb{display:block}
+.menu .mt{display:flex;align-items:center;height:62px}
+.ml a{display:block}
+.menu .ml a{font:500 26px/1.3 var(--f);color:var(--deep);text-decoration:none;padding:17px 0;border-bottom:1px solid var(--line)}
+.menu p{margin-top:28px;line-height:2}.menu p a{font-weight:700;font-size:20px;text-decoration:none}
+/* first screen: terrace photo at the left window edge, headline at the right, the booking sign across the foot */
+.hero{position:relative;padding:0}
+.hero .view{position:absolute;left:0;top:0;width:calc(50% - 24px);height:var(--hh);border-radius:0 0 28px 0;--hh:clamp(500px,calc(100svh - 272px),780px)}
+.hero .view img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero .tx{display:grid;grid-template-columns:1fr 1fr;height:clamp(500px,calc(100svh - 272px),780px);align-items:center}
+.hero .tx>div{grid-column:2;padding:0 0 46px 36px}
+.hero .tx p{font-size:20px;line-height:1.5;margin-top:22px;max-width:30em;color:var(--mut)}
+.hero .mr{display:none}
+.htl{display:inline-block;margin-top:18px;font-weight:700;font-size:20px;text-decoration:none!important}
+.bk{position:relative;margin-top:-34px}
+.board{position:relative;display:grid;grid-template-columns:1fr auto;--p:34px;filter:drop-shadow(0 6px 16px rgba(22,56,47,.13))}
+.board .flds{background:#fff;border-radius:14px 0 0 14px}
+.board .btn{--p:34px;border-radius:0;min-height:104px;padding:10px 60px 10px 34px;font-size:18px}
+.flds{display:grid;grid-template-columns:1.05fr 1.05fr 1fr 1fr;align-items:center;min-height:104px}
+.board .fld{padding:2px 26px;border-left:1px solid var(--line)}
+.board .fld:first-child{border:0;padding-left:28px}
+.fld label,.lb{display:block;font-size:15px;line-height:1.4;color:var(--mut)}
+.din{position:relative;display:flex;align-items:center;min-height:44px}
+.din span{font-size:20px;font-weight:700;white-space:nowrap;border-bottom:2px solid var(--sky2);line-height:1.35}
+.din input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;min-height:0!important}
+.din:focus-within{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+@media (hover:hover){.din:hover span{border-color:var(--spruce)}}
+.step{display:flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px}
+.step button{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;position:relative;isolation:isolate}
+.step button::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--sky);z-index:-1;transition:background .2s}
+.step button:disabled{opacity:.4;cursor:default}
+@media (hover:hover){.step button:not(:disabled):hover::before{background:var(--sky2)}}
+.step i{width:12px;height:2px;background:currentColor;position:relative}
+.step i.p::after{content:"";position:absolute;left:5px;top:-5px;width:2px;height:12px;background:currentColor}
+.step output{min-width:30px;text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot b{display:block;font-size:22px;line-height:44px}
+.trust{padding:0}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px;padding-block:26px 0}
+.trust p>*{display:block;font-size:16px;color:var(--mut);line-height:1.5}
+.trust a,.trust b{font-weight:700;font-size:18px!important;color:var(--deep)!important}
+/* request */
+.ask{background:var(--sky);padding-bottom:150px}
+.ask .wrap{display:grid;grid-template-columns:5fr 8fr;gap:0 72px;align-items:start}
+.who>p{margin-top:16px;color:var(--mut)}
+.big.num{display:inline-block;font-size:28px;font-weight:700;color:var(--deep);text-decoration:none!important;margin-top:20px}
+.ask dl{margin-top:16px}
+.ask dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-top:1px solid #c2d5e4;font-size:16px}
+.ask dt{color:var(--mut)}
+select{appearance:none;width:100%;min-height:44px;border:1px solid #9db4c2;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d4c41' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding:8px 34px 8px 12px;font:500 16px/1.3 var(--f);color:var(--ink);text-overflow:ellipsis}
+form{background:#fff;border-radius:22px;padding:30px 34px 32px;display:grid;gap:20px}
+.stay{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:10px 26px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.stay .din span,.stay output{font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form>.fld label,.two label{font-weight:700;font-size:16px;margin-bottom:8px;color:var(--ink)}
+form>.fld input,.two input{width:100%;min-height:52px;border:1px solid #8fa6b4;border-radius:10px;background:#fff;padding:10px 14px;font-size:17px;color:var(--ink)}
+::placeholder{color:#5f726b;opacity:1}
+.ck{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;width:fit-content}
+.ck input{appearance:none;width:24px;height:24px;margin:0;border:1px solid #6f8791;border-radius:7px;flex:none;display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:var(--spruce);border-color:var(--spruce)}
+.ck input:checked::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;margin-top:-3px}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--sky);border-radius:10px;padding:4px 8px 4px 16px;font-weight:500}
+.pl button{border:0;background:none;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:4px;color:var(--deep)}
+.send{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.send p span{display:block;font-size:15px;color:var(--mut)}.send p b{font-size:28px;line-height:1.2}
+/* footer: its upper edge is the height line of the walk to both churches */
+footer{position:relative;color:#fff;margin-top:-84px}
+.ridge{display:block;width:100%;height:84px;fill:var(--deep);margin-bottom:-1px}
+.ft{background:var(--deep);padding:44px 0 36px}
+footer .logo,footer h3{color:#fff}
+.fg{display:grid;grid-template-columns:2fr 1.2fr 1.3fr 1.2fr;gap:32px}
+footer p{max-width:32ch;font-size:16px;margin-top:10px;color:#cfe0da}footer .logo{margin-top:0;font-size:23px;color:#fff}
+footer h3{margin-bottom:8px;font-size:18px}
+.fg div>a,.fg div>span{display:block;padding:5px 0;text-decoration:none;font-size:16px;color:#e6efec}
+@media (hover:hover){.fg a:hover{text-decoration:underline;text-underline-offset:4px}}
+footer .note{max-width:none;margin-top:40px;padding-top:22px;border-top:1px solid #3b5c52;font-size:15px}
+footer :focus-visible{outline-color:#fff}
+.bar{display:none}

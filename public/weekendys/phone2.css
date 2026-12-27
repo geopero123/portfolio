@@ -1,0 +1,16 @@
+@media (max-width:760px){
+/* week: the slope runs down beside the days */
+.lvs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lvs button{padding:6px 10px;line-height:1.25}.lvs button:last-child{grid-column:1/-1}
+.out{flex-wrap:wrap;gap:10px 20px}.out>div{flex:1 1 100%}.out strong{font-size:32px;margin-right:auto}
+.why .fr{aspect-ratio:1.1}.why .g{display:block}.why .tx{padding:28px 0 0}.why .btn{width:100%}.why dl{margin:14px 0 20px}.why dl div{padding:10px 0}
+.gal{gap:24px 14px}.gal .fr{margin-bottom:10px;aspect-ratio:1.15}.gal b{font-size:16.5px}.gal span{font-size:15px;line-height:1.4;display:block}
+.steps ol{grid-template-columns:1fr;gap:20px}.steps li{padding-top:12px}.steps li p{max-width:none}
+.faq .h{margin-bottom:22px}.faq summary{font-size:17px;min-height:60px}.faq details p{padding-right:0}
+.ask>.g7:not(.dy){display:flex;flex-direction:column}.ask .s{display:contents}.ask .ci{order:3}
+
+.ch{padding:18px;margin:20px 0}.sum{gap:4px 16px}.ci{grid-template-columns:1fr;gap:12px}
+.fm{padding:22px 18px}
+.foot{padding:48px 0 26px}.foot .a,.foot .b,.foot .c,.foot .d{margin-top:0;padding:0}.foot .g7.g7{grid-template-columns:1fr 1.55fr;column-gap:14px}.foot .g7.g7>*{grid-column:1/-1!important}.foot .g7.g7>.b{grid-column:1!important;grid-row:2/4}.foot .g7.g7>:is(.c,.d){grid-column:2!important}.foot .b,.foot .c,.foot .d{margin-top:26px}.foot a{min-height:44px;font-size:15.5px}.foot a[href^=mailto]{font-size:14.5px;letter-spacing:-.01em;white-space:nowrap}.foot .d p{font-size:15.5px}.foot .end{margin-top:26px}
+.bar{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;position:fixed;inset:auto 0 0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.bar .btn{min-height:56px;padding:4px 10px}
+}
+@media (max-width:380px){.top .wrap{padding:0 14px}.logo{font-size:15.5px}.mb{padding:0 10px}}

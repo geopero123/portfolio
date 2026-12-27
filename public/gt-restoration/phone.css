@@ -1,0 +1,74 @@
+/* G&T concept: narrow desktop, tablet, phone */
+@media (max-width:1240px){.top nav{gap:20px}.top .wrap{gap:18px}.logo span{display:none}}
+@media (max-width:1100px){
+ .top nav,.top .tel{display:none}.mb{display:block}.logo span{display:inline}
+ h1{font-size:48px}h2{font-size:34px}:root{--pad:84px}
+ .hero .wrap{grid-template-columns:360px minmax(0,1fr)}.hero h1,.hero .lead{grid-column:1/-1}.hero h1{margin-bottom:14px}.hero .lead{margin-bottom:24px}.hero .ph{grid-column:2}
+ .trust .wrap{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
+ .lay .wrap{grid-template-columns:1fr;min-height:0}.pic{order:-1;margin:0 -32px}
+ .buy .wrap,.why .wrap,.faq,.con .wrap,.ins{gap:40px}
+ .why .g{grid-template-columns:1fr}
+ .st{grid-template-columns:1fr 1fr}
+ .two,.cal{grid-template-columns:1fr}.two{gap:56px}
+ .inh h1,.con h1{font-size:42px}
+}
+@media (max-width:760px){
+ :root{--pad:64px}html{scroll-padding-top:76px}
+ .wrap{padding:0 20px}
+ h1,.inh h1,.con h1{font-size:34px;line-height:1.16;letter-spacing:-.01em}
+ h2{font-size:28px;line-height:1.22}
+ .k-strip{font-size:14px;padding:6px 12px}
+ .top .wrap{height:62px;gap:12px}.top .btn{display:none}.logo b{font-size:25px}.logo span{font-size:15px}.logo{gap:8px}
+ .hd{display:block;margin-bottom:28px}.hd p{margin-top:12px;max-width:none}
+ .hero .wrap{display:flex;flex-direction:column;padding-top:24px}
+ .hero .lead{display:block;margin:12px 0 20px}.hero .lead p{font-size:17px}.hero .lead .big{display:none}
+ .hero .ph{order:2;margin:0 -20px;aspect-ratio:9/7.4}.hero .ph img{object-position:50% 40%}
+ .quick{order:3;margin:0 -20px;padding:26px 20px 28px;align-self:stretch}
+ .ck{min-height:48px}
+ .res b{font-size:28px}
+ .trust .wrap{gap:18px 16px;padding-top:22px;padding-bottom:22px}.trust b{font-size:16px;line-height:1.35}.trust span,.trust a{font-size:15px}.trust span a+a{margin:0}.trust span a{display:table}.trust .wrap>div{display:flex;flex-direction:column}.trust .wrap>div>a{align-self:start}
+ .trust a{padding:4px 0}
+ .cards{grid-template-columns:1fr 1fr;gap:28px 14px}
+ .cards .fr{margin-bottom:12px}.cards b{font-size:20px}.cards .s{font-size:15px}.cards h3{font-size:18px}
+ .cards li:last-child{grid-column:1/-1}.cards li:last-child .fr{aspect-ratio:3/2}
+ .lay .wrap{padding-top:52px;padding-bottom:56px;gap:0;display:block}
+ .lay .txt{display:contents}
+ .lay .wrap{display:flex;flex-direction:column;align-items:stretch}
+ .lay h2{order:1}.lay .txt>p:not(.note){order:2}.pic{order:3;margin:14px -20px 6px;aspect-ratio:5/4.05}.lay .ly{order:4;margin-top:6px}#ln{order:5}.sum{order:6}.lay .txt>.note:last-child{order:7}
+ .spot{padding:0;width:44px;justify-content:center;background:none;min-height:44px}.spot span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .spot i{width:32px;height:32px;background:#fff;border-radius:50%}.spot i::before{inset:15px 9px}.spot i::after{inset:9px 15px}
+ .spot.on{background:none}.spot.on i{background:var(--ink)}.spot.on i::before{left:12px;top:8px}
+ .spot.hot,.spot:hover{box-shadow:none}
+ .ly label{min-height:64px}
+ .sum .btn{width:100%}.sum b{font-size:30px}
+ .buy .wrap,.why .wrap,.faq,.con .wrap,.ins{grid-template-columns:minmax(0,1fr);gap:32px}
+ .buy .fr{aspect-ratio:1/1;margin:0 -20px}
+ .buy table,.buy tbody,.buy tr{display:block}.buy thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .buy tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+ .buy tbody th{grid-column:1/-1;width:auto;padding:0;border:0;font-weight:800;font-size:18px}
+ .buy td,.buy tbody td:last-child{padding:0;border:0;width:auto;font-size:16px}
+ .mh{display:block;font-size:15px;line-height:1.4;color:var(--mut);white-space:normal;font-weight:400}
+ .buy .btn,.why .btn,.end2 .btn,.inh .btn{width:100%}
+ .why .g{gap:22px}.why h2{margin-bottom:24px}.why .fr{order:-1;margin:-64px -20px 0;aspect-ratio:4/3}.go{margin-top:28px}
+ .ex{grid-template-columns:1fr 1fr;gap:30px 14px}.ex li,.ex li:nth-child(n){grid-column:auto}.ex .fr{height:auto;aspect-ratio:1;margin-bottom:10px}.ex .r{display:block}.ex h2,.ex h3{font-size:17px}.ex b{font-size:20px}.ex p{font-size:15px}
+ .st{grid-template-columns:1fr;gap:34px}.d9{max-width:none;margin-bottom:14px}.d9 i{height:10px}.st b{font-size:22px;margin-bottom:4px}
+ .faq>div>p{max-width:none}
+ .faq dl div{grid-template-columns:1fr;padding:18px 0}
+ .con .wrap{gap:32px}.nums{margin:20px 0}.who dl div{grid-template-columns:104px 1fr}.fm{grid-template-columns:1fr;margin:0 -20px;padding:28px 20px 30px}
+ .con{padding-bottom:0}
+ .foot{padding:52px 0 118px}.foot .wrap{grid-template-columns:1fr 1fr;gap:28px 16px}.foot .f1{grid-column:1/-1}.foot .wrap>div:nth-child(4){grid-column:1/-1}.foot div>a[href^=mailto]{overflow-wrap:anywhere}.foot nav a,.foot div>a:not(.logo){padding:10px 0}
+ .bar{display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+ .bar .btn{min-height:50px;padding:8px 18px;font-size:16px}
+ .inh .wrap{grid-template-columns:minmax(0,1fr);gap:0}.inh .tx{padding:36px 0 32px}.inh p{font-size:17px;margin:12px 0 20px}.inh .ph{margin:0 -20px;min-height:0;aspect-ratio:3/2}
+ .cal{margin:0 -20px}.cal .in,.cal .out{padding:28px 20px 30px}.cal .out{border:0;border-top:1px solid var(--line)}.cal .row{grid-template-columns:1fr 156px;gap:12px}.opt{grid-template-columns:1fr}.wk{grid-template-columns:1fr}
+ .th3{grid-template-columns:1fr;gap:30px}
+ .two{gap:48px}.two h2{font-size:26px}
+ .pt.m thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .pt.m,.pt.m tbody{display:block}.pt.m tr{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:10px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+ .pt.m th,.pt.m td{display:block;padding:0;border:0;text-align:left;font-size:17px}
+ .pt.m tbody th{grid-column:1/-1;font-size:19px;font-weight:800}
+}
+@media (max-width:760px){.ex li:last-child:nth-child(odd){grid-column:1/-1}.ex li:last-child:nth-child(odd) .fr{aspect-ratio:3/2}.end2>div,.ins .btn{width:100%}}
+@media (max-width:760px){.mh{display:block}.hf{width:auto;justify-self:stretch;aspect-ratio:1!important}}
+@media (max-width:374px){.logo span{display:none}.cards{grid-template-columns:1fr}}

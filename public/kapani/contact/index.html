@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>კონტაქტი და აზომვის შეკვეთა: Kapani metal work</title>
+<meta property="og:type" content="website"><meta property="og:url" content="https://madebygio.dev/kapani/contact/"><meta property="og:title" content="Kapani metal work: საცდელი საიტი"><meta property="og:description" content="დიზაინის ნიმუში madebygio.dev-ისგან. ეს არ არის ოფიციალური საიტი."><meta property="og:image" content="https://madebygio.dev/kapani/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Contact page of a concept website for a metalwork shop: a form for a measuring visit with day and time, phone, address and hours.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wdth,wght@75..100,400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../live.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="k-strip"><span data-alt="Design concept: <a href='https://madebygio.dev'>madebygio.dev</a>">დიზაინის კონცეფცია: <a href="https://madebygio.dev">madebygio.dev</a></span><span data-alt="Not the official website">ეს არ არის ოფიციალური საიტი</span></div>
+<header class="top"><div class="wrap">
+ <a class="logo" href="../">Kapani <span>metal work</span></a>
+ <nav id="nav" aria-label="მენიუ" data-alt-label="Menu"><a href="../products/" data-alt="Products and prices">პროდუქცია და ფასები</a><a href="../work/" data-alt="Work">ნამუშევრები</a><a href="../contact/" aria-current=page data-alt="Contact">კონტაქტი</a></nav>
+ <a class="tel" href="tel:+995597776603">+995 597 77 66 03</a>
+ <button class="k-lang" type="button">EN</button>
+ <a class="btn" href="#f" data-alt="Book a measuring visit">აზომვის შეკვეთა</a>
+ <button class="mb" type="button" aria-expanded="false" aria-controls="nav">მენიუ</button>
+</div></header>
+<main>
+<section class="ask cp"><div class="wrap ag">
+ <div class="ci">
+  <h1 data-alt="Book a measuring visit or call us">შეუკვეთეთ აზომვა ან დაგვირეკეთ</h1>
+  <p data-alt="We come, measure and send you the exact price with a drawing. In Tbilisi the visit is part of the price.">მოვდივართ, ვზომავთ და ზუსტ ფასს ნახაზთან ერთად გიგზავნით. თბილისში აზომვა ფასში შედის.</p>
+  <a class="tel big" href="tel:+995597776603">+995 597 77 66 03</a>
+  <dl class="inf">
+   <div><dt data-alt="Address">მისამართი</dt><dd><a href="https://www.google.com/maps/place/?q=place_id:ChIJSYlKwbYRREARLdF4-dR2i0Q" target="_blank" rel="noopener" data-alt="23 Tengiz Chantladze St, Orkhevi, Tbilisi">თენგიზ ჩანტლაძის ქ. 23, ორხევი, თბილისი</a></dd></div>
+   <div><dt data-alt="Hours">საათები</dt><dd data-alt="Saturday 9:00 to 20:00, call us about other days">შაბათი 09:00–20:00, სხვა დღეებზე დაგვირეკეთ</dd></div>
+   <div><dt data-alt="News">სიახლეები</dt><dd><a href="https://www.facebook.com/kapanimetalwork" target="_blank" rel="noopener">Facebook</a></dd></div>
+  </dl>
+  <div class="fr ph" data-rv="img"><img src="../img/measure.webp" alt="ხელოსანი ხელთათმანით ლითონის ჩარჩოს რულეტით ზომავს" width="1200" height="840"></div>
+ </div>
+ <form id="f" class="fm">
+  <div class="got" id="got" hidden><b class="pr" id="fp"></b><span id="ft"></span><a class="lnk" id="fc" href="../products/" data-alt="Change">შეცვლა</a></div>
+  <fieldset class="full" id="wf"><legend data-alt="What do you need?">რა გჭირდებათ?</legend><div class="pick four"><label><input type="radio" name="t" value="gate" checked><span><b data-alt="Gate">ჭიშკარი</b></span></label><label><input type="radio" name="t" value="door"><span><b data-alt="Door">კარი</b></span></label><label><input type="radio" name="t" value="rail"><span><b data-alt="Railing">მოაჯირი</b></span></label><label><input type="radio" name="t" value="fence"><span><b data-alt="Fence">ღობე</b></span></label></div></fieldset>
+  <fieldset class="full"><legend data-alt="Which day suits you?">რომელი დღე გაწყობთ?</legend><div class="chips day" id="days"></div></fieldset>
+  <fieldset class="full"><legend data-alt="What time?">რომელ საათებში?</legend><div class="pick three"><label><input type="radio" name="h" value="0" checked><span><b data-alt="Morning">დილით</b><small>10–13</small></span></label><label><input type="radio" name="h" value="1"><span><b data-alt="Afternoon">შუადღისას</b><small>13–16</small></span></label><label><input type="radio" name="h" value="2"><span><b data-alt="Evening">საღამოს</b><small>16–19</small></span></label></div></fieldset>
+  <label class="f"><span data-alt="Name">სახელი</span><input name="n" autocomplete="name" required></label>
+  <label class="f"><span data-alt="Phone">ტელეფონი</span><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="5XX XX XX XX" minlength="9" required></label>
+  <label class="f full"><span data-alt="Address for the visit">მისამართი, სადაც უნდა მოვიდეთ</span><input name="a" autocomplete="street-address" required></label>
+  <label class="f full"><span data-alt="Anything else we should know? (optional)">კიდევ რა უნდა ვიცოდეთ? (სურვილისამებრ)</span><textarea name="m" rows="2"></textarea></label>
+  <button class="btn full" type="submit" data-alt="Book a measuring visit">აზომვის შეკვეთა</button>
+  <p class="small full" data-alt="We call you back to confirm the day and time. You pay nothing before you order. Days and times are samples.">დაგირეკავთ და დღესა და საათს დაგიდასტურებთ. შეკვეთამდე არაფერს იხდით. დღეები და საათები სანიმუშოა.</p>
+ </form>
+</div></section>
+<section class="grey"><div class="wrap">
+ <div class="hd"><h2 data-alt="How to prepare for the visit">როგორ მოემზადოთ აზომვისთვის</h2><p data-alt="The visit takes about half an hour.">ვიზიტს დაახლოებით ნახევარი საათი სჭირდება.</p></div>
+ <ul class="four4"><li><h3 data-alt="Clear the opening">გაათავისუფლეთ ადგილი</h3><p data-alt="So that we can reach it from both sides and check the wall or the posts.">რომ ღიობს ორივე მხრიდან მივუდგეთ და კედელი ან ბოძები შევამოწმოთ.</p></li><li><h3 data-alt="Show us where the power is">გვაჩვენეთ, საიდან მოდის დენი</h3><p data-alt="If the gate will have a motor, we plan the cable on the same visit.">თუ ჭიშკარი ავტომატური იქნება, კაბელის გზასაც მაშინვე დავგეგმავთ.</p></li><li><h3 data-alt="Tell us about pipes">გვითხარით, თუ მიწაში მილი გადის</h3><p data-alt="Posts stand in concrete, so we need to know about pipes and cables first.">ბოძს ბეტონში ვდგამთ, ამიტომ მილისა და კაბელის ადგილი წინასწარ უნდა ვიცოდეთ.</p></li><li><h3 data-alt="Have a photo ready">მოამზადეთ ნიმუშის ფოტო</h3><p data-alt="If you like a certain pattern, show it to us. We give you an estimate on the spot.">თუ რომელიმე ნახატი მოგეწონათ, გვაჩვენეთ. სავარაუდო ფასს ადგილზევე გეტყვით.</p></li></ul>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+ <div class="g">
+  <div><p class="nm">Kapani metal work</p><p data-alt="Metal gates, doors, railings and fences to order">ლითონის ჭიშკარი, კარი, მოაჯირი და ღობე შეკვეთით</p></div>
+  <div><h2 data-alt="Pages">გვერდები</h2><a href="../" data-alt="Home">მთავარი</a><a href="../products/" data-alt="Products and prices">პროდუქცია და ფასები</a><a href="../work/" data-alt="Work">ნამუშევრები</a><a href="../contact/" data-alt="Contact">კონტაქტი</a></div>
+  <div><h2 data-alt="Contact">კონტაქტი</h2><a href="tel:+995597776603">+995 597 77 66 03</a><a href="https://www.google.com/maps/place/?q=place_id:ChIJSYlKwbYRREARLdF4-dR2i0Q" target="_blank" rel="noopener" data-alt="23 Chantladze St, Orkhevi, Tbilisi">ჩანტლაძის ქ. 23, ორხევი, თბილისი</a><a href="https://www.facebook.com/kapanimetalwork" target="_blank" rel="noopener">Facebook</a></div>
+  <div><h2 data-alt="Hours">სამუშაო საათები</h2><p data-alt="Saturday 9:00 to 20:00">შაბათი 09:00–20:00</p><p data-alt="Call us about other days">სხვა დღეებზე დაგვირეკეთ</p></div>
+ </div>
+ <p class="end" data-alt="Design concept by &lt;a href='https://madebygio.dev'&gt;madebygio.dev&lt;/a&gt;. This is not the company's official website. Photos, prices, times and terms are samples.">დიზაინის კონცეფცია: <a href="https://madebygio.dev">madebygio.dev</a>. ეს არ არის კომპანიის ოფიციალური საიტი. ფოტოები, ფასები, ვადები და პირობები სანიმუშოა.</p>
+</div></footer>
+<div class="bar"><a class="btn l" href="tel:+995597776603" data-alt="Call">დარეკვა</a><a class="btn" href="#f" data-alt="Book a measuring visit">აზომვის შეკვეთა</a></div>
+<script src="../kit.js"></script>
+<script src="../live.js"></script>
+<script src="../site.js"></script>
+<script>
+{
+const $=K.$,c=KP.read();
+const got=()=>{$('#got').hidden=!c;$('#wf').hidden=!!c;if(c){$('#fp').textContent=KP.money(c);$('#ft').textContent=KP.text(c);$('#fc').href='../products/'+KP.link(c)+'#calc'}};
+K.onLang(got);
+/* no visits on Sundays and public holidays (month-day) */
+const HO=['1-1','1-2','1-3','1-7','1-19','3-3','3-8','4-9','5-9','5-12','5-17','5-26','8-28','10-14','11-23'],D=L.days($('#days'),{name:'d',start:1,count:12,skip:[0]}),DS=[];
+for(let i=1;DS.length<12;i++){const d=L.now();d.setDate(d.getDate()+i);if(d.getDay())DS.push(`${d.getMonth()+1}-${d.getDate()}`)}
+const OKD=DS.map((d,i)=>HO.includes(d)?-1:i).filter(i=>i>=0).slice(0,7);
+K.onLang(()=>{const l=K.$$('#days label');l.forEach((e,i)=>e.hidden=!OKD.includes(i));if(l.length&&![...l].some(e=>!e.hidden&&e.firstChild.checked)){const r=l[OKD[0]].firstChild;r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}});
+const TM=[['დილით, 10–13','morning, 10 to 13'],['შუადღისას, 13–16','afternoon, 13 to 16'],['საღამოს, 16–19','evening, 16 to 19']];
+$('#f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target),w=c?KP.text(c):KP.n(d.get('t')),x=d.get('m').trim(),h=TM[d.get('h')];
+K.message({to:'Kapani metal work',text:K.t(`გამარჯობა! აზომვა მსურს.\n${w}${c?`\nსავარაუდო ფასი საიტიდან: ${KP.money(c)}`:''}\nდღე: ${D.text}, ${h[0]}\nმისამართი: ${d.get('a')}\nსახელი: ${d.get('n')}\nტელეფონი: ${d.get('p')}${x?'\n'+x:''}`,`Hello! I would like a measuring visit.\n${w}${c?`\nEstimate from the site: ${KP.money(c)}`:''}\nDay: ${D.text}, ${h[1]}\nAddress: ${d.get('a')}\nName: ${d.get('n')}\nPhone: ${d.get('p')}${x?'\n'+x:''}`)})});
+
+L.start();
+}
+</script>
+</body>
+</html>

@@ -41,6 +41,196 @@
       "permanent": false
     },
     {
+      "source": "/kamerebis-montazhi/:page(contact|services|work)",
+      "destination": "/kamerebis-montazhi/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/kazbegi-inn/:page(contact|kazbegi|rooms)",
+      "destination": "/kazbegi-inn/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/thermesi/:page(contact|services|work)",
+      "destination": "/thermesi/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/residence-kazbegi/:page(contact|dining|rooms)",
+      "destination": "/residence-kazbegi/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/chemodann-kazbegi/:page(contact|kazbegi|rooms)",
+      "destination": "/chemodann-kazbegi/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/gremi-jewelry/:page(contact|services|work)",
+      "destination": "/gremi-jewelry/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/shavlego/:page(contact|groups|school)",
+      "destination": "/shavlego/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/gt-restoration/:page(contact|services|work)",
+      "destination": "/gt-restoration/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/dicioni/:page(contact|services|work)",
+      "destination": "/dicioni/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/madera-georgia/:page(contact|services|work)",
+      "destination": "/madera-georgia/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/mebos-dog-campus/:page(campus|contact|services)",
+      "destination": "/mebos-dog-campus/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/proyav/:page(contact|how|lessons)",
+      "destination": "/proyav/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/misho-jeep-tours/:page(area|contact|tours)",
+      "destination": "/misho-jeep-tours/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/blue-guesthouse/:page(around|contact|rooms)",
+      "destination": "/blue-guesthouse/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/schumacher/:page(contact|courses|licence)",
+      "destination": "/schumacher/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/west-georgia-car-rental/:page(cars|contact|roads)",
+      "destination": "/west-georgia-car-rental/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/poseidon-batumi/:page(boat|contact|trips)",
+      "destination": "/poseidon-batumi/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-lahili/:page(contact|mestia|rooms)",
+      "destination": "/hotel-lahili/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/fiesta-events/:page(contact|events|menus)",
+      "destination": "/fiesta-events/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/umpa-lumpa/:page(contact|hall|packages)",
+      "destination": "/umpa-lumpa/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/snow-house/:page(contact|rooms|ski-school)",
+      "destination": "/snow-house/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/guesthouse-favourite/:page(contact|kakheti|rooms)",
+      "destination": "/guesthouse-favourite/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/miu-miu-bagi/:page(contact|day|groups)",
+      "destination": "/miu-miu-bagi/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/lurja-tskhenebi/:page(contact|lessons|studio)",
+      "destination": "/lurja-tskhenebi/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/triptik-georgia/:page(city|contact|tours)",
+      "destination": "/triptik-georgia/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/brothers-khutsishvili/:page(cellar|contact|visits)",
+      "destination": "/brothers-khutsishvili/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/admn/:page(contact|courses|services)",
+      "destination": "/admn/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/cambridge-centre/:page(contact|courses|how)",
+      "destination": "/cambridge-centre/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/am-travel/:page(contact|tours|travel)",
+      "destination": "/am-travel/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/es-atelier/:page(contact|services|work)",
+      "destination": "/es-atelier/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/ardiwin/:page(contact|windows|work)",
+      "destination": "/ardiwin/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/dogs-practical/:page(contact|courses|training)",
+      "destination": "/dogs-practical/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/kapani/:page(contact|products|work)",
+      "destination": "/kapani/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/weekendys/:page(contact|day|weeks)",
+      "destination": "/weekendys/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/era-hall/:page(contact|hall|menus)",
+      "destination": "/era-hall/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/paragliding-georgia/:page(before|contact|flights)",
+      "destination": "/paragliding-georgia/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/laguna-swim/:page(contact|groups|pools)",
+      "destination": "/laguna-swim/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/khenaketi/:page(contact|prices|work)",
+      "destination": "/khenaketi/:page/",
+      "permanent": false
+    },
+    {
       "source": "/homeart/:page(en|furniture|prices|contact)",
       "destination": "/homeart/:page/",
       "permanent": false
@@ -281,7 +471,7 @@
       "permanent": false
     },
     {
-      "source": "/:slug(3d-print-land|abyssinia|ac-repair|asureti|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|bitadze-tea-museum|board-games-guild|book-house|cafe-novel|caliente|car-keys|caucasian-carpets|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|driving-school-varketili|electromaster|elliot|embroidery|engraving-guru|escape-room|etg|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gangster-barbershop|gemti|general-motorcycles|geo-geni|gla-autos|glass-art-studio|goshia|green-house|groomer-ninoshvili|hayes-seafoods|heeley-bottom-cafe|histar-vr|homeart|honey-house|indigo-cat|judo-club-georgia|kakhas-school|kit-club|krichi-krichi|laliashvilebi|laptop-center-30|lart-school|lash-and-brow|laughing-barrel|laundry-chikobava|lese|luxio|maluli|marianos-jewelry|megapixel|miniazone|ml-service|moto-rent-georgia|mr-roboto|mtisken|murrells-bakery|music-store|mutabor|mycha|nari-ceramic-studio|natellas-bread|ndma-studio|new-music-school|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|penetro-piercing|photographer-tbilisi|phull-watch|pilates-tbilisi|plov-house-leyla|ponchiks|premium-balloons|prime-photo-studio|private-tour-guide|ralph-thickitts|refinish-hub|rent-tbilisi|robo-coder|rr-kitchen|saikou-sushi-bar|samidacakecraft|sema-barbershop|shadiani|shoe-repair-ingorokva|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|table-tennis-club|tbilisi-boxing-academy|tbilisi-cooking-class|tbilisi-sugar-waxing|tbo-center|tesuti|the-color-bar|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tow-truck-tbilisi|tshirt-print|turbo-burgers|vulcanization-247|washing-machine-repair|watch-service-kidobani|water-leak-repair|we-clean|when-in-tbilisi|windshield-repair|xo-vinyl|yellow-studio|yoga-studio-9|youngs-interesting-books|yourkey|zoomies)",
+      "source": "/:slug(3d-print-land|abyssinia|ac-repair|admn|am-travel|ardiwin|asureti|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|bitadze-tea-museum|blue-guesthouse|board-games-guild|book-house|brothers-khutsishvili|cafe-novel|caliente|cambridge-centre|car-keys|caucasian-carpets|cheese-house|chemodann-kazbegi|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|dicioni|dogs-practical|draft-workshop|driving-school-varketili|electromaster|elliot|embroidery|engraving-guru|era-hall|es-atelier|escape-room|etg|fiesta-events|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gangster-barbershop|gemti|general-motorcycles|geo-geni|gla-autos|glass-art-studio|goshia|green-house|gremi-jewelry|groomer-ninoshvili|gt-restoration|guesthouse-favourite|hayes-seafoods|heeley-bottom-cafe|histar-vr|homeart|honey-house|hotel-lahili|indigo-cat|judo-club-georgia|kakhas-school|kamerebis-montazhi|kapani|kazbegi-inn|khenaketi|kit-club|krichi-krichi|laguna-swim|laliashvilebi|laptop-center-30|lart-school|lash-and-brow|laughing-barrel|laundry-chikobava|lese|lurja-tskhenebi|luxio|madera-georgia|maluli|marianos-jewelry|mebos-dog-campus|megapixel|miniazone|misho-jeep-tours|miu-miu-bagi|ml-service|moto-rent-georgia|mr-roboto|mtisken|murrells-bakery|music-store|mutabor|mycha|nari-ceramic-studio|natellas-bread|ndma-studio|new-music-school|old-town-mtatsminda|opticon|original-fisheries|paragliding-georgia|pari-beauty|pdr-georgia|penetro-piercing|photographer-tbilisi|phull-watch|pilates-tbilisi|plov-house-leyla|ponchiks|poseidon-batumi|premium-balloons|prime-photo-studio|private-tour-guide|proyav|ralph-thickitts|refinish-hub|rent-tbilisi|residence-kazbegi|robo-coder|rr-kitchen|saikou-sushi-bar|samidacakecraft|schumacher|sema-barbershop|shadiani|shavlego|shoe-repair-ingorokva|sisters-braids|snow-house|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|table-tennis-club|tbilisi-boxing-academy|tbilisi-cooking-class|tbilisi-sugar-waxing|tbo-center|tesuti|the-color-bar|therapy-karaoke|thermesi|thistle-books|tint-360|tokhadze-tennis|topgas|tow-truck-tbilisi|triptik-georgia|tshirt-print|turbo-burgers|umpa-lumpa|vulcanization-247|washing-machine-repair|watch-service-kidobani|water-leak-repair|we-clean|weekendys|west-georgia-car-rental|when-in-tbilisi|windshield-repair|xo-vinyl|yellow-studio|yoga-studio-9|youngs-interesting-books|yourkey|zoomies)",
       "destination": "/:slug/",
       "permanent": false
     }
@@ -478,7 +668,7 @@
   ],
   "headers": [
     {
-      "source": "/((?!demos/calorie-calculator/embed|(?:3d-print-land|abyssinia|ac-repair|asureti|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|bitadze-tea-museum|board-games-guild|book-house|cafe-novel|caliente|car-keys|caucasian-carpets|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|driving-school-varketili|electromaster|elliot|embroidery|engraving-guru|escape-room|etg|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gangster-barbershop|gemti|general-motorcycles|geo-geni|gla-autos|glass-art-studio|goshia|green-house|groomer-ninoshvili|hayes-seafoods|heeley-bottom-cafe|histar-vr|homeart|honey-house|indigo-cat|judo-club-georgia|kakhas-school|kit-club|krichi-krichi|laliashvilebi|laptop-center-30|lart-school|lash-and-brow|laughing-barrel|laundry-chikobava|lese|luxio|maluli|marianos-jewelry|megapixel|miniazone|ml-service|moto-rent-georgia|mr-roboto|mtisken|murrells-bakery|music-store|mutabor|mycha|nari-ceramic-studio|natellas-bread|ndma-studio|new-music-school|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|penetro-piercing|photographer-tbilisi|phull-watch|pilates-tbilisi|plov-house-leyla|ponchiks|premium-balloons|prime-photo-studio|private-tour-guide|ralph-thickitts|refinish-hub|rent-tbilisi|robo-coder|rr-kitchen|saikou-sushi-bar|samidacakecraft|sema-barbershop|shadiani|shoe-repair-ingorokva|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|table-tennis-club|tbilisi-boxing-academy|tbilisi-cooking-class|tbilisi-sugar-waxing|tbo-center|tesuti|the-color-bar|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tow-truck-tbilisi|tshirt-print|turbo-burgers|vulcanization-247|washing-machine-repair|watch-service-kidobani|water-leak-repair|we-clean|when-in-tbilisi|windshield-repair|xo-vinyl|yellow-studio|yoga-studio-9|youngs-interesting-books|yourkey|zoomies)/).*)",
+      "source": "/((?!demos/calorie-calculator/embed|(?:3d-print-land|abyssinia|ac-repair|admn|am-travel|ardiwin|asureti|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|bitadze-tea-museum|blue-guesthouse|board-games-guild|book-house|brothers-khutsishvili|cafe-novel|caliente|cambridge-centre|car-keys|caucasian-carpets|cheese-house|chemodann-kazbegi|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|dicioni|dogs-practical|draft-workshop|driving-school-varketili|electromaster|elliot|embroidery|engraving-guru|era-hall|es-atelier|escape-room|etg|fiesta-events|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gangster-barbershop|gemti|general-motorcycles|geo-geni|gla-autos|glass-art-studio|goshia|green-house|gremi-jewelry|groomer-ninoshvili|gt-restoration|guesthouse-favourite|hayes-seafoods|heeley-bottom-cafe|histar-vr|homeart|honey-house|hotel-lahili|indigo-cat|judo-club-georgia|kakhas-school|kamerebis-montazhi|kapani|kazbegi-inn|khenaketi|kit-club|krichi-krichi|laguna-swim|laliashvilebi|laptop-center-30|lart-school|lash-and-brow|laughing-barrel|laundry-chikobava|lese|lurja-tskhenebi|luxio|madera-georgia|maluli|marianos-jewelry|mebos-dog-campus|megapixel|miniazone|misho-jeep-tours|miu-miu-bagi|ml-service|moto-rent-georgia|mr-roboto|mtisken|murrells-bakery|music-store|mutabor|mycha|nari-ceramic-studio|natellas-bread|ndma-studio|new-music-school|old-town-mtatsminda|opticon|original-fisheries|paragliding-georgia|pari-beauty|pdr-georgia|penetro-piercing|photographer-tbilisi|phull-watch|pilates-tbilisi|plov-house-leyla|ponchiks|poseidon-batumi|premium-balloons|prime-photo-studio|private-tour-guide|proyav|ralph-thickitts|refinish-hub|rent-tbilisi|residence-kazbegi|robo-coder|rr-kitchen|saikou-sushi-bar|samidacakecraft|schumacher|sema-barbershop|shadiani|shavlego|shoe-repair-ingorokva|sisters-braids|snow-house|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|table-tennis-club|tbilisi-boxing-academy|tbilisi-cooking-class|tbilisi-sugar-waxing|tbo-center|tesuti|the-color-bar|therapy-karaoke|thermesi|thistle-books|tint-360|tokhadze-tennis|topgas|tow-truck-tbilisi|triptik-georgia|tshirt-print|turbo-burgers|umpa-lumpa|vulcanization-247|washing-machine-repair|watch-service-kidobani|water-leak-repair|we-clean|weekendys|west-georgia-car-rental|when-in-tbilisi|windshield-repair|xo-vinyl|yellow-studio|yoga-studio-9|youngs-interesting-books|yourkey|zoomies)/).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -507,7 +697,7 @@
       ]
     },
     {
-      "source": "/:slug(3d-print-land|abyssinia|ac-repair|asureti|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|bitadze-tea-museum|board-games-guild|book-house|cafe-novel|caliente|car-keys|caucasian-carpets|cheese-house|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|draft-workshop|driving-school-varketili|electromaster|elliot|embroidery|engraving-guru|escape-room|etg|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gangster-barbershop|gemti|general-motorcycles|geo-geni|gla-autos|glass-art-studio|goshia|green-house|groomer-ninoshvili|hayes-seafoods|heeley-bottom-cafe|histar-vr|homeart|honey-house|indigo-cat|judo-club-georgia|kakhas-school|kit-club|krichi-krichi|laliashvilebi|laptop-center-30|lart-school|lash-and-brow|laughing-barrel|laundry-chikobava|lese|luxio|maluli|marianos-jewelry|megapixel|miniazone|ml-service|moto-rent-georgia|mr-roboto|mtisken|murrells-bakery|music-store|mutabor|mycha|nari-ceramic-studio|natellas-bread|ndma-studio|new-music-school|old-town-mtatsminda|opticon|original-fisheries|pari-beauty|pdr-georgia|penetro-piercing|photographer-tbilisi|phull-watch|pilates-tbilisi|plov-house-leyla|ponchiks|premium-balloons|prime-photo-studio|private-tour-guide|ralph-thickitts|refinish-hub|rent-tbilisi|robo-coder|rr-kitchen|saikou-sushi-bar|samidacakecraft|sema-barbershop|shadiani|shoe-repair-ingorokva|sisters-braids|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|table-tennis-club|tbilisi-boxing-academy|tbilisi-cooking-class|tbilisi-sugar-waxing|tbo-center|tesuti|the-color-bar|therapy-karaoke|thistle-books|tint-360|tokhadze-tennis|topgas|tow-truck-tbilisi|tshirt-print|turbo-burgers|vulcanization-247|washing-machine-repair|watch-service-kidobani|water-leak-repair|we-clean|when-in-tbilisi|windshield-repair|xo-vinyl|yellow-studio|yoga-studio-9|youngs-interesting-books|yourkey|zoomies)/:path(.*)",
+      "source": "/:slug(3d-print-land|abyssinia|ac-repair|admn|am-travel|ardiwin|asureti|auto-electric|aya-tailoring|baby-shark|bakmy|bedauri|bellas-atelier|bike-house|bitadze-tea-museum|blue-guesthouse|board-games-guild|book-house|brothers-khutsishvili|cafe-novel|caliente|cambridge-centre|car-keys|caucasian-carpets|cheese-house|chemodann-kazbegi|city-crepe|coffee-space|cosimo|crane-service|curtain-rails|detailing-garage|dicioni|dogs-practical|draft-workshop|driving-school-varketili|electromaster|elliot|embroidery|engraving-guru|era-hall|es-atelier|escape-room|etg|fiesta-events|fish-ka|fishing-time|flakon|flora-flowers|flyfit-studio|friendly-corner|gangster-barbershop|gemti|general-motorcycles|geo-geni|gla-autos|glass-art-studio|goshia|green-house|gremi-jewelry|groomer-ninoshvili|gt-restoration|guesthouse-favourite|hayes-seafoods|heeley-bottom-cafe|histar-vr|homeart|honey-house|hotel-lahili|indigo-cat|judo-club-georgia|kakhas-school|kamerebis-montazhi|kapani|kazbegi-inn|khenaketi|kit-club|krichi-krichi|laguna-swim|laliashvilebi|laptop-center-30|lart-school|lash-and-brow|laughing-barrel|laundry-chikobava|lese|lurja-tskhenebi|luxio|madera-georgia|maluli|marianos-jewelry|mebos-dog-campus|megapixel|miniazone|misho-jeep-tours|miu-miu-bagi|ml-service|moto-rent-georgia|mr-roboto|mtisken|murrells-bakery|music-store|mutabor|mycha|nari-ceramic-studio|natellas-bread|ndma-studio|new-music-school|old-town-mtatsminda|opticon|original-fisheries|paragliding-georgia|pari-beauty|pdr-georgia|penetro-piercing|photographer-tbilisi|phull-watch|pilates-tbilisi|plov-house-leyla|ponchiks|poseidon-batumi|premium-balloons|prime-photo-studio|private-tour-guide|proyav|ralph-thickitts|refinish-hub|rent-tbilisi|residence-kazbegi|robo-coder|rr-kitchen|saikou-sushi-bar|samidacakecraft|schumacher|sema-barbershop|shadiani|shavlego|shoe-repair-ingorokva|sisters-braids|snow-house|sofia-bridal|sonny-service|spaguletti|stilo-furniture|sup-priyut|table-tennis-club|tbilisi-boxing-academy|tbilisi-cooking-class|tbilisi-sugar-waxing|tbo-center|tesuti|the-color-bar|therapy-karaoke|thermesi|thistle-books|tint-360|tokhadze-tennis|topgas|tow-truck-tbilisi|triptik-georgia|tshirt-print|turbo-burgers|umpa-lumpa|vulcanization-247|washing-machine-repair|watch-service-kidobani|water-leak-repair|we-clean|weekendys|west-georgia-car-rental|when-in-tbilisi|windshield-repair|xo-vinyl|yellow-studio|yoga-studio-9|youngs-interesting-books|yourkey|zoomies)/:path(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

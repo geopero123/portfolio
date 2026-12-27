@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a room, Kazbegi Inn, concept</title>
+<meta name="description" content="Send a booking request to Kazbegi Inn in Stepantsminda: dates, guests, room and the total. Phone, WhatsApp and address.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://madebygio.dev/kazbegi-inn/contact/"><meta property="og:title" content="Kazbegi Inn, guesthouse in Stepantsminda: design concept"><meta property="og:description" content="A design concept by madebygio.dev. Not the official website."><meta property="og:image" content="https://madebygio.dev/kazbegi-inn/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="claude:search" content="A concept website for a small mountain guesthouse: rooms with prices, dates and guests with the total, and a booking request. Directions, walks nearby and answers to common questions.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/katagami-serif@6.0.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/katagami-text@6.0.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/katagami-text@6.0.1/600.css">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../live.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="inner">
+<div class="k-strip"><span data-alt="დიზაინის კონცეფცია: &lt;a href=&#x27;https://madebygio.dev&#x27;&gt;madebygio.dev&lt;/a&gt;">Design concept by <a href='https://madebygio.dev'>madebygio.dev</a></span><span data-alt="ეს არ არის Kazbegi Inn-ის ოფიციალური საიტი">Not the official website of Kazbegi Inn</span></div>
+<header class="top"><div class="wrap">
+ <a class="logo" href="../">Kazbegi Inn</a>
+ <nav aria-label="Main" data-alt-label="მთავარი მენიუ"><a href="../rooms/" data-alt="ოთახები და ფასები">Rooms and prices</a><a href="../kazbegi/" data-alt="ყაზბეგი და გზა">Kazbegi and getting here</a><a href="../contact/" aria-current="page" data-alt="კონტაქტი">Contact</a></nav>
+ <a class="htel" href="tel:+995599379728">+995 599 37 97 28</a>
+ <button type="button" class="k-lang">ქარ</button>
+ <a class="btn hb" href="../rooms/" data-go data-alt="ოთახის დაჯავშნა">Book a room</a>
+ <button type="button" class="mb" id="mb" aria-haspopup="dialog" data-alt="მენიუ">Menu</button>
+</div></header>
+<dialog class="menu" id="menu" aria-label="Menu" data-alt-label="მენიუ"><div>
+ <div class="mt"><span class="logo">Kazbegi Inn</span><button type="button" class="mb" data-close data-alt="დახურვა">Close</button></div>
+ <div class="ml"><a href="../" data-alt="მთავარი">Home</a><a href="../rooms/" data-alt="ოთახები და ფასები">Rooms and prices</a><a href="../kazbegi/" data-alt="ყაზბეგი და გზა">Kazbegi and getting here</a><a href="../contact/" aria-current="page" data-alt="კონტაქტი">Contact</a></div>
+ <p><a href="tel:+995599379728">+995 599 37 97 28</a><span data-alt="ალიბეგაშვილის ქ. 5, სტეფანწმინდა">Alibegashvili 5, Stepantsminda</span></p>
+ <a class="btn" href="../rooms/" data-go data-alt="ოთახის დაჯავშნა">Book a room</a>
+</div></dialog>
+<main>
+<section class="ph"><div class="wrap"><h1 data-alt="ოთახის დაჯავშნა">Book a room</h1><p data-alt="გამოგვიგზავნეთ მოთხოვნა, ოთახსა და ფასს WhatsApp-ში დაგიდასტურებთ. ახლა არაფერს იხდით.">Send the request and we will confirm the room and the price on WhatsApp. You pay nothing now.</p></div></section>
+<section class="ct"><div class="wrap cp" data-need>
+ <form id="f" class="form" novalidate>
+ <fieldset><legend data-alt="თარიღი და ოთახი">Your stay</legend><div class="r3"><button type="button" class="fld" data-cal="a"><span data-alt="ჩამოსვლა">Arrival</span><b data-a></b></button><button type="button" class="fld" data-cal="d"><span data-alt="გამგზავრება">Departure</span><b data-d></b></button><div class="fld gs"><span data-alt="სტუმრები">Guests</span><div class="step"><button type="button" data-g="-1" aria-label="One guest fewer" data-alt-label="ერთი სტუმრით ნაკლები">−</button><output data-gn aria-live="polite"></output><button type="button" data-g="1" aria-label="One guest more" data-alt-label="ერთი სტუმრით მეტი">+</button></div></div></div>
+ <label class="in"><span data-alt="ოთახი, ფასი ღამეში">Room, price a night</span><select id="rm" data-room></select></label>
+ <label class="ck"><input type="checkbox" data-bf><span data-alt="საუზმის დამატება, 20 ₾ ერთ ადამიანზე დღეში">Add breakfast, 20 ₾ per person a day</span></label></fieldset>
+ <fieldset><legend data-alt="საკონტაქტო ინფორმაცია">Your details</legend><div class="r2"><label class="in"><span data-alt="თქვენი სახელი">Your name</span><input id="nm" required autocomplete="name"></label><label class="in"><span data-alt="ტელეფონი ან WhatsApp">Phone or WhatsApp</span><input id="ph" type="tel" required autocomplete="tel" inputmode="tel"></label></div>
+ <div class="r2"><label class="in"><span data-alt="რით ჩამოდიხართ?">How are you coming?</span><select id="by"></select></label><label class="in"><span data-alt="ჩამოსვლის დრო, თუ იცით">Arrival time, if you know it</span><input id="tm" placeholder="17:00" autocomplete="off"></label></div>
+ <label class="in"><span data-alt="შეტყობინება, თუ გსურთ">Message, if you like</span><textarea id="nt" rows="3" placeholder="For example: we would like a quiet room" data-alt-placeholder="მაგალითად: წყნარი ოთახი გვირჩევნია"></textarea></label></fieldset>
+ <p class="err" id="er" role="alert" hidden></p>
+ <div class="se"><button class="btn" data-alt="ჯავშნის მოთხოვნის გაგზავნა">Send booking request</button><p class="sm" data-alt="WhatsApp-ში გიპასუხებთ.">We answer on WhatsApp.</p></div></form>
+ <aside class="su" data-sum><div class="fr"><img data-pic="king" src="../img/king.webp" alt="Double bed beside a window with mountains outside, wooden walls, sample photo" width="1200" height="800" hidden><img data-pic="double" src="../img/double.webp" alt="White double bed and a chair in a bright wooden room, sample photo" width="1200" height="800" hidden><img data-pic="twin" src="../img/twin.webp" alt="Two single beds with white linen on both sides of a window, sample photo" width="1200" height="800" hidden><img data-pic="triple" src="../img/triple.webp" alt="Two beds and a desk under a sloping wooden ceiling, sample photo" width="1200" height="800" hidden><img data-pic="tripleview" src="../img/tripleview.webp" alt="Wide bed in a bright room with pine walls and windows under the roof, sample photo" width="1200" height="800" hidden><img data-pic="quad" src="../img/quad.webp" alt="Large room with a wooden ceiling and an open balcony door, sample photo" width="1200" height="800" hidden></div>
+ <div class="in2"><h2 data-rn></h2><dl data-rows></dl><p class="to"><span data-tl></span><b data-tot></b></p><p class="sm" data-alt="ფასები და ფოტოები სანიმუშოა.">Sample prices and photos.</p></div></aside>
+</div></section>
+<section class="s tone"><div class="wrap vis"><div><h2 data-alt="როგორ დაგვიკავშირდეთ">Find us or call us</h2>
+ <dl class="cd"><div><dt data-alt="ტელეფონი">Phone</dt><dd><a href="tel:+995599379728">+995 599 37 97 28</a></dd></div><div><dt>WhatsApp</dt><dd><button type="button" class="lk" data-wa data-alt="მოგვწერეთ">Write to us</button></dd></div><div><dt data-alt="მისამართი">Address</dt><dd data-alt="ალიბეგაშვილის ქ. 5, სტეფანწმინდა 4700, მერიის გვერდით">Alibegashvili 5, Stepantsminda 4700, beside the municipality building</dd></div><div><dt data-alt="ავტოსადგური">Bus station</dt><dd data-alt="650 მეტრი ფეხით">650 metres on foot</dd></div><div><dt data-alt="შესახლება">Check-in</dt><dd data-alt="12:30-დან 22:30-მდე. სხვა დროს დაგვირეკეთ.">12:30 to 22:30. For other hours, call us.</dd></div><div><dt data-alt="Google-ზე">On Google</dt><dd data-alt="4,7 (93 შეფასება)">4.7 from 93 reviews</dd></div></dl>
+ <p class="ac" style="margin-top:26px"><a class="btn l" href="https://www.google.com/maps/place/?q=place_id:ChIJu9VQny41RUAR3k3AstXB0Z4" target="_blank" rel="noopener" data-alt="Google Maps-ზე გახსნა">Open in Google Maps</a></p></div>
+ <div class="fr" data-rv="img"><img src="../img/village.webp" alt="Stepantsminda and the mountains at sunset" width="1700" height="982" loading=lazy></div></div></section>
+<section class="s ask"><div class="wrap"><h2 data-alt="გაგზავნამდე">Before you send</h2><div class="qs"><details name="q"><summary data-alt="როგორ და როდის ვიხდით?">How and when do we pay?</summary><p data-alt="მოთხოვნის გაგზავნისას არაფერს იხდით. გადახდის ფორმაზე ოთახის დადასტურებისას შევთანხმდებით.">You pay nothing when you send the request. We agree on the way to pay when we confirm the room.</p></details><details name="q"><summary data-alt="თუ გზა ჩაკეტილია ან გეგმა შეგვეცვალა?">What if the road is closed or our plans change?</summary><p data-alt="დაგვირეკეთ, როგორც კი გაიგებთ, და სხვა თარიღს ერთად შევარჩევთ.">Call us as soon as you know, and we will look for other dates together.</p></details><details name="q"><summary data-alt="თუ 22:30-ის შემდეგ ჩამოვალთ?">What if we arrive after 22:30?</summary><p data-alt="წინასწარ გაგვაფრთხილეთ, უმჯობესია დარეკვით, რომ დაგელოდოთ.">Tell us in advance, best by phone, so that we expect you.</p></details><details name="q"><summary data-alt="ბავშვით ან ძაღლით ჩამოსვლა შეიძლება?">Can we come with children or a dog?</summary><p data-alt="ბავშვებს ნებისმიერ ასაკში ვიღებთ, მაგრამ საბავშვო და დამატებითი საწოლი არ გვაქვს. შინაურ ცხოველებს ვერ ვიღებთ.">Children of any age are welcome, but we have no cots or extra beds. Pets are not allowed.</p></details></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="f0"><a class="logo" href="../">Kazbegi Inn</a><p data-alt="საოჯახო სასტუმრო სტეფანწმინდაში, მყინვარწვერის ძირში.">Guesthouse in Stepantsminda, at the foot of Mount Kazbek.</p></div>
+ <div><h2 data-alt="გვერდები">Pages</h2><a href="../" data-alt="მთავარი">Home</a><a href="../rooms/" data-alt="ოთახები და ფასები">Rooms and prices</a><a href="../kazbegi/" data-alt="ყაზბეგი და გზა">Kazbegi and getting here</a><a href="../contact/" data-alt="კონტაქტი">Contact</a></div>
+ <div><h2 data-alt="კონტაქტი">Contact</h2><a href="tel:+995599379728">+995 599 37 97 28</a><button type="button" data-wa data-alt="მოგვწერეთ WhatsApp-ში">Write on WhatsApp</button><a href="https://www.google.com/maps/place/?q=place_id:ChIJu9VQny41RUAR3k3AstXB0Z4" target="_blank" rel="noopener" data-alt="ალიბეგაშვილის ქ. 5, სტეფანწმინდა">Alibegashvili 5, Stepantsminda</a><a href="https://www.facebook.com/p/Kazbegi-Inn-100063493391288/" target="_blank" rel="noopener">Facebook</a></div>
+ <div><h2 data-alt="საათები">Hours</h2><p data-alt="შესახლება 12:30-დან 22:30-მდე">Check-in 12:30 to 22:30</p><p data-alt="ოთახის გათავისუფლება 11:00-მდე">Check-out by 11:00</p></div>
+ <p class="note" data-alt="დიზაინის კონცეფცია: &lt;a href=&#x27;https://madebygio.dev&#x27;&gt;madebygio.dev&lt;/a&gt;. ეს არ არის ოფიციალური საიტი. ფოტოები და ფასები სანიმუშოა.">Design concept by <a href='https://madebygio.dev'>madebygio.dev</a>, not the official website. Photos and prices are samples.</p>
+</div></footer>
+<div class="bar"><a class="btn l" href="tel:+995599379728" data-alt="დარეკვა">Call</a><a class="btn" href="#f" data-go data-bar></a></div>
+<script src="../kit.js"></script>
+<script src="../live.js"></script>
+<script src="../site.js"></script>
+<script>{
+L.start()}</script>
+</body>
+</html>

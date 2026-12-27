@@ -1,0 +1,17 @@
+/* phone only: shorter page, price beside the plan */
+.pmp{display:none}
+@media (max-width:760px){
+ .svg5{gap:12px}.cd:not(.big){display:grid;grid-template-columns:118px 1fr}.cd:not(.big) .fr{height:auto;min-height:136px}.cd:not(.big) .fr img{position:absolute;inset:0}
+ .cd:not(.big) .ct{display:block;padding:14px 16px 16px}.cd:not(.big) .ct h3{font-size:18px}.cd:not(.big) .ct b{display:block;font-size:17px;line-height:1.4}.cd:not(.big) .ct p{font-size:15px;line-height:1.5;margin-top:4px}
+ .xg figure:last-child{display:none}
+ .ex li:last-child{flex-direction:column;gap:2px}
+ .pmp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:6px solid var(--pipe);padding:10px 0 2px;margin-top:14px;font-size:16px;color:var(--ink)}.pmp b{font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .lg{font-size:14px;gap:4px 16px}.pn{padding:60px 0}
+ .pg{gap:18px}.pv,.pf{display:contents}.pv>*,.pf>*{order:9}.pv h2{order:1}.pv>p:not(.lg,.pmp){order:2;margin:-8px 0 4px}.pf fieldset:first-child{order:3}.pf .rg{order:4}#pl{order:5}.pc{order:6;margin:0}.pv .pmp{order:7;margin:0;color:var(--ink)}.pv .lg{order:8;margin:0}
+ .co .g{display:flex;flex-direction:column;gap:16px;align-items:stretch}.ci{display:contents}.ci p{margin:0}.co .fm{order:2;margin-top:8px;scroll-margin-top:80px}.ci .no1{order:3;margin:14px 0 0}.ci dl{order:4}
+ .es li{padding:12px 0 24px}.wy dl{gap:16px}
+}
+.chips small{font-size:14px}
+@media (max-width:1040px){.hd{grid-template-columns:1fr}}
+@media (max-width:350px){.cd:not(.big){grid-template-columns:92px 1fr}.bar .btn{font-size:15px;padding:0 6px}.k-lang{padding:0 8px}}
+@media (max-width:760px){.cd img[src*=cat]{object-position:100% 50%!important}}

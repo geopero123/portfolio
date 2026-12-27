@@ -1,0 +1,83 @@
+@media (max-width:700px){
+:root{--gx:20px;--r:14px}
+html{scroll-padding-top:80px}
+body{padding-bottom:0}
+section{padding:68px 0}
+.lede{font-size:17px}
+.k-strip{font-size:14px;gap:0 12px;padding:5px 12px;line-height:1.35}
+.top .wrap{height:64px;gap:10px}
+.top .btn{display:none}
+.logo b{font-size:20px}.logo small{line-height:1.2}
+.k-lang{height:44px}
+.sh{display:block;margin-bottom:28px}.sh p{margin-top:10px}.sh .lk{margin-top:4px}
+/* first screen: words, photo, sentence */
+.hg{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.ht{padding:20px 0 16px}
+.ht .lede{margin-top:10px;line-height:1.5}
+.hero:not(.ph) .hc{margin-top:6px;justify-content:space-between;gap:0 16px}
+.hero:not(.ph) .hc{flex-wrap:nowrap}.hc .tl{font-size:17px}.rt{gap:6px;white-space:nowrap}.rt b{font-size:17px}.rt span{font-size:14px}
+.hp,.ph .hp{height:230px;min-height:0;margin:0 calc(var(--gx)*-1);border-radius:0}
+.qs{margin:-28px -4px 0;padding:16px 18px 20px;grid-template-columns:1fr;gap:12px}
+.qt{font-size:18px;line-height:1.9}
+.iq select{padding-right:22px}
+.qr{border-top:1px solid var(--line);padding-top:12px}
+.qp{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:baseline}
+.qp b{font-size:26px}
+.trust{padding:26px 0 30px}
+.trust ul{grid-template-columns:1fr 1fr;gap:18px 16px}
+.trust b{font-size:16px}
+/* courses: picture beside the words */
+.cards{grid-template-columns:1fr;gap:34px}
+.cards .pic{aspect-ratio:16/9;margin-bottom:14px}
+/* idea */
+.idea{padding:64px 0}
+.tabs{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:0 calc(var(--gx)*-1);padding:6px var(--gx) 10px}
+.tabs button{flex:0 0 138px;scroll-snap-align:center}
+.tabs .pic{height:104px}
+.plan{margin-top:14px}
+.pl{padding:22px 20px 24px 50px}
+.pl .ms{margin-left:-30px}
+.lead.h{display:none}
+.lead.v{display:block;position:absolute;left:16px;top:92px;bottom:24px;width:22px;height:calc(100% - 116px);margin:0}
+.js .lead.v{clip-path:inset(0 -20px 100% -20px)}.js .go .lead.v{clip-path:inset(0 -20px 0 -20px)}
+.plan ol{grid-template-columns:1fr;gap:22px;margin-top:16px}
+.ln{flex-direction:row;gap:10px;align-items:baseline}
+.big b{font-size:40px;line-height:1.2}
+.do{margin:2px 0 4px}
+.sum{padding:24px 20px}
+/* rest */
+.why{gap:28px}.wp{height:320px}
+.why h2{margin-bottom:20px}
+.why .btn,.act .btn,.steps+.btn,.hc .btn{width:100%}
+.hour{grid-template-columns:1fr;gap:26px}
+.hour li{display:grid;grid-template-columns:116px 1fr;gap:0 16px;align-content:start}
+.hour .pic{grid-row:span 4;aspect-ratio:auto;height:136px;margin:0;border-radius:12px}
+.hour p{line-height:1.45}
+.steps,.min{grid-template-columns:1fr;gap:26px}
+.fq,.fm{gap:28px}
+.qa summary{font-size:17px}
+.qa details p{padding-right:12px}
+.inf>div{grid-template-columns:88px 1fr}
+form.card{grid-template-columns:1fr;gap:18px}
+.card{padding:22px 18px}
+form.card>*{grid-column:1/-1}
+.chips{flex-wrap:wrap}.chips:not(.day) span{padding:0 12px;font-size:15px}
+.chips.day{grid-template-columns:repeat(3,1fr)}
+.fw{gap:16px}.res{padding:24px 20px}
+.cd{grid-template-columns:1fr;gap:16px;padding:28px 0}
+.min b::after{width:calc(var(--m)*3.6%)}
+.wk,.wk tbody,.wk tr,.wk td{display:block}.wk thead{display:none}
+.wk.card{padding:6px 18px}
+.wk tr{border-top:1px solid var(--line);padding:18px 0 18px 48px;position:relative}.wk tr:first-child{border:0}
+.wk td{border:0;padding:0 0 4px}
+.wk td:first-child{position:absolute;left:2px;top:18px;width:auto;padding:0}
+.end{padding:60px 0}
+.first{padding-top:32px}
+.ft{padding:48px 0 116px}
+.ft .g{grid-template-columns:2fr 3fr;gap:30px 20px}.ft .g>div:first-child{grid-column:1/-1}.ft .g>div:last-child{grid-column:1/-1}
+.first .fm{gap:0}.first .fm>div{display:contents}.first .card{margin:22px 0 8px;order:1}.first .inf{order:2}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:92px 1fr;gap:8px;background:#fff;padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--line)}
+.bar .btn{min-height:52px;padding:4px 6px;font-size:15.5px}
+}
+@media (max-width:374px){.bar .btn{font-size:14px}.hero:not(.ph) .hc{flex-wrap:wrap}.trust ul{gap:16px 12px}}
+@media (min-width:701px){.lead.v{display:none}}

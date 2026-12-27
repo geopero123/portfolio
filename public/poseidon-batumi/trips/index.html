@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trips and prices, Poseidon Batumi</title>
+<meta name="description" content="Choose a day, a trip and the number of guests and see the departure time, the sunset and the price for seats or the whole boat.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://madebygio.dev/poseidon-batumi/trips/"><meta property="og:title" content="Trips and prices, Poseidon Batumi"><meta property="og:description" content="Choose a day, a trip and the number of guests and see the departure time, the sunset and the price for seats or the whole boat. Design concept by madebygio.dev, not the official website."><meta property="og:image" content="https://madebygio.dev/poseidon-batumi/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A concept website for a yacht that runs group sea trips and private charters. Pick a day, see the departures with the sunset time and the price, and send a booking request.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../live.css"><link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="k-strip"><span data-alt="დიზაინის კონცეფცია: &lt;a href=&quot;https://madebygio.dev&quot;&gt;madebygio.dev&lt;/a&gt;">Design concept by <a href="https://madebygio.dev">madebygio.dev</a></span><span data-alt="ეს არ არის „პოსეიდონის“ ოფიციალური საიტი">Not the official website of Poseidon</span></div>
+<header class="top"><div class="wrap">
+ <a class="logo" href="../">Poseidon</a>
+ <nav aria-label="Main menu" data-alt-label="მთავარი მენიუ" id="nav"><a class="hm" href="../" data-alt="მთავარი">Home</a><a href="../trips/" aria-current=page data-alt="გასვლები და ფასები">Trips and prices</a><a href="../boat/" data-alt="იახტა">The boat</a><a href="../contact/" data-alt="კონტაქტი">Contact</a></nav>
+ <a class="t tel" href="tel:+995579668484">+995 579 66 84 84</a>
+ <button class="k-lang" type="button">ქარ</button>
+ <a class="btn hb" href="#plan" data-alt="გასვლის დაჯავშნა">Book a trip</a>
+ <button class="mb" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+</div></header>
+<main>
+<section class="ph hero"><img src="../img/batumi.webp" width="1900" height="820" alt="Sunset over the sea in Batumi, seen from above the hotels on the seafront" fetchpriority="high"><div class="wrap in"><h1 data-lines data-alt="გასვლები და ფასები">Trips and prices</h1><p data-in data-alt="ადგილი 20 ₾-დან, მთელი იახტა 1 000 ₾-დან. აირჩიეთ დღე და ნახეთ ჯამი.">Seats from 20 ₾, the whole boat from 1,000 ₾. Choose a day and see the total.</p></div></section>
+<section class="sec wrap plan" id="plan"><form id="pl" onsubmit="return false">
+ <div class="row"><div class="q"><span data-alt="დღე">Day</span><div class="dnav"><button type="button" data-shift="-1"></button><span class="dt"><input data-day type="date" aria-label="Day of the trip" data-alt-label="გასვლის დღე"><b data-p="dsh"></b></span><button type="button" data-shift="1"></button></div></div><div class="q"><span data-alt="სტუმრები">Guests</span><div class="step"><button type="button" data-step="-1">−</button><input data-g type="number" min="1" max="120" inputmode="numeric" aria-label="Number of guests" data-alt-label="სტუმრების რაოდენობა"><button type="button" data-step="1">+</button></div></div><div class="q"><span data-alt="ადგილები თუ მთელი იახტა">Seats or the whole boat</span><div class="seg2" data-pick="mode"><label><input type="radio" name="m2" value="seat" checked><span data-alt="საერთო გასვლა">Group trip</span></label><label><input type="radio" name="m2" value="boat"><span data-alt="მთელი იახტა">Whole boat</span></label></div></div></div><p class="small soft" id="hint"></p>
+ <div data-if="seat"><h2 data-alt="გასვლები ამ დღეს">Departures that day</h2><ul class="tt" data-pick="dep"></ul></div>
+ <div data-if="boat" hidden><h2 data-alt="რამდენი ხნით და როდიდან">How long and from when</h2><div class="lens" data-pick="len"></div><label class="f st"><span data-alt="გასვლის დრო">Leaving at</span><select data-pick="st"></select></label></div>
+ <p class="small soft nte"><span data-if="winter" data-alt="ნოემბრიდან მარტამდე საერთო გასვლები მხოლოდ მოთხოვნით ტარდება: წინა საღამოს ვადასტურებთ, თუ ზღვა წყნარია და სულ მცირე 10 სტუმარი შეგროვდა. ">From November to March group trips sail only on request: we confirm the evening before, if the sea is calm and at least 10 guests are coming. </span><span data-alt="დროები და ფასები სანიმუშოა.">Sample times and prices.</span></p></form>
+ <div class="pass " aria-live="polite">
+ <div class="up"><div class="hd"><h3 class="fill" data-p="n"></h3><p data-p="dt"></p></div>
+  <div class="tm t fill"><div><span data-alt="გასვლა">Leaves</span><b data-p="a"></b></div><i></i><div><span data-alt="დაბრუნება">Back</span><b data-p="b"></b></div></div>
+  <dl class="t"><div><dt data-alt="იახტკლუბში მოსვლა">Be at the Yacht Club</dt><dd data-p="brd"></dd></div><div class="sun"><dt data-alt="მზის ჩასვლა">Sunset</dt><dd data-p="ss"></dd></div><div><dt data-alt="გასვლა ტარდება">Trip runs</dt><dd data-p="st"></dd></div></dl></div>
+ <div class="dn"><div class="pr"><b class="t" data-tot></b><span class="t" data-p="how"></span></div><a class="btn" href="../contact/#f" data-alt="ამ გასვლის დაჯავშნა">Book this trip</a></div>
+</div></section>
+<section class="sec pale"><div class="wrap"><div class="hd2"><h2 data-lines data-alt="ადგილი საერთო გასვლაზე">Seats on a group trip</h2><p class="soft" data-alt="ფასი ერთ ადამიანზეა. ეკიპაჟი, საწვავი და სამაშველო ჟილეტები შედის. ფასები სანიმუშოა.">Price per person. Crew, fuel and life jackets are included. Sample prices.</p></div>
+ <table class="tb tr"><thead><tr><th scope="col" data-alt="გასვლა">Trip</th><th scope="col" data-alt="ხანგრძლივობა">Length</th><th scope="col" data-alt="აპრილი-ოქტომბერი">April to October</th><th scope="col" data-alt="ნოემბერი-მარტი">November to March</th><th scope="col" class="r" data-alt="ერთი ადამიანი">Per person</th></tr></thead><tbody>
+ <tr><th scope="row"><span data-alt="მოკლე გასეირნება">Short sea ride</span><small data-alt="ბულვარის გასწვრივ და უკან">Along the boulevard and back</small></th><td data-alt="30 წთ">30 min</td><td><i class="ml" data-alt="აპრილი-ოქტომბერი: ">April to October: </i><span data-alt="11:00, 14:00, 15:00">11:00, 14:00, 15:00</span></td><td><i class="ml" data-alt="ნოემბერი-მარტი: ">November to March: </i><span data-alt="12:00, მოთხოვნით">12:00, on request</span></td><td class="r pr t">20 ₾</td></tr>
+ <tr><th scope="row"><span data-alt="სანაპიროს გასწვრივ">Coast cruise</span><small data-alt="მწვანე კონცხამდე და უკან">To Green Cape and back</small></th><td data-alt="1 სთ 30 წთ">1 h 30 min</td><td><i class="ml" data-alt="აპრილი-ოქტომბერი: ">April to October: </i><span data-alt="12:00, გრძელ დღეებში 16:00-საც">12:00, on long days also 16:00</span></td><td><i class="ml" data-alt="ნოემბერი-მარტი: ">November to March: </i><span data-alt="13:00, მოთხოვნით">13:00, on request</span></td><td class="r pr t">40 ₾</td></tr>
+ <tr><th scope="row"><span data-alt="მზის ჩასვლა ზღვაზე">Sunset cruise</span><small data-alt="მზის ჩასვლას ზღვიდან უყურებთ">The sun goes down while you are out</small></th><td data-alt="1 სთ 30 წთ">1 h 30 min</td><td><i class="ml" data-alt="აპრილი-ოქტომბერი: ">April to October: </i><span data-alt="მზის ჩასვლამდე 70 წუთით ადრე">70 min before sunset</span></td><td><i class="ml" data-alt="ნოემბერი-მარტი: ">November to March: </i><span data-alt="მზის ჩასვლამდე 70 წუთით ადრე, მოთხოვნით">70 min before sunset, on request</span></td><td class="r pr t">50 ₾</td></tr>
+ <tr><th scope="row"><span data-alt="ღამის ბათუმი">Evening lights</span><small data-alt="განათებული ქალაქი ზღვიდან">The lit city from the water</small></th><td data-alt="30 წთ">30 min</td><td><i class="ml" data-alt="აპრილი-ოქტომბერი: ">April to October: </i><span data-alt="მზის ჩასვლის შემდეგ">After the sunset cruise</span></td><td><i class="ml" data-alt="ნოემბერი-მარტი: ">November to March: </i><span data-alt="მზის ჩასვლის შემდეგ, მოთხოვნით">After the sunset cruise, on request</span></td><td class="r pr t">25 ₾</td></tr>
+ </tbody></table></div></section>
+<section class="sec wrap"><div class="hd2"><h2 data-lines data-alt="მთელი იახტა და რა გამოდის ერთ სტუმარზე">The whole boat, and what it comes to per guest</h2><p class="soft" data-alt="ერთი ფასი იახტისა და ეკიპაჟისთვის. საჭმელზე, მუსიკასა და გაფორმებაზე ცალკე ვთანხმდებით. ფასები სანიმუშოა.">One price for the boat with its crew. Food, music and decoration are agreed separately. Sample prices.</p></div>
+ <table class="tb" id="mx"></table></section>
+<section class="year"><div class="fr" data-rv="img"><img src="../img/dusk.webp" width="1300" height="1000" alt="Batumi harbour and the city lights at dusk under green mountains" loading="lazy"></div><div class="tx"><h2 data-lines data-alt="როდის ჩადის მზე ბათუმში">When the sun sets in Batumi</h2><p class="soft" data-alt="გამოთვლილია თქვენ მიერ არჩეული დღისთვის. იახტა დაახლოებით 70 წუთით ადრე გადის.">Calculated for the day you chose. The sunset cruise leaves about 70 minutes before.</p><p class="ys"><b class="t" data-p="ss"></b> <span data-p="dt"></span></p><svg id="yr" viewBox="0 0 640 290" role="img"></svg><a class="btn" href="../contact/#f" data-take="sunset" data-alt="დაჯავშნეთ მზის ჩასვლა ზღვაზე">Book the sunset cruise</a></div></section>
+</main>
+<footer><div class="wrap">
+ <div class="c">
+  <div><a class="nm" href="../">Poseidon</a><p data-alt="ზღვაზე გასეირნება და იახტის ქირაობა, ბათუმის იახტკლუბი">Sea trips and yacht charter from the Yacht Club in Batumi</p></div>
+  <div><h2 data-alt="გვერდები">Pages</h2><ul><li><a href="../" data-alt="მთავარი">Home</a></li><li><a href="../trips/" data-alt="გასვლები და ფასები">Trips and prices</a></li><li><a href="../boat/" data-alt="იახტა">The boat</a></li><li><a href="../contact/" data-alt="კონტაქტი">Contact</a></li></ul></div>
+  <div><h2 data-alt="კონტაქტი">Contact</h2><ul><li><a class="t " href="tel:+995579668484">+995 579 66 84 84</a></li><li><a href="https://wa.me/995579668484" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/poseidon.batumi/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div><h2 data-alt="სად და როდის">Where and when</h2><ul><li><a href="https://www.google.com/maps/place/?q=place_id:ChIJdUh4KzOHZ0ARbM65TRE7Atg" target="_blank" rel="noopener" data-alt="იახტკლუბი, ბათუმი">Yacht Club, Batumi</a></li><li><span class="t" data-alt="ყოველდღე 8:00-22:00">Every day 8:00 to 22:00</span></li></ul></div>
+ </div>
+ <p class="nt" data-alt="დიზაინის კონცეფცია: &lt;a href=&quot;https://madebygio.dev&quot;&gt;madebygio.dev&lt;/a&gt;. ეს არ არის „პოსეიდონის“ ოფიციალური საიტი. ფოტოები, გასვლები, დროები, ფასები და პირობები სანიმუშოა.">Design concept by <a href="https://madebygio.dev">madebygio.dev</a>, not the official website of Poseidon. Photos, trips, times, prices and terms are samples.</p>
+</div></footer>
+<div class="bar"><a class="btn o" href="tel:+995579668484" data-alt="დარეკვა">Call</a><a class="btn t" data-bk href="../contact/#f"></a></div>
+<script src="../kit.js"></script><script src="../live.js"></script><script src="../site.js"></script><script>L.start()</script>
+</body>
+</html>

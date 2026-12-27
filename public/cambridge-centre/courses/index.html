@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>კურსები და ფასები | კემბრიჯ ცენტრი</title>
+<meta name="description" content="აირჩიეთ ენა, დონე, მიზანი და დღეები და ნახეთ თვის ფასი და კურსის დასრულების თარიღი.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://madebygio.dev/cambridge-centre/courses/"><meta property="og:title" content="კურსები და ფასები | კემბრიჯ ცენტრი"><meta property="og:description" content="დიზაინის ნიმუში madebygio.dev-ისგან. ეს არ არის ოფიციალური საიტი."><meta property="og:image" content="https://madebygio.dev/cambridge-centre/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A concept website for a language school with courses, levels A1 to C1 and prices. Choose your level now and the level you want and see the months, the end date and the monthly price.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wdth,wght@88,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/katagami-sans@6.0.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/katagami-sans@6.0.1/500.css">
+<link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../live.css"><link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="k-strip"><span data-alt="Design concept by <a href='https://madebygio.dev'>madebygio.dev</a>">დიზაინის კონცეფცია: <a href="https://madebygio.dev">madebygio.dev</a></span><span data-alt="Not the school's official website">ეს არ არის ცენტრის ოფიციალური საიტი</span></div>
+<header class="top"><div class="wrap">
+<a class="logo" href="../" data-alt="Cambridge Centre">კემბრიჯ ცენტრი</a>
+<nav aria-label="მთავარი მენიუ" data-alt-label="Main menu"><a href="./" aria-current=page data-alt="Courses and prices">კურსები და ფასები</a><a href="../how/" data-alt="How we teach">როგორ ვასწავლით</a><a href="../contact/" data-alt="Contact">კონტაქტი</a></nav>
+<a class="tel num" href="tel:+995593739793">593 73 97 93</a>
+<button type="button" class="k-lang">EN</button>
+<a class="btn hb" href="../contact/#f" data-alt="Book a level test">დონის ტესტზე ჩაწერა</a>
+<button type="button" class="mb" aria-expanded="false" aria-haspopup="dialog" data-alt="Menu">მენიუ</button>
+</div></header>
+<dialog class="mp" aria-label="მენიუ" data-alt-label="Menu"><div>
+<div class="mh"><a class="logo" href="../" data-alt="Cambridge Centre">კემბრიჯ ცენტრი</a><button type="button" class="mb" data-c data-alt="Close">დახურვა</button></div>
+<nav class="x" aria-label="გვერდები" data-alt-label="Pages"><a href="../" data-alt="Home">მთავარი</a><a href="./" aria-current=page data-alt="Courses and prices">კურსები და ფასები</a><a href="../how/" data-alt="How we teach">როგორ ვასწავლით</a><a href="../contact/" data-alt="Contact">კონტაქტი</a></nav>
+<a class="btn" href="../contact/#f" data-alt="Book a level test">დონის ტესტზე ჩაწერა</a>
+<a class="btn line num" href="tel:+995593739793">593 73 97 93</a>
+</div></dialog>
+<main>
+<section class="hero sub"><div class="wrap sh">
+<div><h1 data-lines data-alt="Courses and prices">კურსები და ფასები</h1>
+<p class="lead" data-alt="Choose your level, goal and days. You see the monthly price and the day the course ends at once.">აირჩიეთ დონე, მიზანი და დღეები. თვის ფასსა და კურსის დასრულების თარიღს მაშინვე ნახავთ.</p>
+<div class="cta"><a class="btn" href="../contact/#f" data-alt="Book a level test">დონის ტესტზე ჩაწერა</a><a class="tl" href="#prices" data-alt="Go to the price table">ფასების ცხრილი</a></div></div>
+<div class="fr"><img src="../img/general.webp" width="1200" height="820" alt="ორი მსმენელი მაგიდასთან ფოტობარათებს არჩევს" style="object-position:40% 30%"></div>
+</div></section>
+
+<section class="plan" id="plan"><form class="wrap" id="pf">
+<h2 data-alt="Work out your course">გამოთვალეთ თქვენი კურსი</h2>
+<div class="pc"><div class="pi">
+<div class="two"><div class="fd"><label for="p1" data-alt="Language">ენა</label><select id="p1"></select></div><div class="fd"><label for="p3" data-alt="What you need it for">რისთვის გჭირდებათ</label><select id="p3"></select></div></div>
+<div class="two"><div class="fd"><label for="p2" data-alt="Your level now">თქვენი დონე ახლა</label><select id="p2"></select></div><div class="fd" id="p4b"><label for="p4" data-alt="The level you want">სასურველი დონე</label><select id="p4"></select></div></div>
+<fieldset><legend data-alt="Which days suit you">რომელ დღეებში გცალიათ</legend><div class="days" id="pd"></div><p class="small" id="ph"></p></fieldset>
+<fieldset><legend data-alt="When you want to start">როდის გინდათ დაწყება</legend><div class="days m3" id="pm"></div></fieldset>
+<p class="small" data-alt="Not sure of your level? Choose the nearest one, we will check it at the test.">დონეში დარწმუნებული არ ხართ? აირჩიეთ ყველაზე ახლო, ტესტზე გადავამოწმებთ.</p></div>
+<div class="po" aria-live="polite"><p id="oc"></p><p class="mo"><b class="num" id="op"></b> <span><span data-alt="a month">თვეში</span><span id="oq"></span></span></p>
+<ol id="os"></ol>
+<dl><div><dt data-alt="Course ends">დაასრულებთ</dt><dd id="o2"></dd></div><div><dt data-alt="First lesson">პირველი გაკვეთილი</dt><dd id="o1"></dd></div><div><dt data-alt="Lessons">გაკვეთილები</dt><dd class="num" id="o4"></dd></div><div><dt data-alt="In all, about">სულ, დაახლოებით</dt><dd class="num" id="o5"></dd></div></dl>
+<a class="btn" id="ob" href="../contact/" data-alt="Book a level test">დონის ტესტზე ჩაწერა</a>
+<p class="small" data-alt="A sample estimate. Public holidays and the timetable can move the dates.">სანიმუშო გამოთვლა. უქმე დღეებმა და განრიგმა თარიღები შეიძლება გადასწიოს.</p></div></div>
+</form></section>
+
+<section class="sec wrap" id="prices">
+<div class="hd"><h2 data-alt="Price a month">თვის ფასი</h2><p data-alt="In lari, for one person. A lesson is 90 minutes. Prices and group sizes are samples.">ერთ ადამიანზე. გაკვეთილი 90 წუთს გრძელდება. ფასები და ჯგუფის ზომა სანიმუშოა.</p></div>
+<div class="tw" tabindex="0" role="region" aria-label="ფასების ცხრილი" data-alt-label="Price table"><table>
+<thead><tr><th scope="col" data-alt="Course">კურსი</th><th scope="col" class="g" data-alt="Group">ჯგუფი</th><th scope="col" data-alt="2 days">2 დღე</th><th scope="col" data-alt="3 days">3 დღე</th><th scope="col" data-alt="4 days">4 დღე</th><th scope="col" data-alt="5 days">5 დღე</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="ex" data-alt="One-to-one lesson: 45 ₾ for 90 minutes. Textbook: about 60 ₾ for one level.">ინდივიდუალური გაკვეთილი: 45 ₾, <span class="nb">90 წუთი</span>. სახელმძღვანელო: დაახლოებით 60 ₾ ერთ დონეზე.</p>
+</section>
+<section class="wrap cd">
+<h2 data-alt="Each course in detail">კურსები დაწვრილებით</h2>
+<article id="gen"><div class="fr"><img src="../img/l4.webp" width="900" height="536" loading="lazy" alt="ჯგუფი მაგიდასთან ფოტობარათებით მუშაობს"></div><div class="ab"><h3 data-alt="General English">ზოგადი ინგლისური</h3><p data-alt="For adults who want to speak: at work, on a trip, with friends abroad. A third of every lesson is conversation in pairs.">ზრდასრულებისთვის, ვისაც ლაპარაკი სურს: სამსახურში, მოგზაურობისას, უცხოელ მეგობრებთან. გაკვეთილის მესამედი წყვილებში საუბარს ეთმობა.</p>
+<ul><li data-alt="Levels A1 to C1, up to 8 in a group">დონეები <span class="nb">A1-დან</span> <span class="nb">C1-მდე</span>, ჯგუფში <span class="nb">8 კაცამდე</span></li><li data-alt="39 to 91 lessons a level">ერთი დონე <span class="nb">39-დან</span> 91 გაკვეთილამდე</li></ul></div><div class="ap"><p class="num" data-alt="from 150 ₾"><span class="nb">150 ₾-დან</span></p><span data-alt="a month">თვეში</span><button type="button" class="btn line" data-g="gen" data-alt="Work out">გამოთვლა</button></div></article>
+<article id="school"><div class="fr"><img src="../img/school.webp" width="1160" height="933" loading="lazy" alt="მოსწავლეები გაკვეთილზე სახელმძღვანელოებით" style="object-position:50% 62%"></div><div class="ab"><h3 data-alt="English for school pupils">ინგლისური მოსწავლეებისთვის</h3><p data-alt="For ages 8 to 17. Groups are made by age as well as level, so a ten-year-old does not sit with school leavers."><span class="nb">8-დან</span> 17 წლამდე. ჯგუფს დონის გარდა ასაკის მიხედვითაც ვადგენთ, რომ ათი წლის ბავშვი აბიტურიენტებთან არ მოხვდეს.</p>
+<ul><li data-alt="Lessons after school, from 15:00">გაკვეთილები სკოლის შემდეგ, <span class="nb">15:00-დან</span></li><li data-alt="Parents hear every month how it is going">მშობელი ყოველთვიურად იგებს, როგორ სწავლობს შვილი</li></ul></div><div class="ap"><p class="num" data-alt="from 140 ₾"><span class="nb">140 ₾-დან</span></p><span data-alt="a month">თვეში</span><button type="button" class="btn line" data-g="school" data-alt="Work out">გამოთვლა</button></div></article>
+<article id="work"><div class="fr"><img src="../img/work.webp" width="900" height="591" loading="lazy" alt="მსმენელების ხელები რვეულებთან, მაგიდაზე"></div><div class="ab"><h3 data-alt="English for work">ინგლისური სამსახურისთვის</h3><p data-alt="Meetings, emails, presentations and interviews, with examples from your own work. If you are below B1, you begin with the general course.">შეხვედრა, მიმოწერა, პრეზენტაცია და გასაუბრება, მაგალითებით თქვენივე საქმიდან. თუ B1 ჯერ არ გაქვთ, ზოგადი კურსით იწყებთ.</p>
+<ul><li data-alt="Up to 6 in a group">ჯგუფში <span class="nb">6 კაცამდე</span></li><li data-alt="Company groups on request">კომპანიის ჯგუფი შეთანხმებით</li></ul></div><div class="ap"><p class="num" data-alt="from 190 ₾"><span class="nb">190 ₾-დან</span></p><span data-alt="a month">თვეში</span><button type="button" class="btn line" data-g="work" data-alt="Work out">გამოთვლა</button></div></article>
+<article id="exam"><div class="fr"><img src="../img/exam.webp" width="800" height="561" loading="lazy" alt="ხელი ფანქრით ნაწერს ასრულებს"></div><div class="ab"><h3 data-alt="Exam preparation">გამოცდისთვის მომზადება</h3><p data-alt="For an international exam or the national entrance exams: practice tests against the clock and written work marked by the teacher.">საერთაშორისო ან ეროვნული გამოცდისთვის: სავარჯიშო ტესტები დროის აღრიცხვით და მასწავლებლის გასწორებული ნაწერები.</p>
+<ul><li data-alt="After level B1, 52 lessons, up to 6 in a group">B1 დონის შემდეგ, <span class="nb">52 გაკვეთილი</span>, ჯგუფში <span class="nb">6 კაცამდე</span></li><li><a href="../how/#exams" data-alt="How we prepare you for an exam">როგორ გამზადებთ გამოცდისთვის</a></li></ul></div><div class="ap"><p class="num" data-alt="from 200 ₾"><span class="nb">200 ₾-დან</span></p><span data-alt="a month">თვეში</span><button type="button" class="btn line" data-g="exam" data-alt="Work out">გამოთვლა</button></div></article>
+<article id="one"><div class="fr"><img src="../img/one.webp" width="800" height="600" loading="lazy" alt="მასწავლებელი და მსმენელი წიგნთან" style="object-position:50% 70%"></div><div class="ab"><h3 data-alt="One-to-one lessons">ინდივიდუალური გაკვეთილები</h3><p data-alt="When you need a quick result or your hours keep changing. You agree on the time with your teacher.">როცა შედეგი სწრაფად გჭირდებათ ან გრაფიკი ხშირად გეცვლებათ. დროს მასწავლებელთან ათანხმებთ.</p>
+<ul><li data-alt="Any level">ნებისმიერი დონე</li><li data-alt="Also before an exam or a job interview">გამოცდის ან გასაუბრების წინაც</li></ul></div><div class="ap"><p class="num">45 ₾</p><span data-alt="a 90-minute lesson"><span class="nb">90-წუთიანი</span> გაკვეთილი</span><a class="btn line" href="../contact/#f" data-alt="Ask">გვკითხეთ</a></div></article>
+<article id="other"><div class="fr"><img src="../img/other.webp" width="800" height="886" loading="lazy" alt="მსმენელი ზღვის ფოტოს აღწერს" style="object-position:50% 42%"></div><div class="ab"><h3 data-alt="German, French, Italian, Spanish">გერმანული, ფრანგული, იტალიური, ესპანური</h3><p data-alt="Two or three days a week, up to 6 people in a group. Ask by phone which group is starting now.">კვირაში ორი ან სამი დღე, ჯგუფში <span class="nb">6 კაცამდე</span>. რომელი ჯგუფი იწყება ახლა, ტელეფონით გვკითხეთ.</p>
+<ul><li data-alt="German and French, A1 to B2">გერმანული და ფრანგული, <span class="nb">A1-დან</span> <span class="nb">B2-მდე</span></li><li data-alt="Italian and Spanish, A1 to B1">იტალიური და ესპანური, <span class="nb">A1-დან</span> <span class="nb">B1-მდე</span></li></ul></div><div class="ap"><p class="num" data-alt="from 170 ₾"><span class="nb">170 ₾-დან</span></p><span data-alt="a month">თვეში</span><button type="button" class="btn line" data-g="de" data-alt="Work out">გამოთვლა</button></div></article>
+<p class="small" data-alt="Course descriptions are samples.">კურსების აღწერა სანიმუშოა.</p>
+</section>
+<section class="endc"><div class="wrap"><div><h2 data-alt="Not sure which course is yours?">არ იცით, რომელი კურსია თქვენთვის?</h2><p data-alt="In 20 minutes we test your level and tell you the group, the days and the price.">20 წუთში დონეს დავადგენთ და გეტყვით ჯგუფს, დღეებსა და ფასს.</p></div><div class="cta"><a class="btn" href="../contact/#f" data-alt="Book a level test">დონის ტესტზე ჩაწერა</a><a class="bt num" href="tel:+995593739793">593 73 97 93</a></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+<div><a class="logo" href="../" data-alt="Cambridge Centre">კემბრიჯ ცენტრი</a><p data-alt="Centre for learning European languages, Tbilisi">ევროპული ენების შემსწავლელი ცენტრი, თბილისი</p></div>
+<div><h2 data-alt="Pages">გვერდები</h2><ul><li><a href="../" data-alt="Home">მთავარი</a></li><li><a href="./" aria-current=page data-alt="Courses and prices">კურსები და ფასები</a></li><li><a href="../how/" data-alt="How we teach">როგორ ვასწავლით</a></li><li><a href="../contact/" data-alt="Contact">კონტაქტი</a></li></ul></div>
+<div><h2 data-alt="Contact">კონტაქტი</h2><ul><li><a class="num" href="tel:+995593739793">593 73 97 93</a></li><li><a href="mailto:cambridgecentretbilisi@gmail.com">cambridgecentretbilisi@gmail.com</a></li><li><a href="https://www.facebook.com/cambridgetbilisi" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+<div><h2 data-alt="Address and hours">მისამართი და საათები</h2><ul><li><a href="https://www.google.com/maps/place/?q=place_id:ChIJHVaDQNsMREAR77FrNHrKeb4" target="_blank" rel="noopener" data-alt="9 Kakabadze Brothers St, Tbilisi">ძმები კაკაბაძეების ქ. 9, თბილისი</a></li><li data-alt="Rustaveli metro">მეტრო „რუსთაველი“</li><li data-alt="Please call to check the hours">საათები დარეკვით დააზუსტეთ</li></ul></div>
+<p class="fn" data-alt="Design concept by &lt;a href=&quot;https://madebygio.dev/&quot;&gt;madebygio.dev&lt;/a&gt;, not the school's official website. Photos, prices, courses and terms are samples.">დიზაინის კონცეფცია: <a href="https://madebygio.dev/">madebygio.dev</a>. ეს არ არის ცენტრის ოფიციალური საიტი. ფოტოები, ფასები, კურსები და პირობები სანიმუშოა.</p>
+</div></footer>
+<div class="bar"><a class="btn line" href="tel:+995593739793" data-alt="Call">დარეკვა</a><a class="btn" id="bb" href="../contact/#f" data-alt="Book a level test">დონის ტესტზე ჩაწერა</a></div>
+<script src="../kit.js"></script><script src="../live.js"></script><script src="../site.js"></script>
+<script>
+{const $=K.$,$$=K.$$,ms=C.months(),S=C.read()||{lang:'en',now:1,goal:'gen',to:2,days:[1,3,5],m:ms[0]};if(!ms.some(d=>+d===+S.m))S.m=ms[0];
+const SH={gen:['ზოგადი','General'],school:['მოსწავლეებს','For pupils'],work:['სამსახური','For work'],exam:['გამოცდა','Exam'],other:['სხვა ენები','Other']};
+const p1=$('#p1'),p2=$('#p2'),p3=$('#p3'),p4=$('#p4');
+const sync=()=>{C.fix(S);C.opts(p1,C.lgOpts(),S.lang);C.opts(p2,C.nowOpts(S.lang),String(S.now));C.opts(p3,C.goOpts(S.lang),S.goal);
+ C.opts(p4,Object.fromEntries(C.LV.slice(S.now,C.LG[S.lang].max).map((v,i)=>[S.now+i+1,[v.k,v.k]])),String(S.to));$('#p4b').classList.toggle('no',S.goal==='exam');
+ $('#pd').innerHTML=C.WD.map((x,i)=>`<label><input type="checkbox" value="${i+1}"${S.days.includes(i+1)?' checked':''}><span>${K.t(...x)}</span></label>`).join('');
+ $('#ph').textContent=S.lang==='en'?K.t('ორიდან ხუთ დღემდე.','Two to five days.'):K.t('ორი ან სამი დღე.','Two or three days.');
+ $('#pm').innerHTML=ms.map((d,i)=>`<label><input type="radio" name="m" value="${i}"${+d===+S.m?' checked':''}><span>${C.month(d)}</span></label>`).join('');out()};
+const out=()=>{const x=C.plan(S);$('#oc').textContent=C.sum(S).t;L.num($('#op'),x.price,C.gel);$('#oq').textContent=C.then(x);
+ $('#os').hidden=x.st.length<2;$('#os').innerHTML=x.st.map(s=>`<li><b>${C.title(s)}</b><span class="num">${C.gel(s.p)}</span><small>${C.mo(s.mo)}, ${C.till(s.b)}</small></li>`).join('');
+ $('#o1').textContent=C.day(x.first);$('#o2').textContent=C.day(x.last);$('#o4').textContent=x.less;$('#o5').textContent=C.gel(Math.round(x.total/10)*10);
+ const h='../contact/?plan='+C.code(S)+'#f';$('#ob').href=h;$('#bb').href=h};
+$('#pf').addEventListener('submit',e=>e.preventDefault());
+$('#pf').addEventListener('change',e=>{const t=e.target;if(t===p1)S.lang=t.value;else if(t===p2)S.now=+t.value;else if(t===p3)S.goal=t.value;else if(t===p4)S.to=+t.value;else if(t.name==='m'){S.m=ms[t.value];out();return}
+ else{const d=$$('#pd input:checked').map(x=>+x.value),M=S.lang==='en'?5:3;if(d.length<2||d.length>M){t.checked=!t.checked;L.toast(M===5?K.t('აირჩიეთ ორიდან ხუთ დღემდე','Choose two to five days'):K.t('აირჩიეთ ორი ან სამი დღე','Choose two or three days'));return}S.days=d;out();return}
+ if(t===p2&&S.goal!=='exam')S.to=S.now+1;sync()});
+$$('[data-g]').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;if(g==='de'){S.lang='de';S.goal='gen'}else{S.lang='en';S.goal=g}S.to=S.now+1;if(g==='work'&&S.now<2)S.to=3;sync();$('#plan').scrollIntoView()}));
+K.onLang(()=>{const c=(k,n)=>{const v=C.PR[k][n];return`<td class="num">${v?C.gel(v):'–'}</td>`},r=(k,id,t)=>`<tr><th scope="row"><a href="#${id}"><span class="lo">${t}</span><span class="sh2">${K.t(...SH[k])}</span></a></th><td class="g">${K.t(C.MAX[k]+' კაცამდე','up to '+C.MAX[k])}</td>${[2,3,4,5].map(n=>c(k,n)).join('')}</tr>`;
+ $('#tb').innerHTML=Object.keys(C.CN).map(k=>r(k,k,K.t(...C.CN[k]))).join('')+r('other','other',K.t('სხვა ევროპული ენები','Other European languages'));sync()});
+C.page();L.start()}
+</script>
+</body></html>

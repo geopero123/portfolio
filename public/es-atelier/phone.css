@@ -1,0 +1,39 @@
+/* smaller windows */
+@media (min-width:1700px){.hero{--dw:20vw}}
+@media (max-width:1240px){.top .wrap{gap:20px}.top nav{gap:20px}.qs{grid-template-columns:1fr 1fr 1.4fr}.qp{grid-column:1/3}.trust{grid-template-columns:repeat(2,auto)}
+ .lg{grid-template-columns:1fr 1fr}.lc{padding:26px 24px}.rgs{grid-template-columns:1fr;gap:6px}.at{padding:36px}.wg{gap:48px}.wt ul{grid-template-columns:1fr;gap:20px}}
+@media (max-width:1060px){.top nav,.top .htel{display:none}.mb{display:block}.top .wrap{gap:12px}}
+@media (max-width:960px){.cards{grid-template-columns:1fr 1fr;gap:36px 20px}.hang{grid-template-columns:1fr 1fr;gap:36px 20px}.lg,.vg,.fq{grid-template-columns:1fr}.steps ol{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}
+ .steps li:nth-child(3){padding-left:0;border-left:0}.hd2{grid-template-columns:1fr}.hd2 p{justify-self:start}}
+@media (max-width:760px){
+ :root{--sec:68px;--pad:20px}
+ html{scroll-padding-top:76px}
+ .toast{bottom:92px}
+ .top .wrap{height:62px}.top .btn{display:none}.logo{font-size:20px}
+ .lead{font-size:17px}.hd2{margin-bottom:34px;gap:12px}
+ .bar{display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+ .bar a{min-height:52px;display:grid;place-items:center;text-decoration:none;font-weight:600}.bar a:first-child{border:1px solid var(--deep);padding:0 22px}
+ /* first screen */
+ .hero{display:block;min-height:0;padding:0;border-top-width:5px}
+ .sky{display:block;min-height:0}.sun{position:relative;left:0;right:0;top:0;bottom:0;height:clamp(150px,24svh,215px)}.sun::after{display:none}.sun img{object-position:50% 0}
+ .dr{width:104px;height:calc(clamp(150px,24svh,215px) + 12px);object-fit:cover;object-position:0 100%}
+ .ht{padding:26px 20px 0;text-align:left}.ht .lead{margin:12px 0 0}.hc{justify-content:space-between;margin-top:16px;gap:16px}.hc .num{font-size:18px}.hc .ul{font-size:17px}
+ .qs{margin:22px 20px 0;width:auto;grid-template-columns:1fr 1fr;padding:18px 0 0;gap:14px}.qs .fx{grid-column:1/-1}.qp{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0}.qp b{font-size:28px}.qp span{max-width:none}.qs .btn{grid-column:1/-1}
+ .trust{margin:26px 20px 0;width:auto;grid-template-columns:1fr 1fr;gap:18px 16px;padding:20px 0 0}
+ /* offers */
+ .offers{padding-top:64px}.cards,.hang{padding:0;gap:30px 14px}.cards .ph{aspect-ratio:3/4}.nm{display:block;margin-top:12px}.nm b{display:block;font-size:17px}.pr{display:block;margin-top:2px}.ds{font-size:15px}
+ .cards li:nth-child(n+3) a::after,.hang li:not(:first-child) a::after{content:"";position:absolute;top:-6px;left:-7px;right:-7px;height:5px;background:var(--rail)}.cards li:nth-child(odd) a::after,.xb a::after{left:0!important}.cards li:nth-child(even) a::after,.xd a::after{right:0!important}.xc a::after{left:0!important;right:0!important}
+ .alt{grid-template-columns:1fr;margin-top:44px}.alt .ph{min-height:0;aspect-ratio:3/2}.at{padding:26px 20px 28px}.at h3{font-size:23px}
+ /* light */
+ .light .wrap{padding:0}.light .hd2{padding:0 20px}.tm label{font-size:16px}.say{padding:0 0 14px;min-height:0}.lc{padding:18px 20px 28px}.lt{margin-top:6px}
+ .lt b{font-size:32px}.rgs{margin:20px 0 12px}
+ .wg{grid-template-columns:1fr;gap:34px}.wg .ph{min-height:0;aspect-ratio:3/2}.inc{grid-template-columns:1fr;gap:44px;margin-top:60px}.wt .btn{width:100%}
+ .hang .ph{height:auto!important}.xa{grid-column:1/-1}.xa .ph{aspect-ratio:1.18}.xb .ph,.xd .ph{aspect-ratio:3/4}.xc{order:3;grid-column:1/-1}.xc .ph{aspect-ratio:16/9}
+ .steps ol{grid-template-columns:1fr;border-top:0}.steps li,.steps li+li{padding:18px 0;border:0;border-top:1px solid var(--line)}.steps li:first-child{border-top:2px solid var(--deep)}
+ .steps li>b{font-size:19px}.steps h3{margin-top:4px}
+ details p{padding-right:10px}summary{font-size:17px}
+ #f{padding:24px 18px}#f .fi{grid-column:1/-1}.vt dl>div{grid-template-columns:104px 1fr}.vt .lead{max-width:none}.big{font-size:28px}
+ .chips{margin:0 -18px;padding:4px 18px;scroll-padding-inline:18px}
+ .foot{padding:52px 0 calc(100px + env(safe-area-inset-bottom))}.fg{gap:30px 20px}.fg div:first-child,.fg div:last-child{grid-column:1/-1}.foot .fg div:not(:first-child)>a{padding:8px 0}
+}
+@media (max-width:360px){.fg{grid-template-columns:1fr}}

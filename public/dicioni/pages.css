@@ -1,0 +1,79 @@
+/* inner pages */
+.ih{display:grid;height:auto;background:var(--tint);grid-template-columns:1fr 1fr;min-height:400px}
+.ih .wrap{position:static;grid-area:1/1/2/3;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:auto;padding:56px 0;z-index:1}
+.ih .wrap>div{padding-right:56px}
+.ih h1,.ch h1{font-size:46px;line-height:1.16}
+.ih .lead,.ch .lead{font-size:18px;line-height:1.6;margin-top:16px;max-width:50ch}
+.ih .ip{grid-area:1/2;position:relative;overflow:hidden}
+.ih .ip img{position:absolute;inset:0;left:0;width:100%;height:100%;min-width:0;object-fit:cover}
+.ch{background:var(--tint);padding:64px 0}
+.ch+.sec{padding-top:80px}
+/* calculator */
+.calc{display:grid;grid-template-columns:330px 1fr 370px;background:var(--tint)}
+.kinds{border:0;margin:0;padding:0;min-width:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.kinds legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.kinds label{position:relative;display:block;cursor:pointer}
+.kinds input,.opts input,.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.kinds span{display:flex;align-items:center;min-height:62px;padding:10px 20px;font-weight:600;border-bottom:1px solid var(--line);transition:background .2s,color .2s}
+.kinds label:last-child span{border:0}
+.kinds input:checked+span{background:var(--ink);color:#fff}
+.kinds input:focus-visible+span,.opts input:focus-visible+span,.pick input:focus-visible+span{outline:3px solid var(--focus);outline-offset:-3px}
+@media (hover:hover){.kinds label:hover input:not(:checked)+span,.opts label:hover input:not(:checked)+span,.pick label:hover input:not(:checked)+span{background:#dfe7f3}}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;align-content:start;padding:34px}
+.flds .full{grid-column:1/-1}
+.opts{display:grid;gap:0}
+.opts label{position:relative;display:block}.opts label+label{margin-top:-1.5px}
+.opts span{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:54px;padding:8px 16px;background:#fff;border:1.5px solid var(--cl);font-weight:600;font-size:16px;line-height:1.35;transition:background .2s,color .2s}
+.opts b{font-weight:500;white-space:nowrap}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer;font-weight:600;font-size:16px;line-height:1.4}
+.ck input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink)}
+.out{padding:34px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column}
+.out dl{margin:16px 0 24px}.out dl>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.out dt{color:var(--mut)}.out dd{font-weight:600;text-align:right}
+.out .btn{margin-top:auto}
+/* price lists */
+.pgs{columns:2;column-gap:28px}
+.pg{break-inside:avoid;background:#fff;margin-bottom:28px;scroll-margin-top:100px}
+.pg h3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 16px;min-height:58px;padding:10px 20px;background:var(--ink);color:#fff}
+.pg h3 .hv{font-size:19px}.pg h3 small{font-size:15px;font-weight:400}
+.pg ul{padding:4px 20px}
+.pg li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-top:1px solid var(--line);line-height:1.4}
+.pg li:first-child{border:0}.pg li small{display:block;font-size:15px;color:var(--mut)}.pg li b{white-space:nowrap;font-weight:700}
+.inc{display:grid;grid-template-columns:4fr 4fr 4fr;gap:56px;align-items:center}
+.inc .fr{height:440px}.inc h2{font-size:24px;font-weight:700;margin-bottom:12px}
+.inc li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);line-height:1.4}.inc li b{white-space:nowrap}
+/* examples */
+.smp{color:var(--mut);margin-bottom:44px;max-width:70ch}
+.ex{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.ex+.ex{margin-top:88px}
+.ex .fr{height:480px}.ex.r .fr{order:2}.ex.r{grid-template-columns:5fr 7fr}
+.ex h2{font-size:28px;font-weight:700}.ex p{margin:12px 0 22px;color:#33425f}
+.ex .fx{margin-bottom:18px}.ex .fx dd{font-weight:700}.ex .u{display:inline-block;padding:10px 0;font-weight:600}
+/* closing line with the main button */
+.cta{background:var(--tint);padding:56px 0}
+.cta .wrap,.cta .wrap>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.cta h2{max-width:20em}
+/* contact */
+.ord .btn.b{margin-top:26px}
+.tips{margin-top:44px}.tips h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.tips li{padding:12px 0 12px 22px;border-top:1px solid var(--line);position:relative;line-height:1.5}
+.tips li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;background:var(--ink)}
+.pick>label{position:relative;display:inline-block;margin:0 6px 8px 0}
+.pick span{display:block;padding:11px 15px;background:#fff;border:1.5px solid var(--cl);font-size:16px;font-weight:600;line-height:1.35;transition:background .2s,color .2s}
+.pick input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.box h2.hv{font-size:28px}
+@media (max-width:1180px){.calc{grid-template-columns:280px 1fr}.out{grid-column:1/-1}.inc{gap:32px}}
+@media (max-width:900px){
+ .ih{grid-template-columns:1fr;padding-top:0;min-height:0}.ih .wrap{display:block;grid-area:auto;padding:34px 0 28px}.ih .wrap>div{padding:0}
+ .ih .ip{grid-area:auto;order:3;height:240px}.ih .ip img{aspect-ratio:auto}
+ .calc{grid-template-columns:1fr}.inc{grid-template-columns:1fr}.inc .fr{height:auto;aspect-ratio:1/1}
+ .ex,.ex.r{grid-template-columns:1fr;gap:22px}.ex.r .fr{order:0}.ex .fr{height:auto;aspect-ratio:5/4}.ex+.ex{margin-top:56px}.pgs{columns:1}
+}
+@media (max-width:760px){
+ .ih h1,.ch h1{font-size:34px}.ih .lead,.ch .lead{font-size:17px;margin-top:10px}.ch{padding:34px 0 30px}.ch+.sec{padding-top:48px}
+ .calc{margin-inline:-20px}.kinds span{min-height:54px}.flds{padding:26px 20px;gap:20px 14px}.out{padding:26px 20px}
+ .pg{margin-inline:0}.pg h3{padding:12px 16px}.pg ul{padding:4px 16px}
+ .cta{padding:44px 0}.cta .btn{width:100%}.cta .wrap>div{width:100%}
+ .smp{margin-bottom:28px}
+}
