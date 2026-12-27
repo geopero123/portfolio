@@ -1,0 +1,59 @@
+/* prices, examples, contact */
+.ph{background:linear-gradient(90deg,#dde7ea,#cedadf);overflow:hidden}
+.ph .wrap{display:grid;grid-template-columns:1fr 520px;gap:72px;align-items:center}
+.ph .wrap>div{padding:70px 0}
+.ph .ld{font-size:20px;max-width:27em;margin-top:20px}
+.ph img{width:100%;height:auto;aspect-ratio:520/420;object-fit:cover;align-self:start;border-radius:0 0 34px 34px;margin-bottom:44px;box-shadow:-12px 20px 36px -16px rgba(15,61,76,.32)}
+.calc{margin-top:52px}
+.quick.in2{transform:none;box-shadow:none;background:var(--mist)}
+.quick.in2 .sg{background:#fff}
+.calc .tx{margin-top:14px}
+.tab,.inc,.joblist{padding:92px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:30px}
+th,td{text-align:left;padding:17px 16px 17px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+thead th{font-weight:400;font-size:15px;color:var(--soft);padding-top:0}
+tbody th{font-weight:500;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+.pr{text-align:right;padding-right:0}
+td.pr{font-weight:500;font-size:25px;letter-spacing:-.02em;white-space:nowrap}
+.inc .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:88px}
+.inc h2{font-size:34px}
+.inc ul{margin-top:24px}
+.yes li{padding:11px 0 11px 34px;position:relative}
+.yes li::before{content:"";position:absolute;left:3px;top:19px;width:15px;height:8px;border:solid var(--sea);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.add li{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.add strong{font-weight:600;white-space:nowrap}
+.joblist ul{margin:26px 0 20px}
+.joblist li{display:grid;grid-template-columns:minmax(0,1fr) 110px 150px 120px;gap:28px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.joblist li:last-child{border-bottom:1px solid var(--line)}
+.joblist h3{font-size:22px}
+.joblist li p{font-size:16px;color:var(--soft);line-height:1.45;max-width:36em}
+.joblist .t{font-size:16px;color:var(--soft)}
+.joblist strong{font-weight:500;font-size:23px;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.joblist .tx{justify-self:end}
+.cta{margin-top:112px;background:linear-gradient(#cfdadf,#dfe8eb);padding:72px 0}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:48px}
+.cta p{margin-top:12px;max-width:34em}
+.cta .cr{display:flex;align-items:center;gap:32px;margin:0;flex:none}
+/* examples: two columns that hang at different heights */
+.cases{padding:84px 0 0}
+.cases .wrap{columns:2;column-gap:56px}
+.cases article{break-inside:avoid;padding-bottom:60px}
+.cases img{width:100%;height:auto;border-radius:var(--hang)}
+.cases h2{font-size:27px;margin-top:22px;letter-spacing:-.01em}
+.cases p{color:var(--soft);margin-top:8px;font-size:17px;max-width:34em}
+.cases dl{display:flex;gap:34px;margin-top:16px}
+.cases dt{font-size:15px;color:var(--soft)}
+.cases dd{font-weight:500;font-size:21px;letter-spacing:-.01em;white-space:nowrap}
+.cases+.oneday{padding-top:36px}
+/* contact */
+.visit.first{padding-top:76px}
+.where dl{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding:64px 0 0}
+.where dt{font-size:15px;color:var(--soft)}
+.where dd>span{display:block;font-size:22px;font-weight:500;margin-top:4px}
+.where small{display:block;font-size:16px;color:var(--soft);padding-top:10px}
+.prep{padding:104px 0 0}
+.prep .wrap{display:grid;grid-template-columns:1fr 540px;gap:80px;align-items:start}
+.prep ul{margin-top:18px}
+.prep li{padding:17px 0;border-bottom:1px solid var(--line)}
+.prep li p{color:var(--soft);font-size:17px}
+.prep img{width:100%;height:auto;aspect-ratio:1/.94;object-fit:cover;border-radius:var(--hang)}

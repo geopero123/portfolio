@@ -1,0 +1,29 @@
+/* Shared floor for every demo. Each site owns its look; this only covers plumbing. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,canvas,video{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-strip{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:center;padding:7px 16px;font-size:13px;line-height:1.4;text-align:center;background:var(--strip-bg,#111);color:var(--strip-ink,#fff);position:relative;z-index:50}
+.k-strip a{text-underline-offset:3px}
+.k-lang{border:1px solid currentColor;background:none;border-radius:99px;min-width:44px;height:36px;padding:0 12px;font-size:14px}
+.k-dlg{border:0;padding:0;background:none;max-width:min(440px,calc(100vw - 32px));width:100%;color:#101614;font-family:system-ui,"Noto Sans Georgian",sans-serif}
+.k-dlg::backdrop{background:rgba(8,12,12,.62)}
+.k-dlg>div{background:#e8dfd3;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.k-dlg header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0b5c50;color:#fff;padding:12px 10px 12px 18px;font-size:16px;font-weight:600}
+.k-dlg header button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;line-height:1}
+.k-dlg .bub{margin:18px 16px 6px 44px;background:#d9fdd3;padding:12px 14px;border-radius:14px 4px 14px 14px;white-space:pre-wrap;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}
+.k-dlg .note{padding:8px 18px 16px;font-size:14px;line-height:1.45;color:#3c4744}
+.k-dlg .row{display:flex;gap:8px;padding:0 16px 18px}
+.k-dlg .row button{flex:1;min-height:46px;border-radius:99px;border:0;background:#0b5c50;color:#fff;font-weight:600}
+.k-dlg .row button+button{background:#fff;color:#101614}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.bar,.fb{opacity:.999}
+
+.bar,.fb{opacity:.999}

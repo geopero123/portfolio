@@ -1,0 +1,79 @@
+/* inner pages */
+.top2{height:clamp(330px,31.25vw,560px)}
+.top2 .frame{aspect-ratio:1600/500;top:calc((100% - 31.25vw)*.6)}
+.top2 .view{left:53.2%;width:47%;top:22.5%;height:66%}
+.top2 .view img{object-position:50% 45%}
+.top2 .say{width:33vw;padding-bottom:0}
+.inner h1{font-size:clamp(40px,3.9vw,62px)}html[lang=ka] .inner h1{font-size:clamp(34px,3.1vw,50px)}
+.qk .wrap{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:0 32px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}
+.qk .fld{padding:0}
+/* rooms, one by one */
+.ras{display:grid;gap:clamp(64px,7vw,110px);padding-top:clamp(56px,6vw,92px)}
+.ra{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;scroll-margin-top:90px}
+.ra .door{aspect-ratio:900/804}
+.ra .view{left:7.8%;width:84.4%;bottom:0;top:15%}
+.r1 .door{order:2}
+.ra .tb{margin-top:20px}
+.rb{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px;line-height:1.45}
+.rb b{font-weight:400;font-size:36px;letter-spacing:-.025em;line-height:1.1}.rb span{color:var(--ink2);font-size:15.5px}
+.price{margin-top:var(--gap)}
+.price .h{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.price .h p{max-width:29em}
+.tw{margin-top:28px}.pt{width:100%;border-collapse:collapse;text-align:right}
+.pt th,.pt td{padding:15px 0 14px;border-bottom:1px solid var(--line);font-weight:400;vertical-align:bottom}
+.pt th:first-child{text-align:left;width:26%}
+.pt thead th{border-bottom:2px solid var(--ink)}.pt thead b{display:block;font-weight:600}.pt small{font-size:14.5px;color:var(--ink2)}
+.pt td{font-size:24px;letter-spacing:-.015em}.pt tbody th{font-size:20px}
+.know{margin-top:var(--gap)}
+/* the year at a glance */
+.yr{padding-top:clamp(52px,5.4vw,84px)}
+.yr ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
+.yr li{border-top:2px solid var(--ink);padding-top:14px;display:grid;grid-template-rows:auto auto 1fr auto;gap:4px}
+.yr h2{font-size:26px}html[lang=ka] .yr h2{font-size:24px}
+.yr p{line-height:1.45}.yr small{font-size:15px;color:var(--ink2)}.yr b{font-weight:400;font-size:24px;letter-spacing:-.015em}.yr li p:last-child{padding-top:10px}
+.know .wrap{display:grid;grid-template-columns:4fr 4fr 5fr;gap:4.6vw;align-items:start}
+.know .fr{aspect-ratio:4/5}.know h2{font-size:30px}html[lang=ka] .know h2{font-size:27px}
+.ck{margin-top:14px}.ck li{padding:10px 0;border-bottom:1px solid var(--line)}
+.know .tb{margin-top:14px}
+/* Telavi */
+.inner .sea{margin-top:clamp(56px,6vw,92px)}
+.sn{margin-top:16px;max-width:70em}
+.places{margin-top:var(--gap)}
+.places ul{display:grid;grid-template-columns:repeat(12,1fr);gap:44px 28px;margin-top:32px}
+.places li:nth-child(1),.places li:nth-child(4){grid-column:span 7}.places li:nth-child(2),.places li:nth-child(3){grid-column:span 5}
+.places .fr{height:clamp(240px,26vw,430px)}
+.places li>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px}.places h3{font-size:24px;font-weight:400;letter-spacing:-.01em}
+.places b{font-weight:600;white-space:nowrap}.places p{margin-top:3px;max-width:34em}
+.km{margin-top:var(--gap)}
+.km .wrap{display:grid;grid-template-columns:4fr 7fr;gap:7.2vw;align-items:center}.km p{margin:14px 0 22px}
+.km li{display:grid;grid-template-columns:11em 1fr 4.6em 4em;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.km i{height:18px;width:calc(var(--k)*100%);min-width:14px;background:url(img/strip.webp) 40% 92%/auto 90px}
+.km b{font-weight:600;text-align:right}.km small{font-size:15px;color:var(--ink2);text-align:right}
+.way{margin-top:var(--gap)}
+.way ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;margin-top:26px}.way li p{margin-top:6px}.way .ln{display:inline-flex;min-height:44px;align-items:center}
+.crd{padding:34px 0;background:#fff;scroll-margin-top:80px}.crd h3{font-size:16px}.crd p{font-size:14.5px;color:var(--ink2);max-width:none;margin-top:6px}
+.inner .top2+.book{margin-top:0;background:#fff;padding-bottom:0}.inner .top2+.book #f{border:1px solid var(--line)}
+.last{height:var(--gap)}
+@media (max-width:900px){
+.top2{height:auto;aspect-ratio:auto;background:#fff;display:flex;flex-direction:column}
+.top2 .frame{position:relative;top:0;height:auto;aspect-ratio:900/600;order:2}
+.top2 .view{left:5.8%;width:88.6%;top:21%;height:66%}
+.top2 .wrap{padding:26px 0 24px;width:calc(100% - 40px)}.top2 .say{width:auto;max-width:560px}
+.inner h1{font-size:clamp(34px,9.6vw,56px)}html[lang=ka] .inner h1{font-size:clamp(29px,8vw,46px)}
+.qk .wrap{grid-template-columns:1fr 1fr;gap:12px 20px}.qk .btn{display:none}.qk .dt{white-space:nowrap;font-size:19px}
+.ra{grid-template-columns:minmax(0,1fr);gap:20px}.ra .door{margin-inline:-20px;width:calc(100% + 40px)}.r1 .door{order:0}
+.rb .btn{padding-inline:16px;white-space:normal}
+.price .h{display:block}.price .h p{margin-top:10px}
+.yr ul{grid-template-columns:1fr 1fr;gap:26px 18px}.yr h2{font-size:23px}html[lang=ka] .yr h2{font-size:21px}
+/* price list as a small sheet for every season */
+.pt,.pt tbody,.pt tr{display:block}.pt thead{display:none}.pt tr{padding:16px 0 10px;border-bottom:1px solid var(--line)}
+.pt tbody th{display:block;border:0;padding:0 0 6px}.pt tbody th:first-child{width:auto}
+.pt tr{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.pt tbody th{grid-column:1/-1}
+.pt td{border:0;padding:4px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:20px}
+.pt td::before{content:"Spring";font-size:16px;color:var(--ink2);letter-spacing:0}.pt td:nth-child(3)::before{content:"Summer"}.pt td:nth-child(4)::before{content:"Harvest"}.pt td:nth-child(5)::before{content:"Winter"}
+html[lang=ka] .pt td::before{content:"გაზაფხული"}html[lang=ka] .pt td:nth-child(3)::before{content:"ზაფხული"}html[lang=ka] .pt td:nth-child(4)::before{content:"რთველი"}html[lang=ka] .pt td:nth-child(5)::before{content:"ზამთარი"}
+.know .wrap,.km .wrap{grid-template-columns:minmax(0,1fr);gap:30px}.know .fr{aspect-ratio:4/3;margin-inline:-20px}.know h2{font-size:28px}
+.places ul{gap:30px}.places li:nth-child(n){grid-column:1/-1}.places .fr{height:auto;aspect-ratio:3/2}
+.km li{grid-template-columns:1fr auto 3.6em;gap:6px 14px}.km i{grid-column:1/-1;grid-row:2}
+.km .btn{width:100%}
+.way ul{grid-template-columns:1fr;gap:22px}
+}
