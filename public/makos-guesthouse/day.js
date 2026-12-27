@@ -1,0 +1,35 @@
+/* "Your day from the pool": ticked sights become days, one day runs by the clock, the garden shows the light of that hour */
+const Day=(()=>{const{$,$$,t,s,T,at,sh,lg,ck,dur}=S,H0=7,H1=23;let G=null,D=[],O=null,vis=false,raf=0,auto=false,ran=false,last=0,slow=0,pt=0,el;
+const pc=h=>(h-H0)/(H1-H0)*100,ev=h=>O.E.find(e=>h>=e[1]&&h<e[2]),nm=k=>t(T[k].ka,T[k].en);
+const say=h=>{const e=ev(h),x=D[S.day],sun=t(`მზე ${ck(O.ss)}-\u2060ზე ჩადის.`,`The sun sets at ${ck(O.ss)}.`);if(!e)return x.dep&&h>12?[t('მშვიდობიან გზას','Have a good trip'),t('ბარგი თუ დაგრჩათ, შეგვატყობინეთ.','Call us if you left something behind.')]:[t('დილა მშვიდობისა','Good morning'),t('წინა საღამოს გვითხარით, რომელ საათზე გსურთ საუზმე.','Tell us the evening before when you want breakfast.')];const k=e[0];
+ if(k==='in')return[t('ჩამოხვედით','You arrive'),t('ნებისმიერ დროს გელოდებით. წინასწარ მოგვწერეთ, რომელ საათზე მოხვალთ.','We are here at any hour. Tell us in advance when you come.')];
+ if(k==='eat')return[t('საუზმე სახლში','Breakfast at the house'),x.q.length?t(`გასვლა ${ck(9.5)}-\u2060ზე.`,`You leave at ${ck(9.5)}.`):t('დღეს არსად გეჩქარებათ.','No plans today.')];
+ if(k==='go')return x.arr?[t('ფეხით, ათი წუთი','Ten minutes on foot'),t('ბაგრატის ტაძარი სახლიდან ახლოსაა.','Bagrati Cathedral is close to the house.')]:[t('გზაში','On the road'),t(`${ck(O.back)}-\u2060ზე სახლში იქნებით.`,`You are back at ${ck(O.back)}.`)];
+ if(k==='lunch')return[t('სადილი გზაში','Lunch on the way'),t(`${ck(O.back)}-\u2060ზე სახლში იქნებით.`,`You are back at ${ck(O.back)}.`)];
+ if(k==='swim')return O.pool?[t('აუზთან','At the pool'),sun]:[t('სახლში','Back at the house'),t('აუზი ივნისამდე დაკეტილია.','The pool is closed until June.')];
+ if(k==='eve')return[t('საღამო ეზოში','Evening in the garden'),sun];if(k==='out')return[t('გამგზავრება','Departure'),t('ზუსტ დროზე წინასწარ შევთანხმდებით.','We agree the exact time in advance.')];
+ return[nm(k),k==='bag'?t('საღამოს აქედან მთელი ქალაქი ჩანს.','In the evening you see the whole city from here.'):t(`${ck(O.back)}-\u2060ზე სახლში იქნებით.`,`You are back at ${ck(O.back)}.`)]};
+const paint=now=>{if(G)G.draw(Sun.at(at(s.d,S.day),S.hour),K.reduced?4:now/1000,!K.reduced)};
+const show=()=>{const h=S.hour,[a,b]=say(h),e=ev(h),k=e&&T[e[0]]?e[0]:null;$('#ck').textContent=ck(h);$('#ca').textContent=a;$('#cb').textContent=b;
+ const r=$('#hr');r.value=h;r.setAttribute('aria-valuetext',ck(h)+', '+a);el.style.setProperty('--x',pc(h)+'%');$$('#pics img').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$('#pics').classList.toggle('on',!!k)};
+const days=()=>{$('#days').innerHTML=D.map((x,i)=>{const o=S.clock(i,D),n=x.arr?t('ჩამოსვლა','Arrival')+(x.q.length?t(', საღამოს ბაგრატი',', Bagrati in the evening'):''):x.dep?t('გამგზავრება','Departure'):x.q.length?x.q.map(nm).join(', '):o.pool?t('მთელი დღე აუზთან','A whole day at the pool'):t('თავისუფალი დღე','A free day');
+  return`<label><input type="radio" name="day" value="${i}"${i===S.day?' checked':''}><span><b>${sh(at(s.d,i))}</b><em>${n}</em>${x.q.length&&!x.arr?`<small>${t('სახლში','back')} ${ck(o.back)}</small>`:''}</span></label>`}).join('');
+ const c=$('#days input:checked')?.closest('label'),box=$('#days');if(c&&box.scrollHeight>box.clientHeight)box.scrollTop=c.offsetTop-box.clientHeight/2+30;
+ const d=D.findIndex((x,i)=>x.q.includes('gel')&&at(s.d,i).getDay()%6),m=D.findIndex((x,i)=>!x.arr&&x.q.some(k=>k!=='gel'&&k!=='bag')&&at(s.d,i).getDay()===1);
+ $('#warn').textContent=d>=0?t('გელათი მხოლოდ შაბათ-კვირას და დღესასწაულებზეა ღია. მოწამეთა ყოველდღე იღებს სტუმრებს.','Gelati is open only on Saturdays, Sundays and church holidays. Motsameta is open every day.'):m>=0?t('ორშაბათს მღვიმე და კანიონები შეიძლება დაკეტილი იყოს. გასვლამდე გვკითხეთ.','The cave and the canyons may be closed on Mondays. Ask us before you go.'):'';$('#warn').hidden=!$('#warn').textContent};
+const track=()=>{const N={eat:['საუზმე','Breakfast'],go:['',''],lunch:['სადილი','Lunch'],swim:O.pool?['აუზი','Pool']:['სახლი','House'],eve:['საღამო','Evening'],in:['',''],out:['','']};
+ $('#seg').innerHTML=O.E.map(([k,a,b])=>`<i class="${T[k]?'see':k}${k==='swim'&&!O.pool?' off':''}" style="left:${pc(a)}%;width:${pc(b)-pc(a)}%">${b-a>.95?`<span>${T[k]?nm(k):t(...N[k])}</span>`:''}</i>`).join('');$$('#seg span').forEach(e=>{if(e.scrollWidth>e.clientWidth+1)e.remove()})};
+const update=d=>{D=d;if(S.day>s.n)S.day=s.n;O=S.clock(S.day,D);$$('[data-trip]').forEach(e=>e.checked=s.t.includes(e.dataset.trip));days();track();if(!auto)S.hour=S.hour??Math.min(22,O.back+.75);show();if(!raf)paint(performance.now())};
+const home=()=>Math.min(22,(O.back||10)+.75);
+const loop=now=>{raf=0;if(!vis)return;const dt=Math.min(.05,(now-last)/1000);if(last&&now-last>34&&!document.hidden){if(++slow>14&&G){G.slower();slow=0}}else slow=Math.max(0,slow-.4);last=now;
+ if(auto){const to=home();S.hour=Math.min(to,S.hour+dt*(to-H0)/6.5);show();if(S.hour>=to){auto=false}}if(auto||now-pt>30){pt=now;paint(now)}raf=requestAnimationFrame(loop)};
+const run=()=>{if(!raf&&vis){last=0;raf=requestAnimationFrame(loop)}};
+const play=()=>{if(K.reduced){S.hour=home();show();paint(0);return}auto=true;S.hour=H0;run()};
+const start=()=>{el=$('#plan');if(!el)return;S.hour=null;UI.on(update);
+ el.addEventListener('change',e=>{const x=e.target;if(x.dataset.trip){const k=x.dataset.trip;s.t=x.checked?[...s.t,k]:s.t.filter(y=>y!==k);s.p=true;const d=S.plan();S.day=x.checked?Math.max(0,d.findIndex(q=>q.q.includes(k))):Math.min(S.day,s.n);S.hour=null;auto=false;UI.draw();if(x.checked)play()}
+  if(x.name==='day'){S.day=+x.value;auto=false;O=S.clock(S.day,D);track();S.hour=home();show();play()}});
+ $('#hr').addEventListener('input',e=>{auto=false;S.hour=+e.target.value;show();if(K.reduced||!raf)paint(performance.now())});
+ const cv=$('#gl');let asked=false;
+ new IntersectionObserver(async([e])=>{vis=e.isIntersecting;if(vis&&!asked){asked=true;try{G=await Garden.make(cv,'img/');if(G){paint(performance.now());cv.classList.add('on')}}catch(x){G=null;cv.remove()}}if(vis&&G){K.reduced?paint(0):run()}},{rootMargin:'500px 0px'}).observe(cv);
+ new IntersectionObserver(([e],o)=>{if(e.isIntersecting&&!ran){ran=true;o.disconnect();if(G)play()}},{threshold:.6}).observe(cv);addEventListener('resize',()=>{if(!raf)paint(performance.now())})};
+return{start}})();

@@ -1,0 +1,68 @@
+/* sent state, inner pages, then smaller screens */
+@media (max-width:380px){html[lang=ka] .run .f:last-child{grid-column:1/-1!important}}
+.frm.done>:not(.sent){display:none}
+.frm.done{min-height:320px;align-content:center;grid-template-rows:auto}
+@media (max-width:1240px){
+ .top .row{gap:22px}.top nav{gap:20px}
+ h1{font-size:60px}.run .btn{padding:0 22px}.run .f{padding-left:18px;padding-right:18px}
+ .scene .in{grid-template-columns:320px 330px}.qt h3{font-size:50px}
+ .bk .in{grid-template-columns:1fr 520px;gap:48px}.frm{padding:32px}
+ .vis,.hs{gap:40px}.wn li{padding:0 16px 22px}
+}
+@media (max-width:1060px){
+ .top nav,.top .tel,.top .go{display:none}.mb{display:grid}
+ .top .row{gap:8px}.logo{margin-right:auto}
+ .run form{grid-template-columns:1fr 1fr 1fr;padding:10px 0}.run .f:nth-child(4){border:0;padding-left:0}.run .f:last-child{grid-column:span 2}
+ .vis,.faq,.bk .in{grid-template-columns:1fr;gap:56px}
+ .scene .in{grid-template-columns:270px 300px}.earth{translate:-50% 0}
+ .facts{grid-template-columns:1fr 1fr;gap:28px 32px}
+ .stp{grid-template-columns:1fr 1fr}
+ .hs{grid-template-columns:1fr;padding:0}.hs .im{height:460px}.hs>div+div{padding:0 var(--g)}
+ .wn{grid-template-columns:repeat(6,1fr)}.wn li{grid-column:span 2;min-height:340px}.wn li:nth-child(n+4){grid-column:span 3}
+}
+@media (max-width:760px){
+ body{font-size:17px;padding-bottom:calc(74px + env(safe-area-inset-bottom));background:var(--flax)}
+ main{background:#fff}
+ h1{font-size:41px;line-height:1.1}h2{font-size:31px;line-height:1.2}
+ [lang=ka] h1,html[lang=ka] h1{font-size:33px;line-height:1.24}html[lang=ka] h2{font-size:27px}
+ .sec{padding-top:76px;padding-bottom:76px}
+ html{scroll-padding-top:63px}
+ html[lang=ka] .run form{grid-template-columns:1fr 1fr}html[lang=ka] .run .f{padding:10px 0}
+ .top .row{height:64px}html[lang=ka] .top .row{gap:6px}.logo{font-size:18px}html[lang=ka] .logo{font-size:16.5px}.mb{margin-right:-12px}
+ .k-strip{font-size:12.5px;padding:6px 14px}
+ /* the glass stands to the right, the words rise out of the dark at its foot */
+ .hero .ph{width:100%;height:560px;bottom:auto;-webkit-mask-image:linear-gradient(#000 38%,rgba(0,0,0,.34) 62%,transparent 90%);mask-image:linear-gradient(#000 38%,rgba(0,0,0,.34) 62%,transparent 90%)}
+ .hero .ph img{object-position:50% 0;transform-origin:50% 30%}
+ .hero .tx{min-height:0;padding-top:248px;padding-bottom:34px;justify-content:flex-start}
+ .hero .ld{margin-top:14px;font-size:17px;line-height:1.5}.hero .ln{margin-top:14px;gap:4px 24px}
+ .run form{grid-template-columns:1fr 1fr;padding:18px 0 14px}
+ .run .f{padding:10px 0!important;border:0!important}.run .f:first-child{grid-column:1/-1}
+ .run form{column-gap:24px}.run .f:last-child{grid-column:auto}.run .f:last-child .btn{padding:0 14px;font-size:16px}
+ .facts{padding-top:66px;gap:26px 20px}.facts b{font-size:19px}
+ .hd{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+ .vb .im{height:290px;margin:0 calc(var(--g)*-1)}.vb h3{font-size:27px}.vb .bt>p,.vb .btn{grid-column:1/-1}.vb .btn{justify-self:stretch}
+ .vr li{grid-template-columns:112px 1fr;gap:18px;align-items:start}.vr .im{height:136px}.vr h3{font-size:20px}html[lang=ka] .vr h3{font-size:18px}.vr .pr{font-size:20px}
+ .mon{grid-template-columns:repeat(6,1fr);margin:0 -8px}.mon button{padding:12px 0 14px;min-height:50px;font-size:16px}.mon button::after{height:4px}.mon button[aria-checked=true]::after{width:28px;height:4px}
+ .scene{height:auto;background:var(--um);margin-top:10px}.earth{position:relative;left:50%;width:1000px;translate:-50% 0;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+ .scene::before{display:none}.scene .in{display:block;padding-top:0;padding-bottom:0;margin-top:-26px}
+ .qt h3{font-size:42px}html[lang=ka] .qt h3{font-size:36px}.qt .s{font-size:21px;margin:4px 0 10px}.qt p{max-width:none}.qt .note{margin-top:14px}
+ .card{margin:28px calc(var(--g)*-1) 0;padding:28px var(--g) 36px}
+ .wn{display:block;margin:0 calc(var(--g)*-1)}.wn li{min-height:0;display:grid;grid-template-columns:1fr auto;padding:24px var(--g) 22px;column-gap:16px;align-items:center}
+ .wn li::before{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 52%,#fff) 0,var(--c) 60%,var(--d) 118%),url(img/linen.webp) var(--x,0) 0/1360px auto;background-blend-mode:multiply}
+ .wn li.dk::before{background:linear-gradient(90deg,var(--c),var(--d)),url(img/linen.webp);background-blend-mode:multiply}
+ .wn .pr{grid-column:2;grid-row:1/3;margin:0;text-align:right}.wn .pr small{display:block;margin:0}
+ .hs .im{height:330px}.hs>div+div{margin-top:-4px}.hs{gap:36px}
+ .tb{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:26px 12px}.tb figure{overflow:visible}.tb figure:first-child,.tb .w{grid-column:1/-1;grid-row:auto}
+ .tb img{height:250px}.tb figure:not(:first-child):not(.w) img{height:170px}.tb figcaption{position:static;max-width:none;padding:10px 0 0}
+ .ev .im{height:280px}.stp{margin:0;padding:36px var(--g) 0;grid-template-columns:1fr;gap:22px}
+ .stp>div{display:grid;grid-template-columns:104px 1fr;column-gap:18px}.stp .t{font-size:15px;line-height:1.4;padding-top:5px}.stp p{grid-column:2}.stp .t{grid-row:1/3}
+ .faq{gap:28px}.faq summary{font-size:17px}.faq details p{padding-right:12px}
+ .bk .im{display:none}.bk .in{padding-top:72px;padding-bottom:68px;gap:36px}.frm{margin:0 -8px;padding:26px 20px 28px;gap:20px 20px}.frm>.f:not(.wd):has(input){grid-column:1/-1}
+ .frm .sum{flex-wrap:wrap}.frm .sum .btn{flex:1 1 100%}
+ .ft{padding-top:72px;padding-bottom:28px}.ft .g{grid-template-columns:1fr 1fr;gap:30px 24px}.ft .g>div:first-child,.ft .g>div:last-child{grid-column:1/-1}.ft a{padding:9px 0}.ft .nt{margin-top:32px}
+ .bar{display:grid;grid-template-columns:1fr 1.7fr;position:fixed;left:0;right:0;bottom:0;z-index:38;background:var(--flax);padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -1px 0 var(--rule)}
+ .bar a{display:flex;align-items:center;justify-content:center;min-height:56px;text-decoration:none;font-weight:600;font-size:17px}.bar a:first-child{box-shadow:inset 0 0 0 1.5px var(--ink)}
+ .cal{width:100vw;top:auto;bottom:0;left:0;padding-bottom:env(safe-area-inset-bottom)}.cal .d button{height:50px}
+ .vr .im{height:128px}
+ .toast{bottom:92px;width:calc(100vw - 32px);text-align:center}
+}

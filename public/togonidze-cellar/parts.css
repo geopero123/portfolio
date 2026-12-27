@@ -1,0 +1,75 @@
+/* fields, calendar, sections */
+.sel,.pick{appearance:none;width:100%;min-height:46px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:none;font:500 18px/1.3 var(--san);text-align:left;padding:8px 26px 8px 0;color:var(--ink);cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2324150c' stroke-width='1.6'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E") 100% 55% no-repeat;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.sel option{background:#fff;color:#24150c}
+.pick.no{color:#5b4331}
+.step{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--ink);min-height:46px}
+.step button{width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;margin:0 -10px;transition:color .2s}
+.step button:hover{color:var(--clay)}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{font:500 18px/1 var(--san)}
+.tot{font:500 34px/1.15 var(--ser);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.tot+small,.tot~small{font-size:14px;color:#5b4331;line-height:1.35}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px;padding-top:74px;padding-bottom:0}
+.facts li{line-height:1.4}
+.facts b{display:block;font:500 22px/1.3 var(--ser)}
+.facts span,.facts a{font-size:16px;color:var(--mut)}
+/* visits: the lunch large, the other three beside it */
+.hd{display:grid;grid-template-columns:1fr minmax(0,370px);gap:60px;align-items:end;margin-bottom:52px}
+.hd p{color:var(--mut)}
+.vis{display:grid;grid-template-columns:1.12fr 1fr;gap:64px}
+.vb a.im,.vr .im{display:block;overflow:hidden;position:relative}
+.vis img{width:100%;height:100%;object-fit:cover;transition:scale .9s var(--e)}
+@media (hover:hover){.vis .im:hover img{scale:1.035}}
+.vb .im{height:468px}
+.vb .bt{display:grid;grid-template-columns:1fr auto;gap:6px 28px;padding-top:24px;align-items:start}
+.vb h3{font-size:32px}html[lang=ka] .vb h3{font-size:27px}
+.pr{font:500 32px/1.25 var(--ser);font-variant-numeric:lining-nums;white-space:nowrap;text-align:right}
+.pr small{display:block;white-space:normal;max-width:9.5em;margin-left:auto;font:400 15px/1.3 var(--san);color:var(--mut)}
+.vb p{max-width:30em;color:var(--mut)}
+.vb .btn{margin-top:14px;justify-self:start}
+.vr{display:grid;align-content:space-between;gap:34px}
+.vr li{display:grid;grid-template-columns:196px 1fr;gap:28px;align-items:center}
+.vr .im{height:188px}
+.vr li[data-rowvisit=night] img{object-position:50% 78%}
+.vr .l{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.vr .pr{font-size:24px}
+.vr p{font-size:16px;line-height:1.5;color:var(--mut);margin:4px 0 8px}
+/* the qvevri */
+.qv{padding-top:0;background:#fff}
+.mon{display:grid;grid-template-columns:repeat(12,1fr);position:relative}
+.mon button{border:0;background:none;padding:16px 0 20px;font:500 17px/1.2 var(--san);color:var(--mut);position:relative;transition:color .25s;min-height:56px}
+.mon button::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:9px;background:#b9a58a;transition:height .35s var(--e),width .35s,background .3s;translate:-50% 0}
+.mon button:hover{color:var(--ink)}
+.mon button[aria-checked=true]{color:var(--ink);font-weight:600}
+.mon button[aria-checked=true]::after{width:3px;height:18px;background:var(--clay)}
+.scene{position:relative;height:max(720px,40vw);overflow:hidden;background:#4a2f1b;color:#fbf3e4;--focus:#ffb25e}
+.earth{position:absolute;top:0;left:50%;width:max(100%,1800px);aspect-ratio:2.5;translate:-50% 0}
+.earth img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.earth .st{left:35.2%;top:10.375%;width:29.65%;height:89.625%;inset-inline-end:auto;bottom:auto;opacity:0;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(#000,#000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.earth .st.a{opacity:1;z-index:2;transition:opacity .75s ease}
+.earth .st.p{opacity:1;z-index:1}
+.scene::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(28,14,6,.88) 0,rgba(28,14,6,.8) calc(var(--g) + 330px),rgba(28,14,6,0) max(calc(50% - 150px),calc(var(--g) + 450px)),rgba(28,14,6,0) 70%,rgba(28,14,6,.45) 100%);-webkit-mask-image:linear-gradient(transparent 23.4%,#000 25%);mask-image:linear-gradient(transparent 23.4%,#000 25%)}
+.scene .in{position:relative;z-index:4;display:grid;grid-template-columns:372px 352px;justify-content:space-between;height:100%;align-items:center;padding-top:172px;padding-bottom:36px}
+.qt h3{font-size:62px;line-height:1.1;letter-spacing:-.01em}
+html[lang=ka] .qt h3{font-size:50px}
+.qt .s{font:500 24px/1.35 var(--ser);margin:10px 0 12px;color:#ffd9a3}
+.qt p{max-width:21.5em}
+.qt .note{color:#d9c5a8;margin-top:20px}
+.card{background:#fff;color:var(--ink);padding:28px 30px 30px;--focus:#b5561c}
+.card h4{font:500 21px/1.3 var(--ser);margin:0 0 10px}
+.card li{padding:11px 0;border-top:1px solid var(--rule);line-height:1.45;font-size:16px}
+.card li b{display:block}
+.card .bt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule);padding:14px 0 16px}
+.card .bt .tot{font-size:28px}
+.card .btn{width:100%}
+/* wines: linen dyed with the light that falls through each glass */
+.wn{display:grid;grid-template-columns:repeat(5,1fr)}
+.wn li{position:relative;min-height:452px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 26px;color:#24150c}
+.wn li::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,#fff) 0,color-mix(in srgb,var(--c) 62%,#fff) 26%,var(--c) 60%,var(--d) 100%),url(img/linen.webp) var(--x,0) 0/1360px auto;background-blend-mode:multiply}
+.wn li>*{position:relative}
+.wn li.dk{color:#fff}
+.wn h3{font-size:23px;line-height:1.28}
+.wn p{font-size:16px;line-height:1.45;margin-top:4px}
+.wn .pr{font-size:24px;text-align:left;margin-top:18px}
+.wn .pr small{max-width:none;display:inline;color:inherit;margin-left:6px}
