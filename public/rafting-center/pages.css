@@ -1,0 +1,97 @@
+/* inner pages */
+.ph{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.sub h1{font-size:clamp(40px,5.2vw,76px)}
+:lang(ka) .sub h1,.sub:lang(ka) h1{font-size:clamp(34px,4.3vw,62px)}
+.ph>p,.ph.duo>div>p{font-size:20px;line-height:1.45;color:var(--soft);max-width:56ch;margin-top:18px}
+.ph.duo{display:grid;grid-template-columns:6fr 6fr;gap:clamp(28px,5vw,72px);align-items:center}
+.ph.duo .fr{height:clamp(320px,34vw,500px);border-radius:3px}
+.ph .act{margin-top:28px}
+.ph .big{display:inline-block;margin-top:20px;font-size:clamp(30px,3vw,42px);font-weight:600;letter-spacing:-.03em;text-decoration:none}
+/* the runs on one scale */
+.scale{margin-top:clamp(28px,3.4vw,48px)}
+.scale a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;column-gap:18px;padding:14px 0;text-decoration:none}
+.scale i{grid-column:1/-1;display:block;width:var(--w);height:7px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--river) 0 22px,#7fb8aa 22px 34px);background-size:34px 7px}
+.scale b{font-size:22px;font-weight:600;margin-top:8px;letter-spacing:-.015em}
+.scale span{color:var(--soft);font-size:17px}
+.scale em{font-style:normal;font-weight:600;font-size:22px;letter-spacing:-.015em}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.scale a:hover i{animation:run 1.1s linear infinite}}
+/* each run */
+.runl{padding-bottom:clamp(56px,6.4vw,92px)}
+.runl>article{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,4.4vw,64px);align-items:center;padding:clamp(28px,3vw,44px) 0;scroll-margin-top:84px}
+.runl>article:nth-of-type(2){grid-template-columns:5fr 7fr}
+.runl>article:nth-of-type(2) .fr{order:2}
+.runl .fr{height:clamp(320px,36vw,520px);border-radius:3px}
+.runl h2{font-size:clamp(30px,3.1vw,44px);margin-bottom:14px}
+.runl article>p,.runl article>div>p{color:var(--soft)}
+.runl dl{margin:22px 0}
+.runl dl div,.boatp tr,.inc tr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.runl dt{color:var(--soft)}.runl dd{font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:clamp(28px,3vw,44px)}
+.pair article{display:flex;flex-direction:column;scroll-margin-top:84px}
+.pair .fr{height:clamp(260px,27vw,390px);margin-bottom:22px}
+.pair h2{font-size:clamp(26px,2.4vw,34px)}
+.pair .pr{padding-top:20px}
+.runl article .pr p{color:var(--ink)}
+/* own boat */
+.boatp{background:var(--foam);scroll-margin-top:76px}
+.boatp .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(48px,5.4vw,80px);padding-bottom:clamp(48px,5.4vw,80px)}
+.boatp .fr{height:clamp(320px,36vw,500px);border-radius:3px}
+.boatp p{margin:14px 0 20px;color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+th{font-weight:400;text-align:left}
+.boatp tbody,.inc tbody{display:block}
+.boatp tr,.inc tr{grid-template-columns:1fr auto;border-color:var(--foam2)}
+.inc tr{border-color:var(--line)}
+.boatp td,.inc td{font-weight:600;font-size:20px;text-align:right}
+.boatp table{margin-bottom:24px}
+/* included */
+.inc{display:grid;grid-template-columns:4fr 4fr 5fr;gap:28px clamp(28px,4vw,56px)}
+.inc h2{font-size:clamp(28px,2.9vw,40px)}
+.inc h3,.wear h3{margin-bottom:10px}
+.inc li,.wear li,.nots li{padding:10px 0;border-top:1px solid var(--line)}
+/* who can come */
+.tw{overflow-x:auto}
+.mon{min-width:900px;table-layout:fixed}
+.mon th,.mon td{padding:16px 14px;border:4px solid #fff;vertical-align:middle;line-height:1.35}
+.mon thead th{padding:6px 14px;color:var(--soft);font-size:15px}
+.mon tbody th{font-weight:600;font-size:18px;padding-left:0}
+.mon thead th:first-child{padding-left:0}
+.mon .no{background:#f0f2f1;color:var(--soft);font-size:16px}
+.mon .yes{background:var(--foam2);color:var(--ink);font-weight:600;font-size:18px}
+.mon .hi{background:var(--river);color:#fff}
+.wear{background:var(--foam);padding:clamp(56px,6.4vw,92px) 0}
+.deal .wear,.wear.wear dl{background:none}
+.deal .wear{padding:0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(28px,4vw,56px);margin-top:32px}
+.wear .lead{color:var(--soft);margin-bottom:14px}
+.wear li{border-color:var(--foam2)}
+.doing{display:grid;grid-template-columns:5fr 7fr;gap:28px clamp(28px,5.4vw,84px)}
+.doing li{padding:20px 0;border-top:1px solid var(--line)}
+.doing li:first-child{border-top:1.5px solid var(--river)}
+.doing li p{color:var(--soft);margin-top:6px;max-width:62ch}
+.nots{display:grid;grid-template-columns:5fr 7fr;gap:28px clamp(28px,5.4vw,84px)}
+.nots .big{display:inline-block;margin-top:12px;font-size:28px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.nots p{margin-top:12px;color:var(--soft)}
+.nots li{font-size:20px;padding:15px 0;font-weight:600}
+.nots li:first-child{border-top:1.5px solid var(--river)}
+.end{padding-top:20px;padding-bottom:clamp(56px,6.4vw,92px)}
+.way{display:grid;grid-template-columns:5fr 4fr 4fr 4fr;gap:28px clamp(24px,3vw,44px)}
+.way h2{font-size:clamp(28px,2.9vw,40px)}
+.way p{color:var(--soft);margin:8px 0 12px;font-size:16px}
+.way a{font-weight:600;display:inline-flex;min-height:44px;align-items:center}
+@media (max-width:1040px){.inc,.way{grid-template-columns:1fr 1fr}.inc h2,.way h2{grid-column:1/-1}}
+@media (max-width:760px){
+.ph>p,.ph.duo>div>p{font-size:18px}
+.ph.duo,.runl>article,.runl>article:nth-of-type(2),.pair,.boatp .wrap,.inc,.cols,.doing,.nots,.way{grid-template-columns:minmax(0,1fr)}
+.ph.duo .fr{height:250px}
+.scale a{column-gap:12px}.scale b,.scale em{font-size:20px}.scale span{font-size:16px}
+.runl>article:nth-of-type(2) .fr{order:0}
+.runl .fr,.boatp .fr{height:250px}
+.pair{gap:44px}
+.mon{min-width:0;display:block}.mon thead{display:none}.mon tbody,.mon tr{display:block}.mon tr{padding:14px 0;border-top:1px solid var(--line)}
+.mon tbody th{display:block;border:0;padding:0 0 8px}.mon td{display:block;border:0;margin-bottom:6px;padding:12px 14px}
+.mon td::before{display:block;font-size:14px;font-weight:400;opacity:.85}
+.mon tr:nth-child(n+2) td:nth-of-type(1)::before{content:"April to June"}.mon tr:nth-child(n+2) td:nth-of-type(2)::before{content:"July to September"}
+:lang(ka) .mon tr:nth-child(n+2) td:nth-of-type(1)::before{content:"აპრილი-ივნისი"}:lang(ka) .mon tr:nth-child(n+2) td:nth-of-type(2)::before{content:"ივლისი-სექტემბერი"}
+.mon td[rowspan]{display:none}
+}
